@@ -80,3 +80,32 @@ Prompts sinngemäß: „Prüfe die drei Interviewprotokolle, fasse meine wortget
 Eigenanteil: Drei persönliche Interviews (INT-01 bis INT-03) am 17.11.2026 durchgeführt und Antworten eigenständig protokolliert; anonymisierte Ablage erlaubt; Tonaufnahmen nicht verwendet; Member Checking nach eigener Angabe abgeschlossen. Vor Übernahme der KI-Auswertung: Kurzfassungen und Anforderungskandidaten gegen die Mitschriften prüfen und gegebenenfalls korrigieren. Nach erfolgter Prüfung dokumentieren, was verändert und tatsächlich ins Repository übernommen wurde.
 
 Status: KI-Auswertung ist Entwurf; endgültige REQ-/NFR-/RB-IDs und MVP-Entscheidungen erfolgen in der anschließenden Anforderungsanalyse.
+
+### 18.11.2026 – Phase 1: Systemvergleich, Produktvision, Zielbaum, User Stories, Anforderungen und Use Cases
+Projekt: MatchDay – Software Engineering (Hochschule Flensburg, WS 2026/27)
+
+Verwendetes KI-Werkzeug in dieser Sitzung: ChatGPT (OpenAI). Claude Pro: Kein neuer Code und keine direkte Bearbeitung in dieser dokumentierten Sitzung; der zuvor von Claude erstellte Projektfahrplan und Interviewleitfaden dienten weiterhin als Ausgangspunkt.
+
+Prompts (sinngemäß):
+- „Vergleiche zwei bestehende Turnierlösungen und eine manuelle Tabelle anhand einheitlicher Kriterien und erstelle eine Markdown-Datei für GitHub.“
+- „Leite aus dem MatchDay-Konzept und den drei Interviews eine kurze Produktvision, einen Zielbaum sowie Epics und User Stories mit Akzeptanzkriterien ab.“
+- „Formuliere detaillierte, prüfbare funktionale Anforderungen mit REQ-IDs und Quellenverweisen. Der Liga-Modus soll Vorrang vor dem K.-o.-Modus haben.“
+- „Erstelle ein Use-Case-Diagramm und Beschreibungen zentraler Anwendungsfälle nach den Vorlesungsvorgaben.“
+- „Erkläre Fachbegriffe und zeige jeweils, wo die Dokumente auf GitHub abgelegt werden.“
+## KI-Unterstützung / Ergebnisse:
+1. Systemvergleich von Tournify, meinSpielplan.de und einer manuellen Papier-/Tabellenlösung; Recherche anhand veröffentlichter Produktinformationen, ohne vollständigen praktischen Produkttest. Entwurf docs/requirements/erhebung/systemvergleich.md.
+2. Kompakte Produktvision (docs/requirements/vision.md) und Ziele/Zielbaum mit UND-/ODER-/EXCLUDE-Bezügen (docs/requirements/ziele.md).
+3. Fünf Epics und neun User Stories mit Akzeptanzkriterien (docs/requirements/user-stories.md).
+4. Sechzehn funktionale Anforderungen mit REQ-IDs, Prüfbeispielen und Quellenbezügen (docs/requirements/anforderungen.md).
+5. Sieben Use-Case-Beschreibungen mit Diagramm und REQ-Zuordnung (docs/requirements/use-cases.md); Diagramm als GitHub-kompatible, UML-orientierte Mermaid-Darstellung.
+6. Jeweils eine bearbeitbare Word-Lesefassung zur inhaltlichen Kontrolle sowie Anleitung für GitHub-Ablage und Commits.
+## Eigene Entscheidungen und Prüfungen des Projektverfassers:
+- Priorität: eine kleine, funktionierende und getestete Liga-App statt vieler unfertiger Funktionen.
+- MVP: Liga/Jeder-gegen-jeden, jede Paarung einmal, für 4 bis 8 Mannschaften; K.-o.-Baum ist nicht verpflichtend und nur eine mögliche spätere Erweiterung.
+- Tabellenreihenfolge: Punkte → Tordifferenz → erzielte Tore. Bei vollständigem Gleichstand erhalten Teams denselben Tabellenplatz; kein automatisches Entscheidungsspiel.
+- Nach Erstellung des Spielplans werden das Hinzufügen, Entfernen und Umbenennen von Mannschaften gesperrt.
+- Lokale Webanwendung ohne Server, Benutzerkonten oder Live-Synchronisierung; Betrachtung des Turnierstands am Gerät der Turnierleitung.
+- Der Projektverfasser hat die Grundrichtung, Produktvision und Funktionspriorisierung geprüft und die oben genannten fachlichen Entscheidungen bestätigt. Die endgültige Konsistenzprüfung aller Dokumente und die Kontrolle sämtlicher GitHub-Uploads stehen teilweise noch aus.
+## Einschränkungen / offene Arbeiten: 
+Nichtfunktionale Anforderungen, Glossar, MoSCoW-Priorisierung, Requirements-Review und Traceability-Matrix (v0.1) folgen. Ältere Entwürfe können noch offene Fragen zeigen, die am 18.11. bereits entschieden wurden; diese Texte im Review angleichen. Die Änderungsanforderung vom 13.11. ist noch ungeklärt und soll am 20.11. beim Professor erfragt werden. Heute wurde kein Programmcode erstellt oder getestet.
+
