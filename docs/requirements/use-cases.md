@@ -1,73 +1,90 @@
-# Use Cases und Use-Case-Diagramm – MatchDay
+# Use Cases und UML-Use-Case-Diagramm – MatchDay
 
 **Modul:** Software Engineering · Hochschule Flensburg · WS 2026/27  
-**Stand:** 18.11.2026 · **Status:** fachlicher Entwurf für Phase 1 / v0.1  
+**Überarbeitung:** 27.11.2026 · **Status:** korrigierter Entwurf nach Professorengespräch vom 20.11.2026  
 **Ablage:** `docs/requirements/use-cases.md`  
-**Quellen:** [Anforderungen](anforderungen.md) · [User Stories](user-stories.md) · [Stakeholder](stakeholder.md) · [Ziele](ziele.md) · [Interviewauswertung](erhebung/interview-gesamtauswertung-fuer-claude.md)
+**Grundlagen:** [Anforderungen](anforderungen.md) · [User Stories](user-stories.md) · [Stakeholder](stakeholder.md) · [Ziele](ziele.md) · [Interviewauswertung](erhebung/interview-gesamtauswertung-fuer-claude.md) · Requirements-Vorlesungsfolien (Abbildung 8: Use-Case-Diagramm; Tabelle 5: Beziehungstypen).
 
-## 1. Zweck und Abgrenzung
+## 1. Ziel und Umfang
 
-Ein **Use Case (Anwendungsfall)** beschreibt, wie eine Nutzerrolle mit MatchDay zusammenarbeitet, um ein fachliches Ziel zu erreichen. Er enthält Auslöser, Vorbedingungen, normalen Ablauf, Alternativen und ein überprüfbares Ergebnis. Dies ist **keine** Implementierung; die Programmierung und Tests folgen in späteren Phasen.
+Use Cases beschreiben **fachliche Nutzerziele und Interaktionen**, nicht die Implementierung. Die ursprünglichen **sieben Hauptanwendungsfälle UC-01 bis UC-07 bleiben unverändert**; für den Hinweis des Professors werden ein abstrakter Oberanwendungsfall und wiederverwendete bzw. bedingte Teilabläufe ergänzt.
 
-- **MVP:** Einfache Fußballliga mit **4 bis 8 Teams**; jede Paarung genau einmal, Endstände und Bundesliga-artige Tabelle.
-- **Regel bei Gleichstand:** Punkte → Tordifferenz → erzielte Tore; danach **geteilter Tabellenplatz**.
-- **Teamänderungen:** Nach der Spielplanerstellung gesperrt.
-- **Außerhalb des MVP:** K.-o.-Baum, Rückrunde, Login, öffentliches Live-Portal und Spielerstatistiken.
+- **MVP:** lokale Liga-Web-App, 4–8 Mannschaften, einmal jeder gegen jeden, Endstände erfassen/korrigieren, automatische Ligatabelle, lokale Datenerhaltung.
+- **Tabellenregeln:** Punkte → Tordifferenz → erzielte Tore; danach geteilter Tabellenplatz.
+- **Teamsperre:** nach Spielplanerstellung keine Änderungen an der Mannschaftsliste.
+- **Nicht Bestandteil des MVP:** K.-o.-Modus, Benutzerkonto, Online-Synchronisierung, Spielerstatistiken oder Hin-/Rückrunde.
 
-## 2. Akteure / Nutzerrollen
+## 2. Akteure
 
-| Akteur | Aufgabe / Beteiligung |
+| Akteur | Bedeutung |
 |---|---|
-| **Turnierleitung** (primär) | Legt Turniere an, verwaltet Mannschaften, erzeugt Spielpläne, erfasst/korrigiert Endstände und sieht Tabellen an. |
-| **Teilnehmende / Zuschauer** (sekundär) | Können Spielplan, Ergebnisse und Tabelle **am Gerät der Turnierleitung** betrachten. Kein eigener Account, keine separate öffentliche Ansicht im MVP. |
+| **Turnierleitung** (primär) | Bedient MatchDay: Turnier/Teams vorbereiten, Spielplan erzeugen, Endstände bearbeiten und Tabelle ansehen. |
 
-## 3. Use-Case-Diagramm
+**Teilnehmende und Zuschauer** sind Stakeholder, **keine eigenen UML-Akteure** im MVP, wenn sie nur auf den Bildschirm der Turnierleitung schauen. Eine separate Smartphone-/Live-Ansicht mit Synchronisierung gehört nicht zum MVP.
 
-Das folgende **Mermaid-Diagramm ist eine GitHub-kompatible, UML-orientierte Visualisierung**: Die ovalförmig dargestellten Knoten stellen Anwendungsfälle dar, Linien die Beteiligung von Akteuren. Es werden keine künstlichen `«include»`-/`«extend»`-Beziehungen eingeführt: Die sieben Anwendungsfälle sind jeweils eigenständige Nutzerziele.
+## 3. UML-Use-Case-Diagramm
 
-```mermaid
-flowchart LR
-  actor["👤 Turnierleitung"]
-  viewer["👥 Teilnehmende / Zuschauer<br/>(auf demselben Gerät)"]
-  subgraph sys["MatchDay – Liga-MVP"]
-    direction TB
-    UC01(["UC-01: Turnier anlegen"])
-    UC02(["UC-02: Mannschaften verwalten"])
-    UC03(["UC-03: Spielplan erzeugen"])
-    UC04(["UC-04: Ergebnis eintragen"])
-    UC05(["UC-05: Ergebnis korrigieren"])
-    UC06(["UC-06: Turnierstand ansehen"])
-    UC07(["UC-07: Turnier fortsetzen"])
-  end
-  actor --- UC01
-  actor --- UC02
-  actor --- UC03
-  actor --- UC04
-  actor --- UC05
-  actor --- UC06
-  actor --- UC07
-  viewer --- UC06
-  classDef action fill:#EAF5F3,stroke:#3C938A,color:#163E44;
-  classDef person fill:#F3F5F8,stroke:#7E96AB,color:#213A4B;
-  class UC01,UC02,UC03,UC04,UC05,UC06,UC07 action;
-  class actor,viewer person;
-```
+![MatchDay UML-Use-Case-Diagramm mit Generalisierung, include und extend](use-case-diagramm.png)
 
-**Hinweis:** Wenn für die Bewertung ein streng formales UML-Stickfiguren-Diagramm verlangt wird, lässt sich diese fachlich gleiche Darstellung in draw.io übertragen. Die fachlichen Verknüpfungen und die Vorlagen unten bleiben identisch.
+**Hinweis zur GitHub-Anzeige:** Die Bilddatei `use-case-diagramm.png` muss im **selben Ordner** wie `use-cases.md` liegen. Das Diagramm ist als UML-Grafik mit Akteur, Systemgrenze, Anwendungsfall-Ovalen sowie Beziehungspfeilen gezeichnet, nicht als bloßer Flowchart.
 
-## 4. Überblick und Traceability
+### 3.1 So sind die Beziehungen zu lesen
 
-| Use Case | Kurzbezeichnung | Hauptakteur | Zugeordnete REQ-IDs |
-|---|---|---|---|
-| **UC-01** | Liga-Turnier anlegen | Turnierleitung | REQ-01 |
-| **UC-02** | Mannschaften verwalten | Turnierleitung | REQ-02, REQ-03, REQ-04, REQ-15 |
-| **UC-03** | Liga-Spielplan erzeugen | Turnierleitung | REQ-05, REQ-06, REQ-07, REQ-15 |
-| **UC-04** | Spielergebnis eintragen | Turnierleitung | REQ-08, REQ-10, REQ-11, REQ-12, REQ-13 |
-| **UC-05** | Gespeichertes Ergebnis korrigieren | Turnierleitung | REQ-09, REQ-10, REQ-11, REQ-12, REQ-13 |
-| **UC-06** | Spielplan, Ergebnisse und Ligatabelle ansehen | Turnierleitung / Teilnehmende | REQ-07, REQ-10, REQ-11, REQ-12, REQ-13, REQ-16 |
-| **UC-07** | Turnier nach Neuladen fortsetzen | Turnierleitung | REQ-14 |
+| UML-Beziehung | Quelle → Ziel | Warum passt das hier? |
+|---|---|---|
+| **Assoziation** (Linie) | Turnierleitung — Haupt-Use-Cases | Der Akteur löst sie aus bzw. interagiert damit. |
+| **Generalisierung** (hohles Dreieck zum Oberfall) | UC-04 / UC-05 → **UC-G01 Ergebnisse verwalten** | Endstand *eintragen* und *korrigieren* sind zwei besondere Arten des Ergebnisverwaltens. UC-G01 ist abstrakt und nicht als zusätzlicher Bildschirm gemeint. |
+| **`«include»`** (Pfeil zum stets benutzten Teilablauf) | UC-03 → **UC-11 Teamanzahl prüfen** | Bei jedem Versuch, einen Liga-Spielplan zu erzeugen, wird die Grenze von 4 bis 8 Teams geprüft. |
+| **`«include»`** | UC-04 / UC-05 → **UC-08 Endstand prüfen und übernehmen** | Bei neuer Eingabe und Korrektur ist dieselbe Gültigkeitsprüfung und Übernahme erforderlich. |
+| **`«include»`** | UC-08 → **UC-09 Tabelle aktualisieren** | Nach gültiger Übernahme eines Endstands wird die Tabelle neu berechnet; bei ungültiger Eingabe endet der Ablauf vor der Übernahme. |
+| **`«extend»`** (Pfeil zum Basisfall) | UC-10 → **UC-08** | **Nur bei ungültigen Werten** wird der normale Eingabeablauf durch die Fehlerbehandlung erweitert; es werden keine falschen Daten gespeichert. |
 
-## 5. Ausgefüllte Use-Case-Vorlagen
+**Unterschied:** `«include»` ist ein obligatorisch verwendeter Teilablauf, `«extend»` ein nur unter einer Bedingung auftretender Erweiterungsfall. Diese Notation folgt den Requirements-Folien; wir erfinden **keine** technische Benutzeranmeldung oder weitere Funktionen, nur um UML-Pfeile zu zeichnen.
+
+### 3.2 Hauptanwendungsfälle und Anforderungszuordnung
+
+| ID | Anwendungsfall | REQ-Bezug |
+|---|---|---|
+| UC-01 | Liga-Turnier anlegen | REQ-01 |
+| UC-02 | Mannschaften verwalten | REQ-02, REQ-03, REQ-04, REQ-15 |
+| UC-03 | Liga-Spielplan erzeugen | REQ-05, REQ-06, REQ-07, REQ-15 |
+| UC-04 | Endstand eintragen | REQ-08, REQ-10 bis REQ-13 |
+| UC-05 | Endstand korrigieren | REQ-09 bis REQ-13 |
+| UC-06 | Spielplan, Ergebnisse, Tabelle ansehen | REQ-07, REQ-10 bis REQ-13, REQ-16 |
+| UC-07 | Gespeichertes Turnier fortsetzen | REQ-14, REQ-17 |
+
+**UC-G01 ist nur der abstrakte gemeinsame Oberanwendungsfall der Anwendungsfälle UC-04 und UC-05.** UC-08 bis UC-11 sind **Teilabläufe, keine neuen Produktfeatures** und führen nicht zu zusätzlichen REQ-IDs.
+
+## 4. Beschreibung der ergänzten Teilabläufe
+
+### UC-08 – Endstand prüfen und übernehmen (`«include»`)
+
+**Eingebunden von:** UC-04, UC-05. **Bezug:** REQ-08, REQ-09.  
+**Vorbedingung:** Eine Begegnung ist ausgewählt und zwei neue Torwerte wurden übermittelt.  
+**Normalablauf:** (1) Beide Tore auf nichtnegative ganze Zahlen prüfen. (2) Bei gültigen Werten neuen Endstand für die Begegnung speichern bzw. vorhandenen ersetzen.  
+**Fehlerfall / Erweiterungspunkt „Prüfung fehlgeschlagen“:** UC-10 wird ausgeführt, der bisherige Stand bleibt unverändert.  
+**Nachbedingung bei Erfolg:** Ein gültiger Endstand ist aktuell gespeichert.
+
+### UC-09 – Ligatabelle aktualisieren (`«include»`)
+
+**Eingebunden von:** UC-08 **nach erfolgreicher Ergebnisübernahme**. **Bezug:** REQ-10 bis REQ-13.  
+**Vorbedingung:** Ein gültiger Endstand wurde gespeichert oder korrigiert.  
+**Normalablauf:** Nur gewertete Spiele berücksichtigen; SP/S/U/N/T/GT/TD/PKT aus allen aktuellen Endständen berechnen; nach Punkten, TD und Toren sortieren und bei vollständigem Gleichstand gleichen Rang darstellen.  
+**Nachbedingung:** Die sichtbare Tabelle entspricht dem aktuellen Ergebnisbestand und enthält keine doppelte Wertung.
+
+### UC-10 – Ungültige Eingabe behandeln (`«extend»`)
+
+**Basisfall:** UC-08. **Bedingung:** Eine Toreingabe ist leer, negativ oder nicht ganzzahlig. **Bezug:** REQ-08, REQ-09.  
+**Ablauf:** Verständlichen Fehlerhinweis anzeigen, keine ungültigen Daten übernehmen; bei einer Korrektur bleibt das vorherige Ergebnis bestehen.  
+**Ergebnis:** Keine veränderte Tabellenwertung durch ungültige Eingaben.
+
+### UC-11 – Zulässige Teamanzahl prüfen (`«include»`)
+
+**Eingebunden von:** UC-03. **Bezug:** REQ-05.  
+**Ablauf:** Vor Erzeugung des Spielplans prüfen, ob zwischen 4 und 8 Teams vorhanden sind.  
+**Ergebnis:** Bei 4–8 Teams darf die einfache Liga generiert werden. Bei 3 oder 9 Teams kein Spielplan und verständlicher Hinweis.
+
+## 5. Ausgefüllte Vorlagen der sieben Haupt-Use-Cases
 
 ### UC-01 – Liga-Turnier anlegen
 
@@ -139,7 +156,7 @@ flowchart LR
 **Hauptszenario (Normalablauf):**
 1. Die Turnierleitung öffnet den Bereich „Spielplan“.
 2. Sie fordert die automatische Erzeugung an.
-3. Das System prüft die Anzahl der Teams (4–8).
+3. Das System prüft die Anzahl der Teams (4–8; gemeinsamer Prüfablauf UC-11).
 4. Das System erzeugt für n Teams genau n × (n − 1) / 2 verschiedene Begegnungen.
 5. Das System zeigt den Spielplan und sperrt anschließende Teamänderungen.
 
@@ -171,7 +188,7 @@ flowchart LR
 2. Das System zeigt Eingaben für Tore beider Mannschaften.
 3. Die Turnierleitung trägt die beiden Torzahlen ein.
 4. Das System prüft beide Zahlen (nichtnegative ganze Zahlen).
-5. Das System speichert den Endstand und aktualisiert die Tabelle.
+5. Das System übernimmt den gültigen Endstand und aktualisiert die Tabelle (gemeinsame Abläufe UC-08 und UC-09).
 
 **Alternativen / Fehlerfälle:**
 - A1: Leere, negative oder nicht ganzzahlige Toreingabe → Eingabe ablehnen, bisheriger Datenstand unverändert.
@@ -200,7 +217,7 @@ flowchart LR
 2. Das System zeigt den gespeicherten Endstand.
 3. Die Turnierleitung ändert die Torzahlen und bestätigt.
 4. Das System prüft die neuen Werte.
-5. Das System ersetzt den bisherigen Endstand und berechnet Tabelle/Statistiken neu.
+5. Das System ersetzt den bisherigen Endstand und berechnet Tabelle/Statistiken neu (gemeinsame Abläufe UC-08 und UC-09).
 
 **Alternativen / Fehlerfälle:**
 - A1: Ungültige Eingabe → altes Ergebnis behalten und Fehler anzeigen.
@@ -214,7 +231,8 @@ flowchart LR
 
 ### UC-06 – Spielplan, Ergebnisse und Ligatabelle ansehen
 
-**Akteur(e):** Turnierleitung; Teilnehmende/Zuschauer am selben Gerät  
+**Akteur(e):** Turnierleitung  
+**Weitere Betroffene:** Teilnehmende/Zuschauer können die Anzeige am Gerät der Turnierleitung betrachten, bedienen die Anwendung aber im MVP nicht als eigene Akteure  
 **Ziel / Nutzen:** Den aktuellen Turnierstand nachvollziehen.  
 **Auslöser:** Eine Person öffnet die Spielplan- oder Tabellenansicht.  
 **Priorität:** MUSS  
@@ -248,10 +266,11 @@ flowchart LR
 **Auslöser:** Die Turnierleitung lädt die Webanwendung neu.  
 **Priorität:** MUSS  
 **Häufigkeit:** Bei jedem Neuladen eines angelegten Turniers  
-**Bezug:** REQ-14 · US-09 · Z4.1  
+**Bezug:** REQ-14, REQ-17 · US-09 · Z4.1  
 
 **Vorbedingungen:**
 - Ein Turnier wurde im selben unterstützten Browser angelegt und Daten wurden gespeichert.
+- Für REQ-17 ist die lokale Startmethode verfügbar; Internetzugang ist nicht erforderlich.
 
 **Hauptszenario (Normalablauf):**
 1. Die Turnierleitung lädt die Anwendung erneut.
@@ -268,19 +287,15 @@ flowchart LR
 
 **Beispiel für spätere Abnahme:** 5 Teams und zwei Endstände speichern, neu laden: dieselben Teams/Ergebnisse/Tabelle bleiben erhalten.
 
-## 6. Fachliche Hinweise / Grenzen
 
-- **Eine Runde:** Nach dem Erzeugen des Plans gibt es bei `n` Teams `n(n−1)/2` Begegnungen; ungerade Teamzahlen sind zulässig. Eine Reihenfolge oder faire Pausenoptimierung wird **nicht** versprochen.
-- **Tabelle:** Das automatische Berechnen ist Systemverhalten, keine eigenständige Benutzerhandlung. Es wird daher in UC-04, UC-05 und UC-06 beschrieben, nicht künstlich als eigener Akteur.
-- **Gleichstand:** Teams mit identischen Punkten, identischer Tordifferenz und identischen erzielten Toren erhalten denselben Platz; keine automatische Entscheidungspartie.
-- **Lokalität:** „Fortsetzen“ bedeutet Neuladen desselben Browsers auf demselben Gerät, nicht Cloud-Synchronisierung.
-- **Darstellung:** Ein klares Liga-Tabellenlayout ist Pflicht; das exakte Aussehen eines fremden Fußballportals und dessen Vereinslogos werden nicht übernommen.
+## 6. Modellierungs- und Testhinweise
 
-## 7. Offene fachliche Fragen und nächste Schritte
+- **Ablaufhierarchie:** Vorbereiten → Spielplan erzeugen → Ergebnisse verwalten → Tabelle ansehen. Die Vererbung/Generalisierung wird nur dort benutzt, wo **echte fachliche Spezialisierungen** vorliegen (UC-04/UC-05).
+- **Wiederverwendung:** UC-08 und UC-09 sind gemeinsam verwendete Teile; die Speicherung wird nicht doppelt als separate Produktfunktion konzipiert.
+- **UML vs. spätere Technik:** Die Use Cases sind Anforderungssicht. Ob die Anwendung JavaScript-Funktionen, Module oder Klassen verwendet, entscheiden Architektur und Design. UML-Use-Case-Pfeile sind keine Funktionsaufrufe im Programmcode.
+- **Fehlerfälle:** Beim Misserfolg von UC-08 wird UC-10 ausgelöst; UC-09 darf dann keine Punkte verändern.
+- **Daten:** Nur ein Gerät / derselbe lokale Browser; keine Cloud-Synchronisierung. REQ-17 betrifft die Offline-Nutzbarkeit nach lokalem Start.
+- **Ausblick:** In Phase 3 können UC-03 und UC-04/05 als zwei Aktivitäts-/Sequenzdiagramme vertieft werden. Testfälle bekommen später TC-IDs und werden in `docs/traceability.md` verbunden.
+- **Fachliche Prüfung:** Professorenfeedback vom 20.11.2026 und Requirements-Folien zur Assoziation, Generalisierung, `«include»` und `«extend»` wurden berücksichtigt. Die konkrete Zuordnung der Fälle ist ein fachlicher **Entwurf**, der vor dem Tag v0.1 vom Projektverfasser geprüft werden muss.
 
-- In `nichtfunktional.md` werden konkrete Mindestanforderungen an den unterstützten Desktop-Browser, Reaktionszeiten und Bedienbarkeit festgelegt (OFF-05).
-- Das Diagramm und die Abläufe dienen in Phase 3 als Grundlage für Sequenz-/Aktivitätsdiagramme, in Phase 5 für Akzeptanztests mit `TC-xx`-IDs.
-- Das bestehende `user-stories.md` enthält in einem älteren Abschnitt noch OFF-01/OFF-03/OFF-04 als offene Fragen. Beim Requirements-Review mit `anforderungen.md` abgleichen; die bestätigten Entscheidungen stehen aktuell dort.
-- Der K.-o.-Modus bleibt eine **optionale Erweiterung** und wird hier bewusst nicht als Use Case des MVP aufgenommen.
-
-**Transparenz zur KI-Nutzung:** Die fachlichen Abläufe wurden mit ChatGPT aus den Interviews, den bestätigten REQ-IDs und der bisherigen Projektdokumentation als Entwurf formuliert. Der Projektverfasser muss sie prüfen; keine Implementierung oder Tests wurden hier durchgeführt.
+**KI-Nutzung:** ChatGPT hat die UML-Beziehungen und die Darstellungsdatei aus den bestehenden sieben UC-Beschreibungen und den Anforderungen neu strukturiert. Keine Implementierung oder Tests durchgeführt. Der Projektverfasser prüft und übernimmt die Ergebnisse selbst.
