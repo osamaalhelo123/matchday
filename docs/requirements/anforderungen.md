@@ -1,7 +1,7 @@
 # Detaillierte funktionale Anforderungen – MatchDay
 
 **Modul:** Software Engineering · Hochschule Flensburg · WS 2026/27  
-**Stand:** 18.11.2026 (aktualisiert nach Nutzerentscheidungen und Regelrecherche) · **Status:** fachlicher Entwurf für Phase 1 / v0.1  
+**Stand:** 24.11.2026 (überarbeitet nach Professorengespräch vom 20.11.2026) · **Status:** fachlicher Entwurf für Phase 1 / v0.1  
 **Ablage:** `docs/requirements/anforderungen.md`  
 **Quellen:** [Produktvision](vision.md) · [Zielbaum](ziele.md) · [Stakeholder](stakeholder.md) · [User Stories](user-stories.md) · [Interviews](erhebung/interview-gesamtauswertung-fuer-claude.md) · [Systemvergleich](erhebung/systemvergleich.md)
 
@@ -12,7 +12,7 @@
 - **MVP / MUSS:** Turnier und Teams anlegen, **einfaches Jeder-gegen-jeden** (jede Paarung genau einmal), Endstände erfassen und korrigieren, Liga-Rangliste anzeigen sowie Daten auf demselben Gerät erhalten.
 - **Nicht Bestandteil des MVP:** K.-o.-Turnierbaum, kombinierte Gruppenphase/K.-o.-Runden, Rückrunde, Tor-für-Tor-Live-Erfassung, einzelne Spieler-/Kartenstatistiken, Benutzerkonten, Veröffentlichung als Online-Plattform.
 - **K.-o.-Modus:** allenfalls **optionale spätere Erweiterung** nach erfolgreichem Abschluss und Test des MVP; **nicht** als Pflicht, Zusage oder Akzeptanzkriterium für Release v1.0 behandeln.
-- **Präzisierung:** `REQ-xx` bezeichnet eine funktionale Anforderung. `US-xx` und `AK-xx-xx` stammen aus [user-stories.md](user-stories.md); Ziel-IDs `Zx` aus [ziele.md](ziele.md). Konkrete **NFR/Randbedingungen** folgen im Dokument `nichtfunktional.md`, die endgültige MoSCoW-Begründung in `priorisierung.md`.
+- **Präzisierung:** `REQ-xx` bezeichnet eine funktionale Anforderung. `US-xx` und `AK-xx-xx` stammen aus [user-stories.md](user-stories.md); Ziel-IDs `Zx` aus [ziele.md](ziele.md). Konkrete **Qualitätsanforderungen und Randbedingungen** stehen im Dokument `nichtfunktional.md`, die endgültige MoSCoW-Begründung in `priorisierung.md`.
 - **Reifegrad:** Bestätigte Kernfunktionen sind fachlich gewollt. Die Entscheidungen `OFF-01` (4–8 Teams) und `OFF-04` (Teamsperre nach Spielplanerstellung) wurden am 18.11.2026 vom Projektverfasser bestätigt. `OFF-03` (vollständiger Gleichstand) wurde ebenfalls am 18.11.2026 bestätigt: Bei identischen Punkten, identischer Tordifferenz und identischen erzielten Toren wird derselbe Tabellenplatz vergeben.
 
 ## 2. Übersicht und Zuordnung
@@ -23,7 +23,7 @@
 | REQ-06–REQ-07 | Liga-Spielplan | US-03, US-08 | Z2 |
 | REQ-08–REQ-09 | Ergebnisse | US-04, US-05 | Z2 |
 | REQ-10–REQ-13 | Ligatabelle und Rangfolge | US-06, US-07, US-08 | Z3 |
-| REQ-14–REQ-16 | Datenerhalt und einfache Nutzung | US-02, US-08, US-09 | Z4 |
+| REQ-14–REQ-17 | Datenerhalt, einfache und lokale Nutzung | US-02, US-08, US-09 | Z4 |
 
 ## 3. Funktionale Anforderungen (MVP)
 
@@ -34,7 +34,7 @@
 
 **Anforderung (MUSS):** Das System muss der Turnierleitung ermöglichen, ein Liga-Turnier mit einem nicht leeren Namen anzulegen.
 
-**Prüfbeispiel / spätere Testgrundlage:** Ein Turnier mit „Freitagscup“ wird angezeigt; eine Eingabe aus nur Leerzeichen wird abgewiesen.
+**Prüfbeispiel / spätere Testgrundlage:** Ein Turnier mit „Freitagscup“ wird angezeigt; eine Eingabe aus nur Leerzeichen wird mit einem verständlichen Hinweis abgewiesen.
 
 **Verknüpfung:** US-01 / AK-01-01 bis AK-01-03  
 **Quelle:** Projektkonzept; INT-02 B1  
@@ -108,7 +108,7 @@
 
 #### REQ-08 – Endstand eines Spiels erfassen
 
-**Anforderung (MUSS):** Das System muss für eine Begegnung zwei nichtnegative ganze Torzahlen als Endstand speichern können; fehlende, negative und nicht ganzzahlige Werte dürfen nicht als Ergebnis gespeichert werden.
+**Anforderung (MUSS):** Das System muss für eine Begegnung zwei nichtnegative ganze Torzahlen als Endstand speichern können; fehlende, negative und nicht ganzzahlige Werte dürfen nicht als Ergebnis gespeichert werden; die Anwendung zeigt dafür eine verständliche Fehlermeldung.
 
 **Prüfbeispiel / spätere Testgrundlage:** 0:0 und 2:1 werden gespeichert; -1:2, 1,5:0 und leere Eingaben werden abgewiesen.
 
@@ -174,7 +174,7 @@
 
 #### REQ-14 – Turnierdaten lokal erhalten
 
-**Anforderung (MUSS):** Das System muss den Turniernamen, die Mannschaften, den erzeugten Spielplan und gespeicherte Ergebnisse im gleichen unterstützten Browser nach einem Neuladen wiederherstellen.
+**Anforderung (MUSS):** Das System muss den Turniernamen, die Mannschaften, den erzeugten Spielplan und gespeicherte Ergebnisse im gleichen unterstützten Browser nach einem Neuladen sowie nach Schließen und erneutem Öffnen an derselben lokalen Anwendungsadresse wiederherstellen, sofern der Browserspeicher nicht gelöscht wurde.
 
 **Prüfbeispiel / spätere Testgrundlage:** Turnier mit 5 Teams und zwei Ergebnissen anlegen, Seite neu laden: Turnier, Spiele, Ergebnisse und daraus berechnete Tabelle sind unverändert vorhanden.
 
@@ -201,6 +201,16 @@
 **Verknüpfung:** US-08 / AK-08-01 bis AK-08-03  
 **Quelle:** Projektkonzept; stakeholder.md NR-02  
 **Status:** Bestätigter MVP-Umfang; kein Online-Portal
+
+#### REQ-17 – Kernfunktionen ohne Internet nutzen
+
+**Anforderung (MUSS):** Nach dem vorgesehenen lokalen Start muss MatchDay ohne aktive Internetverbindung die vorhandenen Turniere anzeigen, Teams vor der Spielplanerstellung verwalten, Spielpläne generieren, Endstände eingeben oder korrigieren und Tabellen berechnen können. Für diese Kernfunktionen darf keine Netzverbindung zu einem externen Dienst erforderlich sein.
+
+**Prüfbeispiel / spätere Testgrundlage:** Anwendung lokal starten, Internetverbindung trennen, ein Turnier mit 4 Teams anlegen, Spielplan erzeugen, Ergebnis eintragen und Tabelle kontrollieren. Kein Online-Konto und kein externer Dienst werden benötigt.
+
+**Verknüpfung:** US-09 / AK-09-04 (ergänzt) · Z4.1 · RB-01 / RB-05  
+**Quelle:** Projektkonzept (lokale Web-App); ursprünglicher NFR-04; fachliche Neueinordnung nach Professorengespräch 20.11.2026  
+**Status:** **Korrekturentwurf** für den Requirements-Review; technisch im Architekturentwurf absichern
 
 ## 4. Fachliche Berechnungsregeln
 
