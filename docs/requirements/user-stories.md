@@ -1,7 +1,7 @@
 # Epics, User Stories und Akzeptanzkriterien – MatchDay
 
 **Modul:** Software Engineering · Hochschule Flensburg · WS 2026/27  
-**Stand:** 18.11.2026 · **Status:** Entwurf, vom Projektverfasser zu prüfen  
+**Stand:** 28.11.2026 · **Status:** nach bestätigten MVP-Entscheidungen aktualisierter Entwurf für Review v0.1  
 **Ablage:** `docs/requirements/user-stories.md`  
 **Grundlagen:** [Vision](vision.md) · [Zielbaum](ziele.md) · [Stakeholder/Nutzerrollen](stakeholder.md) · [Interviews](erhebung/interview-gesamtauswertung-fuer-claude.md)
 
@@ -11,7 +11,7 @@
 - **User Story:** Ein Nutzerwunsch im Muster **„Als [Rolle] möchte ich [Funktion], damit [Nutzen].“**
 - **Akzeptanzkriterium (AK):** Eine beobachtbare Bedingung, anhand der wir prüfen können, ob eine User Story erfüllt ist.
 
-**Wichtige Abgrenzung:** Die folgenden Geschichten sind *fachliche Entwürfe*, keine bereits programmierten oder endgültig freigegebenen Anforderungen. Präzise Grenzen und Sonderregeln werden anschließend in `anforderungen.md` als `REQ-xx` festgelegt. Die Akzeptanzkriterien hier sind ein Ausgangspunkt für spätere Tests.
+**Wichtige Abgrenzung:** Die folgenden Geschichten sind *fachliche Entwürfe*, keine bereits programmierten Funktionen. Die inzwischen bestätigten Grenzen und Sonderregeln sind in `anforderungen.md` als `REQ-xx` präzisiert. Die Akzeptanzkriterien hier sind ein Ausgangspunkt für spätere Tests.
 
 ## 2. Übersicht der Epics
 
@@ -44,8 +44,9 @@
 - **AK-02-01:** Vor der Spielplanerstellung kann eine Mannschaft mit Namen hinzugefügt und in der Liste angezeigt werden.
 - **AK-02-02:** Der Name einer vorhandenen Mannschaft kann vor der Spielplanerstellung geändert werden.
 - **AK-02-03:** Eine Mannschaft kann vor der Spielplanerstellung entfernt werden; sie erscheint anschließend nicht mehr in der Liste.
+- **AK-02-04:** Nach der Spielplanerstellung sind Hinzufügen, Umbenennen und Entfernen von Teams gesperrt; das System erklärt den Grund (`REQ-15`).
 
-**Zielbezug:** Z1.2 · **Quelle/Begründung:** Projektkonzept; INT-01 D7; INT-02 D7; nach Spielplanerstellung: OFF-04
+**Zielbezug:** Z1.2 · **Quelle/Begründung:** Projektkonzept; INT-01 D7; INT-02 D7; Teamsperre nach Spielplanerstellung am 18.11.2026 bestätigt (OFF-04)
 
 ### US-03 – Liga-Spielplan erzeugen (EP-02)
 
@@ -55,8 +56,9 @@
 - **AK-03-01:** Bei 4 Mannschaften erzeugt die App genau 6 unterschiedliche Begegnungen.
 - **AK-03-02:** Bei 5 Mannschaften erzeugt die App genau 10 unterschiedliche Begegnungen.
 - **AK-03-03:** Jedes mögliche Mannschaftspaar tritt genau einmal gegeneinander an; eine Mannschaft spielt nicht gegen sich selbst.
+- **AK-03-04:** Bei 3 oder 9 Teams wird die Spielplanerstellung abgelehnt; zulässig sind 4 bis 8 Teams (`REQ-05`).
 
-**Zielbezug:** Z2.1 · **Quelle/Begründung:** Projektkonzept; INT-02 C3/D2; INT-01 D2; Spielrunden/Pausen: OFF-02
+**Zielbezug:** Z2.1 · **Quelle/Begründung:** Projektkonzept; INT-02 C3/D2; INT-01 D2; nur eine einfache Liga-Runde im MVP; keine separate Pausenoptimierung (OFF-02)
 
 ### US-04 – Spielergebnis eintragen (EP-03)
 
@@ -97,13 +99,14 @@
 
 **Akzeptanzkriterien:**
 - **AK-07-01:** Mannschaften mit mehr Punkten stehen vor Mannschaften mit weniger Punkten.
-- **AK-07-02:** Bei gleicher Punktzahl wird zunächst nach Tordifferenz und danach nach erzielten Toren sortiert (Vorschlag aus Projektkonzept; letzte Gleichstandsregel: OFF-03).
+- **AK-07-02:** Bei gleicher Punktzahl wird zunächst nach Tordifferenz und danach nach erzielten Toren sortiert.
+- **AK-07-03:** Bei vollständiger Gleichheit von Punkten, Tordifferenz und erzielten Toren wird derselbe Tabellenplatz angezeigt; kein Entscheidungsspiel wird automatisch angelegt (`REQ-12`).
 
-**Zielbezug:** Z3.2 · **Quelle/Begründung:** Projektkonzept REQ-05 (Entwurf); INT-01/02/03 D5; OFF-03
+**Zielbezug:** Z3.2 · **Quelle/Begründung:** Projektkonzept REQ-05 (Entwurf); INT-01/02/03 D5; Gleichstandsregel am 18.11.2026 bestätigt (OFF-03)
 
 ### US-08 – Spielplan, Ergebnisse und Tabelle ansehen (EP-04)
 
-**User Story:** Als **Teilnehmende oder zuschauende Person** möchte ich **Spielplan, Ergebnisse und Tabelle auf dem verwendeten Gerät sehen**, damit **ich den Turnierverlauf verfolgen kann**.
+**User Story:** Als **Turnierleitung** möchte ich **Spielplan, Ergebnisse und Tabelle auf meinem Gerät anzeigen**, damit **ich den Turnierverlauf verfolgen kann**.
 
 **Akzeptanzkriterien:**
 - **AK-08-01:** Die Anwendung zeigt den erzeugten Spielplan mit den Begegnungen an.
@@ -120,6 +123,7 @@
 - **AK-09-01:** Nach dem Neuladen im gleichen unterstützten Browser sind Turniername und Mannschaften wieder vorhanden.
 - **AK-09-02:** Ein bereits erzeugter Spielplan und gespeicherte Endstände bleiben nach dem Neuladen verfügbar.
 - **AK-09-03:** Die daraus berechnete Tabelle entspricht nach dem Neuladen weiterhin den gespeicherten Ergebnissen.
+- **AK-09-04:** Nach dem lokalen Start sind die Kernfunktionen ohne aktive Internetverbindung nutzbar (`REQ-17`); eine Synchronisierung zwischen Geräten wird nicht zugesagt.
 
 **Zielbezug:** Z4.1 · **Quelle/Begründung:** Projektkonzept NFR-02 (Entwurf); Vision; INT-01/02/03 F2
 
@@ -131,17 +135,19 @@
 - Öffentliche Online-Plattform, eigene Benutzerkonten oder App-Store-Veröffentlichung: außerhalb der aktuellen Produktvision.
 - Live-Eingabe jedes Tores während des Spiels: Wunsch aus INT-02 C2, jedoch noch nicht verbindlich (OFF-06).
 
-## 5. Entscheidungen, die später konkretisiert werden müssen
+## 5. Status der früher offenen Entscheidungen und Review
 
-| ID | Offene Frage | Warum relevant? |
+| ID | Entscheidung / Status | Bezug |
 |---|---|---|
-| **OFF-01** | Welche Mindest- und Höchstzahl von Teams wird unterstützt? | Befragte nennen unterschiedliche Höchstzahlen (10, 20, 32); Testfälle brauchen einen verbindlichen Wert. |
-| **OFF-02** | Bleibt es bei einer Einfachrunde? Sind Spieltage/faire Pausen nötig? | Die Interviews nennen auch Hin-/Rückrunde und Pausenwünsche; erstes Ziel ist eine kleine Liga. |
-| **OFF-03** | Welche letzte Regel gilt bei vollständigem Gleichstand? | Punkte, Tordifferenz und Tore reichen nicht immer für eine eindeutige Reihenfolge. |
-| **OFF-04** | Sind Teamänderungen nach Spielplan- oder Ergebnisanlage erlaubt? | Die Wirkung auf bestehende Begegnungen und Ergebnisse muss festgelegt werden. |
-| **OFF-05** | Welche Geräte und Browser unterstützt die erste Version? | Die Interviews nennen Handy, Tablet und PC; ein Testmaßstab fehlt noch. |
-| **OFF-06** | Brauchen wir Tor-für-Tor-Eingabe oder individuelle Spielerstatistiken? | Zusatzaufwand gegenüber dem kleinen MVP; zunächst nicht im Kernumfang. |
+| **OFF-01** | **Bestätigt 18.11.2026:** 4 bis 8 Mannschaften | REQ-05, AK-03-04 |
+| **OFF-02** | **MVP-Umfang festgelegt:** eine Jeder-gegen-jeden-Runde; keine verpflichtende Rückrunde oder Pausenoptimierung | REQ-06 |
+| **OFF-03** | **Bestätigt 18.11.2026:** Punkte → Tordifferenz → Tore; bei vollständiger Gleichheit geteilter Rang | REQ-12, AK-07-03 |
+| **OFF-04** | **Bestätigt 18.11.2026:** Teamliste nach Spielplanerstellung gesperrt | REQ-15, AK-02-04 |
+| **OFF-05** | Qualitätsziel für Desktop in `nichtfunktional.md` beschrieben; Smartphone-Unterstützung im MVP nicht zugesagt | NFR-01, RB-01 |
+| **OFF-06** | Zusätzliche Spielerstatistiken und Live-Torereignisse gehören nicht zum Liga-MVP | Abgrenzung des Umfangs |
 
-**Nächster Schritt:** Diese Stories werden in `anforderungen.md` zu testbaren `REQ-xx` verfeinert. Nichtfunktionale Anforderungen (z. B. Bedienbarkeit, unterstützte Geräte, Leistung) folgen gesondert in `nichtfunktional.md`; die MoSCoW-Priorisierung erfolgt in `priorisierung.md`. Die endgültigen Entscheidungen trifft der Projektverfasser.
+**Review-Hinweis:** Die Rolle in US-08 ist für das **MVP** als Turnierleitung präzisiert. Zuschauende Personen bleiben Stakeholder, solange sie nicht selbst mit der App interagieren. Die drei Interviewprotokolle und die 100-Dollar-Auswertung bleiben unverändert. Neue bzw. präzisierte Akzeptanzkriterien müssen später den Tests zugeordnet werden.
+
+**Nächster Schritt:** `review-v0.1.md` und `docs/traceability.md` mit den aktuellen REQ-, NFR-, UC- und AK-IDs abgleichen. Bis zur Durchführung und Dokumentation der Tests sind die Akzeptanzkriterien **geplant**, nicht als bestanden nachgewiesen.
 
 **Transparenz zur KI-Nutzung:** Die Stories und Akzeptanzkriterien sind von ChatGPT anhand des Projektkonzepts, der Interviews und der bisher erstellten MatchDay-Unterlagen als **Vorschläge** formuliert. Sie wurden nicht wortwörtlich von den Befragten vorgegeben und müssen vom Projektverfasser geprüft werden.
