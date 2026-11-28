@@ -1,7 +1,7 @@
 # Priorisierung – MatchDay (Phase 1)
 
 **Projekt:** MatchDay · Software Engineering · WS 2026/27  
-**Stand:** 20.11.2026 · **Status:** Priorisierungsentwurf für den Requirements-Review / Tag v0.1  
+**Stand:** 28.11.2026 · **Status:** Korrektur nach Professorenfeedback für den Requirements-Review / Tag v0.1  
 **Ablage:** `docs/requirements/priorisierung.md`
 
 ## 1. Ziel und Methode
@@ -24,7 +24,7 @@ Drei Befragte haben jeweils **100 Dollar** auf dieselben sieben Funktionsbereich
 | 1 | Tabelle automatisch berechnen | 20 | 23 | 20 | 21,0 | REQ-10–REQ-13 |
 | 2 | Spielplan automatisch erzeugen | 20 | 20 | 15 | 18,3 | REQ-05–REQ-07 |
 | 3 | Turnier anlegen | 15 | 14 | 15 | 14,7 | REQ-01 |
-| 4 | Daten bleiben nach dem Neuladen erhalten | 15 | 12 | 15 | 14,0 | REQ-14 / NFR-05 |
+| 4 | Daten bleiben nach dem Neuladen erhalten | 15 | 12 | 15 | 14,0 | REQ-14 |
 | 5 | Mannschaften verwalten | 10 | 12 | 15 | 12,3 | REQ-02–REQ-04, REQ-15 |
 | 6 | Ergebnisse eintragen und korrigieren | 10 | 14 | 10 | 11,3 | REQ-08–REQ-09 |
 | 7 | Spielerinnen und Spieler je Mannschaft verwalten | 10 | 5 | 10 | 8,3 | Nicht im MVP |
@@ -36,9 +36,9 @@ Drei Befragte haben jeweils **100 Dollar** auf dieselben sieben Funktionsbereich
 
 ## 3. MoSCoW für funktionale Anforderungen
 
-### 3.1 MUSS (Must) – 16 verbindliche REQ des Liga-MVP
+### 3.1 MUSS (Must) – 17 funktionale REQ des Liga-MVP
 
-Die bestehende Datei `anforderungen.md` kennzeichnet **REQ-01 bis REQ-16 bereits durchgängig als MUSS**. Wir übernehmen diese Einstufung, statt stillschweigend einzelne Anforderungen herabzustufen.
+Die bestehende Datei `anforderungen.md` kennzeichnet **REQ-01 bis REQ-17 als MUSS**. Wir übernehmen diese Einstufung, statt stillschweigend einzelne Anforderungen herabzustufen.
 
 | ID | Anforderung | Priorität | Begründung | Quelle / Bezug |
 |---|---|---|---|---|
@@ -58,6 +58,7 @@ Die bestehende Datei `anforderungen.md` kennzeichnet **REQ-01 bis REQ-16 bereits
 | REQ-14 | Turnierdaten lokal behalten | **MUSS** | Keine erneute Eingabe nach Neuladen; Voraussetzung für praktische Nutzung. | US-09; Projektvision |
 | REQ-15 | Teamänderungen nach Spielplan sperren | **MUSS** | Verhindert inkonsistente Begegnungen und reduziert Komplexität. | Entscheidung 18.11.; REQ-02–04 |
 | REQ-16 | Anzeigen ohne Benutzerkonto | **MUSS** | Ermöglicht unkomplizierte Nutzung auf einem Gerät ohne Server. | US-08; Projektvision |
+| REQ-17 | Offline-Nutzung nach lokalem Start | **MUSS (Korrekturentwurf)** | Kernfunktionen sollen ohne Netzverbindung vor Ort nutzbar bleiben. | US-09/AK-09-04 (in aktualisierter `user-stories.md`); frühere NFR-04 |
 
 ### 3.2 SOLL (Should) / KANN (Could) – derzeit keine zusätzlich freigegebene REQ-ID
 
@@ -73,21 +74,17 @@ Aktuell ist **keine zusätzliche funktionale Anforderung mit einer eigenen REQ-I
 | Öffentliche Online-Live-Tabelle, Konten, Cloud-Synchronisation | **NICHT IN v1.0** | Widerspricht dem lokal begrenzten Einzelplatz-MVP. |
 | Live-Erfassung einzelner Tore während des Spiels | **NICHT IN v1.0** | Bisherige Anforderungen erlauben Endstände und spätere Korrektur. |
 
-## 4. Qualitätsanforderungen und Randbedingungen
+## 4. Qualitätsanforderungen und Randbedingungen – Korrektur nach Professorenfeedback
 
-Die sieben bereits dokumentierten **NFR-01 bis NFR-07** werden für die erste Version als **vorläufig MUSS** geführt, weil sie den zugesagten lokalen, zuverlässigen Betrieb absichern. Die **konkreten Messwerte / Browser** stammen teilweise aus Projektvorschlägen und sind **vor dem Tag v0.1 zu bestätigen**; keine Behauptung, dass die Tests schon bestanden wären.
+Für das Liga-MVP verbleiben **drei aktive, messbare Qualitätsanforderungen** (konkrete Messwerte vor v0.1 prüfen):
 
-| ID | Qualitätsziel | Vorläufige Priorität | Warum? |
+| ID | Qualitätsziel | Priorität | Begründung |
 |---|---|---|---|
-| NFR-01 | Chrome / Edge auf Windows; Desktop | **MUSS (vorläufig)** | Prüfbare Mindestumgebung für die Bedienung; konkrete Freigabe noch nötig. |
-| NFR-02 | Reaktionszeit ≤ 2 s (8 Teams) | **MUSS (vorläufig)** | Automatische Tabellenaktualisierung soll ohne merkbare Wartezeit erfolgen. |
-| NFR-03 | Ergebnis erfassen ≤ 60 s | **MUSS (vorläufig)** | Schneller Ablauf für kleine Turniere; an INT-01/02 E4 angelehnt. |
-| NFR-04 | Kernfunktionen offline | **MUSS (vorläufig)** | Lokales Konzept ohne Abhängigkeit von Hallen-WLAN. |
-| NFR-05 | Datenerhalt im gleichen Browser | **MUSS (vorläufig)** | REQ-14 muss auch nach Schließen/Neustart zuverlässig gelten. |
-| NFR-06 | Eindeutige Fehlermeldungen | **MUSS (vorläufig)** | Ungültige Eingaben müssen erkennbar abgewiesen werden. |
-| NFR-07 | Ohne Login / ohne externe Übertragung | **MUSS (vorläufig)** | Datenminimierung und niedriger Implementierungsaufwand. |
+| NFR-01 | Desktop-Kompatibilität Chrome/Edge auf Windows | **MUSS (vorläufig)** | Nachvollziehbare unterstützte Mindestumgebung. |
+| NFR-02 | Ergebnisänderung und Tabellenaktualisierung ≤ 2 s | **MUSS (vorläufig)** | Reaktionszeit ist ein überprüfbares Qualitätsmerkmal. |
+| NFR-03 | Endstand nach Einführung ≤ 60 s erfassbar | **MUSS (vorläufig)** | Bedienbarkeit ist ein überprüfbares Qualitätsmerkmal. |
 
-Die Randbedingungen **RB-01 bis RB-04** sind Umfangs-/Projektgrenzen (lokale App, 4–8 Teams, Markdown mit IDs, Teamsperre) und **keine optionalen Zusatzfeatures**. Details stehen in [`nichtfunktional.md`](nichtfunktional.md).
+Alte **NFR-04 bis NFR-07** waren überwiegend funktionales Verhalten bzw. technische Rahmenbedingungen. Sie wurden in `nichtfunktional.md` sauber auf bestehende `REQ-` oder `RB-` umverteilt. Besonders: **RB-04 (Teamsperre) entspricht REQ-15** und bleibt nicht als eigene Randbedingung stehen. Die Umstellung beruht auf dem Feedback des Professors vom 20.11.2026 sowie fachlicher Präzisierung; keine Umsetzungs- oder Testergebnisse werden vorweggenommen.
 
 ## 5. Abhängigkeiten und Umsetzungsreihenfolge (Vorschlag)
 
@@ -95,14 +92,14 @@ Die Randbedingungen **RB-01 bis RB-04** sind Umfangs-/Projektgrenzen (lokale App
 2. **Liga-Spielplan:** REQ-06–REQ-07 (Paarungen erzeugen und anzeigen).
 3. **Ergebnisse:** REQ-08–REQ-09 (gültige Endstände, Korrektur).
 4. **Berechnung und Anzeige:** REQ-10–REQ-13 (Punkte, Tore, Reihenfolge, sichtbare Tabelle).
-5. **Zuverlässigkeit:** REQ-14 und REQ-16 (lokaler Datenerhalt, Anzeige ohne Konto).
-6. **Fortlaufend:** NFR-01–NFR-07 überprüfen und Kernlogik mit Unit-Tests absichern.
+5. **Zuverlässigkeit:** REQ-14, REQ-16 und REQ-17 (lokaler Datenerhalt, Anzeige ohne Konto, Offline-Nutzung).
+6. **Fortlaufend:** NFR-01–NFR-03 überprüfen und Kernlogik mit Unit-Tests absichern.
 
 **Hinweis:** Diese Reihenfolge ist ein Arbeitsvorschlag für Claude, keine Änderung der MUSS-Prioritäten. In der tatsächlichen Umsetzung müssen Abhängigkeiten, Tests und Architektur gemeinsam betrachtet werden.
 
 ## 6. Prüfung vor Freigabe v0.1
 
-- [ ] REQ-01 bis REQ-16 auf Konsistenz mit `user-stories.md`, `use-cases.md`, `ziele.md` und dem Glossar überprüfen.
+- [ ] REQ-01 bis REQ-17 auf Konsistenz mit `user-stories.md`, `use-cases.md`, `ziele.md` und dem Glossar überprüfen.
 - [ ] Ältere Dokumente mit den Entscheidungen vom 18.11.2026 abgleichen: 4–8 Teams, Einfachrunde, Teamsperre und geteilter Rang.
 - [ ] NFR-Messwerte, Browser und Technologieauswahl mit dem Projektverfasser bzw. Prof. Petersen klären; gegebenenfalls NFR anpassen.
 - [ ] Änderungsanforderung des Professors vom 13.11.2026 gesondert beschaffen und als Change Request behandeln.
@@ -110,8 +107,8 @@ Die Randbedingungen **RB-01 bis RB-04** sind Umfangs-/Projektgrenzen (lokale App
 
 ## 7. Quellen
 
-- [Funktionale Anforderungen](anforderungen.md) – REQ-01 bis REQ-16 und bestätigte MVP-Regeln.
-- [Nichtfunktionale Anforderungen](nichtfunktional.md) – NFR-01 bis NFR-07, RB-01 bis RB-04.
+- [Funktionale Anforderungen](anforderungen.md) – REQ-01 bis REQ-17 und bestätigte MVP-Regeln.
+- [Nichtfunktionale Anforderungen](nichtfunktional.md) – NFR-01 bis NFR-03, RB-01 bis RB-03 und RB-05.
 - [User Stories](user-stories.md), [Produktvision](vision.md) und [Zielbaum](ziele.md).
 - [Interview INT-01](erhebung/interview-01.md), [INT-02](erhebung/interview-02.md), [INT-03](erhebung/interview-03.md), jeweils F2.
 - [Interview-Gesamtauswertung](erhebung/interview-gesamtauswertung-fuer-claude.md) – qualitative Auswertung; hier werden die Originalwerte wiedergegeben.
