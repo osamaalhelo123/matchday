@@ -1,9 +1,9 @@
 # Detaillierte funktionale Anforderungen – MatchDay
 
 **Modul:** Software Engineering · Hochschule Flensburg · WS 2026/27  
-**Stand:** 24.11.2026 (überarbeitet nach Professorengespräch vom 20.11.2026) · **Status:** fachlicher Entwurf für Phase 1 / v0.1  
+**Stand:** 28.11.2026 (Querverweis korrigiert; fachlich nach Professorengespräch vom 20.11.2026) · **Status:** fachlicher Entwurf für Phase 1 / v0.1  
 **Ablage:** `docs/requirements/anforderungen.md`  
-**Quellen:** [Produktvision](vision.md) · [Zielbaum](ziele.md) · [Stakeholder](stakeholder.md) · [User Stories](user-stories.md) · [Interviews](erhebung/interview-gesamtauswertung-fuer-claude.md) · [Systemvergleich](erhebung/systemvergleich.md)
+**Quellen:** [Produktvision](vision.md) · [Zielbaum](ziele.md) · [Stakeholder](stakeholder.md) · [User Stories](user-stories.md) · [Interviews](erhebung/interview-gesamtauswertung-fuer-claude.md) · [Systemvergleich](../../systemvergleich.md)
 
 ## 1. Ziel, Geltungsbereich und Leseregeln
 
