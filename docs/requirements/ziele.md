@@ -1,85 +1,75 @@
 # Ziele und Zielbaum – MatchDay
 
 **Modul:** Software Engineering · Hochschule Flensburg · WS 2026/27  
-**Stand:** 18.11.2026 · **Status:** Entwurf für Phase 1 / Meilenstein v0.1  
-**Bezug:** [Produktvision](vision.md), [Stakeholder und Kontextfacetten](stakeholder.md), [Interviews INT-01 bis INT-03](erhebung/interview-gesamtauswertung-fuer-claude.md)
+**Stand:** 27.11.2026 · **Status:** überarbeiteter Entwurf nach dem Feedback von Prof. Petersen vom 20.11.2026  
+**Bezüge:** [Produktvision](vision.md) · [Funktionale Anforderungen](anforderungen.md) · [Nichtfunktionale Anforderungen](nichtfunktional.md) · [Interviews](erhebung/interview-gesamtauswertung-fuer-claude.md)
 
-## 1. Hauptziel
+## 1. Warum wird der Zielbaum korrigiert?
 
-**Z0 – Hobby-Fußballturniere einfach und nachvollziehbar organisieren.** MatchDay soll die Turnierleitung bei der Vorbereitung, Durchführung und Auswertung kleiner Hobby-Fußballturniere unterstützen. Spielpläne und Tabellen sollen weniger manuelle Arbeit verursachen; Ergebnisse und Platzierungen sollen übersichtlich erkennbar sein.
+Prof. Petersen hat im Gespräch vom 20.11.2026 (etwa 02:30–04:30) erklärt: **Ein Ziel beschreibt einen gewünschten Zustand oder Nutzen, nicht bloß eine Tätigkeit oder eine App-Funktion.** Bisherige Formulierungen wie „Turnier anlegen“ und „Spielplan erzeugen“ waren deshalb an einigen Stellen eher Funktionen als Ziele.
 
-Die Ziele sind zunächst **Projektziele**, keine endgültig freigegebenen Anforderungen. Konkrete Regeln, Grenzwerte und Akzeptanzkriterien werden in `anforderungen.md` und `nichtfunktional.md` festgelegt.
+Die **Funktionen** stehen weiterhin in `anforderungen.md` und werden über `REQ`-IDs mit den folgenden **Zielen** verknüpft. Es werden keine neuen Funktionen zugesagt.
 
-## 2. Teilziele und Begründung
+## 2. Hauptziel
 
-| ID | Teilziel | Begründung / Quelle |
-|---|---|---|
-| **Z1** | **Turnier vorbereiten** | Turnierleitung benötigt einen klaren Ausgangspunkt für die Organisation (Projektkonzept; INT-02 B1). |
-| Z1.1 | Turnier mit Namen anlegen | Ausgangspunkt aller weiteren Vorgänge (Projektkonzept). |
-| Z1.2 | Mannschaften erfassen und verwalten | Teamaufteilung und Teamanzahl unterscheiden sich je Turnier (INT-01/02 D1, D7). |
-| **Z2** | **Spielbetrieb organisieren** | Manuelle Spielpläne kosten Zeit und können unübersichtlich sein (INT-02 C3; F1). |
-| Z2.1 | Spielplan automatisch erstellen | Hohe Priorität in der 100-Dollar-Methode: Ø 18,3 $ (INT-01–03 F2). |
-| Z2.2 | Spielergebnisse erfassen und bei Fehlern korrigieren | Unklare Endstände und Korrekturbedarf (INT-01/02 C2, D6). |
-| **Z3** | **Ergebnisse transparent auswerten** | Manuelle Berechnung und unklare Tabellenstände waren Interviewprobleme (INT-01 B4/C3; INT-02 C2). |
-| Z3.1 | Punkte, Tore und Tordifferenz korrekt aus Ergebnissen ableiten | Einheitliches 3/1/0-Punktesystem (alle Interviews D4); Tordifferenz als mögliches Sortierkriterium (D5). |
-| Z3.2 | Tabelle mit Platzierungen und Ergebnissen übersichtlich anzeigen | Höchste Funktionspriorität: Tabellenberechnung Ø 21,0 $ (INT-01–03 F2). |
-| **Z4** | **Kleine, lokal nutzbare Lösung bereitstellen** | Bewusste Projektbegrenzung aus Produktvision und Projektkonzept. |
-| Z4.1 | Turnierdaten auf demselben Gerät nach Neuladen erhalten | Kernnutzen aus Projektkonzept / Produktvision. |
-| Z4.2 | Bedienung und Lesbarkeit auf dem vorgesehenen Gerät ermöglichen | Interviewwunsch nach einfacher Geräte-Nutzung (INT-01–03 E1/E2); unterstützte Bildschirmgrößen noch festzulegen. |
+**Z0 – Kleine Hobby-Fußballturniere mit weniger Organisationsaufwand und nachvollziehbaren Ergebnissen durchführen.**
 
-## 3. Zielbaum (UND / ODER / EXCLUDE)
+Gewünschter Zustand: Eine Turnierleitung benötigt für die Planung weniger manuelle Arbeit; während des Turniers sind Begegnungen, Ergebnisse und Tabellenstände vollständig, widerspruchsfrei und verständlich. Ob dieses Ziel erreicht wird, lässt sich später mithilfe der zugeordneten Anforderungen und Tests überprüfen. Eine konkrete Zeitersparnis wurde noch nicht gemessen.
 
-**UND:** Z0 benötigt Z1, Z2, Z3 und Z4 gemeinsam. Die jeweiligen Unterziele ergänzen sich ebenfalls.  
-**ODER:** Für die automatische Spielplanerstellung gibt es mehrere mögliche Varianten. **Für die erste Version ist nur die einfache Liga (jede Paarung einmal) vorgesehen**; Hin- und Rückrunde sind eine mögliche spätere Erweiterung, noch keine zugesagte Funktion.  
-**EXCLUDE:** Die bisher gewählte lokale Einzelplatzlösung schließt **für die erste Version** eine öffentliche Live-Plattform mit eigenen Benutzerkonten aus. Dies ist eine Projektabgrenzung, kein technischer Widerspruch für alle zukünftigen Versionen.
+## 3. Teilziele und überprüfbare Hinweise
+
+| Ziel-ID | Gewünschter Zustand / Nutzen | Woran wir ihn später prüfen | Verknüpfte Anforderungen |
+|---|---|---|---|
+| **Z1** | **Geringerer Aufwand bei der Turniervorbereitung** | Eine gültige Teamliste und ein vollständiger Spielplan liegen ohne manuelle Suche nach Paarungen vor. | REQ-01 bis REQ-07 |
+| Z1.1 | Vollständige und eindeutige Mannschaftsdaten | Für ein Turnier sind 4–8 eindeutig benannte Teams hinterlegt. | REQ-02, REQ-05 |
+| Z1.2 | Keine nachträglich widersprüchlichen Teamzuordnungen | Nach Spielplanerstellung werden Teamänderungen verhindert. | REQ-15 |
+| **Z2** | **Weniger Fehler und Widersprüche während des Spielbetriebs** | Begegnungen und Endstände sind gültig; Korrekturen wirken sich konsistent aus. | REQ-06 bis REQ-09 |
+| Z2.1 | Vollständige, eindeutige Begegnungen | Jede Paarung kommt bei einer einfachen Liga genau einmal vor. | REQ-06, REQ-07 |
+| Z2.2 | Korrekte Ergebnisse auch nach Änderungen | Eine Ergebniskorrektur führt zu richtig neu berechneten Statistikwerten. | REQ-08 bis REQ-13 |
+| **Z3** | **Transparente und verlässliche Ligatabelle** | Platzierung und Punkte sind aus Endständen und bekannten Regeln ableitbar. | REQ-10 bis REQ-13 |
+| Z3.1 | Einheitliche Punkte- und Torbewertung | 3/1/0-Punkte-Regel und Tordifferenz werden immer gleich angewandt. | REQ-10, REQ-11 |
+| Z3.2 | Nachvollziehbare Rangfolge ohne willkürlichen Sieger | Reihenfolge nach Punkten, Tordifferenz, Toren; bei völliger Gleichheit gleicher Platz. | REQ-12, REQ-13 |
+| **Z4** | **Verlässliche Nutzung des Turniers auf einem Gerät** | Daten bleiben nach Neuladen erhalten; Kernfunktionen sind nach lokalem Start offline nutzbar. | REQ-14, REQ-16, REQ-17; NFR-01 bis NFR-03 |
+| Z4.1 | Erhalt eines konsistenten Turnierstands | Turnier, Paarungen und Endstände bleiben im selben Browser erhalten, solange der lokale Speicher nicht gelöscht wird. | REQ-14 |
+| Z4.2 | Bedienung ohne unnötige Hürden | Nach kurzer Einführung ist ein Endstand in höchstens 60 Sekunden eintragbar (Testziel). | NFR-03 |
+
+## 4. Zielbaum
+
+**UND-Verknüpfung:** Die vier Ziele Z1–Z4 tragen gemeinsam zum Hauptziel Z0 bei. Die darunterliegenden Ziele präzisieren den jeweils gewünschten Zustand. Wir fügen keine künstlichen **ODER**- oder **EXCLUDE**-Zweige ein; diese sind nur sinnvoll, wenn es echte Zielalternativen oder Zielkonflikte gibt.
 
 ```mermaid
 flowchart TD
-    Z0["Z0 · Hobbyturniere einfach und nachvollziehbar organisieren"]
-    Z1["Z1 · Turnier vorbereiten"]
-    Z2["Z2 · Spielbetrieb organisieren"]
-    Z3["Z3 · Ergebnisse transparent auswerten"]
-    Z4["Z4 · Lokal nutzbare Lösung"]
+    Z0["Z0 · Weniger Aufwand, nachvollziehbare Ergebnisse"]
+    Z1["Z1 · Vorbereitung vereinfachen"]
+    Z2["Z2 · Fehler im Spielbetrieb vermeiden"]
+    Z3["Z3 · Tabellenstand transparent halten"]
+    Z4["Z4 · Lokal verlässlich nutzbar bleiben"]
     Z0 -->|UND| Z1
     Z0 -->|UND| Z2
     Z0 -->|UND| Z3
     Z0 -->|UND| Z4
-    Z1 --> Z11["Z1.1 · Turnier anlegen"]
-    Z1 --> Z12["Z1.2 · Mannschaften verwalten"]
-    Z2 --> Z21["Z2.1 · Spielplan erzeugen"]
-    Z2 --> Z22["Z2.2 · Ergebnisse erfassen/korrigieren"]
-    Z3 --> Z31["Z3.1 · Punkte und Tore berechnen"]
-    Z3 --> Z32["Z3.2 · Tabelle anzeigen"]
-    Z4 --> Z41["Z4.1 · Daten lokal erhalten"]
+    Z1 --> Z11["Z1.1 · Eindeutige Mannschaftsdaten"]
+    Z1 --> Z12["Z1.2 · Keine widersprüchlichen Teamzuordnungen"]
+    Z2 --> Z21["Z2.1 · Vollständige Paarungen"]
+    Z2 --> Z22["Z2.2 · Konsistente Korrekturen"]
+    Z3 --> Z31["Z3.1 · Einheitliche Spielbewertung"]
+    Z3 --> Z32["Z3.2 · Nachvollziehbare Rangfolge"]
+    Z4 --> Z41["Z4.1 · Turnierstand bleibt erhalten"]
     Z4 --> Z42["Z4.2 · Einfache Bedienung"]
-    Z21 -->|ODER| A["Einfache Liga: MVP"]
-    Z21 -->|ODER| B["Hin-/Rückrunde: offen"]
-    Z4 -.->|EXCLUDE im MVP| X["Öffentliches Live-Portal mit Konten"]
-    classDef root fill:#102A3D,color:#fff,stroke:#102A3D;
-    classDef main fill:#DCECEB,color:#143F41,stroke:#59A39E;
-    classDef future fill:#F6F1E6,color:#735E31,stroke:#C9AB73;
-    class Z0 root;
-    class Z1,Z2,Z3,Z4 main;
-    class B,X future;
 ```
 
-## 4. Offene Zielkonflikte und Entscheidungen
+## 5. Bereits festgelegter Umfang (keine neuen Ziele)
 
-| Thema | Beobachtung | Entscheidung für die spätere Anforderungsanalyse |
-|---|---|---|
-| **Teamzahl** | Interviewte nennen unterschiedliche Obergrenzen (10, 20, 32). | Machbare maximale Mannschaftszahl für den MVP festlegen (OFF-01). |
-| **Turniermodi** | Liga, Hin-/Rückrunde, K.-o. und Gruppenphase werden genannt. | Einfache Liga im MVP; weitere Modi nur nach separater Aufwand-/Prioritätsentscheidung (OFF-02). |
-| **Punktgleichheit** | Tordifferenz, Entscheidungsspiel, Karten als Vorschläge. | Eindeutige Sortierreihenfolge festlegen und später testen (OFF-03). |
-| **Mannschaftsänderungen** | Teams können bei echten Hobbyturnieren spontan hinzukommen oder wegfallen. | Regel für Änderungen nach Spielplanerstellung bestimmen (OFF-04). |
-| **Geräte und Online-Nutzung** | Wunsch nach Handy, PC und Tablet; teils unzuverlässiges Netz. | Unterstützte Geräte und Offline-/Lokal-Nutzung prüfbar definieren (OFF-05). |
-| **Detailtiefe** | Spielerstatistiken bei Hobbyturnieren wenig wichtig (Ø 8,3 $). | Umfangreiche Spielerstatistiken nicht als MVP-Kernziel behandeln (OFF-06). |
+- **4–8 Mannschaften**, einmaliges Jeder-gegen-jeden-System.
+- **Sortierung:** Punkte → Tordifferenz → erzielte Tore; bei vollständigem Gleichstand gleicher Platz.
+- **Mannschaftsliste nach Spielplanerstellung gesperrt.**
+- **Lokale Web-App** ohne Benutzerkonten und ohne geräteübergreifende Synchronisierung.
+- **K.-o.-Modus ist nicht Bestandteil des Liga-MVP**; nur eventuell spätere Erweiterung.
 
-## 5. Abgrenzung und nächste Schritte
+Diese Aussagen sind Umfangs- und Lösungsentscheidungen. Ihre konkrete Umsetzung wird in den funktionalen Anforderungen beschrieben.
 
-**Im Fokus der ersten Version:** Turnier anlegen, Teams verwalten, eine einfache Liga-Paarung erzeugen, Ergebnisse erfassen/korrigieren, Punkte/Tore/Tabelle automatisch berechnen und Daten auf demselben Gerät erhalten.
+## 6. Quellen und Status
 
-**Nicht als Kernumfang zugesagt:** öffentliche Live-Plattform, Benutzerkonten, vollständiges K.-o.-System, umfangreiche Spieler- oder Kartenstatistiken. Eine mobile App aus dem App-Store wird ebenfalls nicht vorausgesetzt.
+**Grundlage:** Bisherige Produktvision und Zielbaum, MatchDay-Projektkonzept, anonymisierte Interviews INT-01 bis INT-03, bestätigte Projektentscheidungen vom 18.11.2026 sowie das Professorengespräch vom 20.11.2026. Die Umformulierung der Ziele ist eine fachliche Ableitung, **kein wörtliches Zitat** des Professors.
 
-**Weiterarbeit:** Die Teilziele dienen als Grundlage für Epics, User Stories, konkrete `REQ-xx`/`NFR-xx` und Akzeptanzkriterien. Dabei wird zwischen Interviewwunsch, bewusster Entwurfsentscheidung und verbindlicher Anforderung unterschieden.
-
-*Quellen: MatchDay-Projektkonzept; Produktvision vom 18.11.2026; Stakeholder-Dokument; anonymisierte Interviews INT-01 bis INT-03 (insb. B/C/D/E/F). Die Zielstruktur und die Abgrenzungsentscheidungen wurden KI-unterstützt aus diesen Quellen vorgeschlagen und bedürfen der Prüfung durch den Projektverfasser.*
+**Nächste Prüfung vor `v0.1`:** IDs und Links zu `anforderungen.md`, `priorisierung.md` und später `docs/traceability.md` abgleichen. Die genannten Testkriterien sind geplant, noch nicht praktisch nachgewiesen.
