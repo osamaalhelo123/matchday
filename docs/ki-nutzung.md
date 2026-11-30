@@ -109,3 +109,121 @@ Prompts (sinngemäß):
 ## Einschränkungen / offene Arbeiten: 
 Nichtfunktionale Anforderungen, Glossar, MoSCoW-Priorisierung, Requirements-Review und Traceability-Matrix (v0.1) folgen. Ältere Entwürfe können noch offene Fragen zeigen, die am 18.11. bereits entschieden wurden; diese Texte im Review angleichen. Die Änderungsanforderung vom 13.11. ist noch ungeklärt und soll am 20.11. beim Professor erfragt werden. Heute wurde kein Programmcode erstellt oder getestet.
 
+## Nachtrag zur KI-Nutzung – MatchDay (dokumentiert am 30.11.2026)
+
+**Zeitraum der nachgetragenen Arbeiten:** nach den bereits dokumentierten Sitzungen vom 17./18.11. bis 30.11.2026.  
+**Art des Eintrags:** Rückblickende Zusammenfassung nach Themen und nachweisbaren Meilensteinen. Die Tätigkeiten fanden **nicht an jedem Kalendertag** dieses Zeitraums statt. Wegen einer zeitweiligen Störung war die Projektarbeit unterbrochen. Unsichere Einzeldaten werden nicht nachträglich als genaue Arbeitstage ausgegeben. Die GitHub-Commits dokumentieren den tatsächlichen Zeitpunkt der jeweiligen Dateiänderung.
+
+### 1. Ergänzung zum 18.11.2026 – Fachliche Anforderungen und eigene Entscheidungen
+
+**KI-Werkzeug:** ChatGPT (OpenAI); der zuvor von Claude (Anthropic) erstellte Projektfahrplan und Interviewleitfaden dienten als Grundlage.
+
+**Prompt sinngemäß:** „Leite aus meinen Interviews nachvollziehbare Anforderungen und Use Cases für MatchDay ab. Halte den Umfang klein und erkläre mir die Ergebnisse sowie die GitHub-Schritte.“
+
+**KI-Beitrag:** Strukturierung und sprachliche Ausarbeitung der Produktvision, Ziele, User Stories, Anforderungen und Use Cases in Markdown; Vorbereitung von Lesefassungen und Upload-Anleitungen.
+
+**Eigener Beitrag / fachliche Verantwortung:**
+- Drei persönliche Interviews selbst organisiert, geführt und die Aussagen eigenständig protokolliert; die zusammengefassten Aussagen mit den Befragten abgeglichen (Member Checking). Keine Tonaufnahmen der Interviews verwendet.
+- Die fachlichen Aussagen und Prioritäten mit eigenen Interviewnotizen verglichen. Die 100-Dollar-Auswertung und ihre Unterschiede später selbst durchgesehen; der Professor hat die Auswertung positiv bewertet.
+- Den Schwerpunkt auf eine **kleine, funktionierende Liga-App** festgelegt: **4–8 Teams**, einmaliges Jeder-gegen-jeden, automatischer Spielplan, Ergebniserfassung und Ligatabelle; K.-o.-Modus nicht verpflichtend.
+- Die Regeln selbst diskutiert und bestätigt: **3/1/0 Punkte**, Sortierung nach **Punkten → Tordifferenz → erzielten Toren**, identischer Rang bei vollständiger Gleichheit, keine Teamänderungen nach Erstellung des Spielplans.
+- Den Verzicht auf Konten und Mehrgeräte-Synchronisation für das MVP mitgetragen und die lokale Nutzung als Projektgrenze akzeptiert.
+- Die Dokumente auf Verständlichkeit und Übereinstimmung mit den eigenen Entscheidungen geprüft und anschließend eigenständig über GitHub eingepflegt.
+
+**Abgrenzung:** Die Texte und Diagrammentwürfe wurden mit KI-Unterstützung erstellt. Die Interviews und fachlichen Entscheidungen sind eigene Beiträge. Dieser Abschnitt **ergänzt** den vorhandenen Eintrag vom 18.11.; er ersetzt ihn nicht.
+
+### 2. Professorengespräch vom 20.11.2026 – Feedback später ausgewertet
+
+**KI-Werkzeug:** ChatGPT (OpenAI), bei der späteren Nachbereitung des Gesprächs.
+
+**Prompt sinngemäß:** „Werte die ungenaue Transkription meines Professorengesprächs aus. Trenne Hinweise zu MatchDay von Fragen zu anderen Projekten und markiere unsichere Stellen.“
+
+**KI-Beitrag:** Zusammenfassung und fachliche Zuordnung der Professorenhinweise; Vorschläge zur Korrektur von Anforderungen, Use Cases und Zielbaum.
+
+**Eigener Beitrag / fachliche Verantwortung:**
+- Den Gesprächstermin mit Prof. Petersen persönlich wahrgenommen, den bisherigen Repository-Stand gezeigt und konkrete Rückfragen zu Anforderungen, Use Cases, Änderungsanforderungen und Programmiersprache gestellt.
+- Das Gespräch mit Zustimmung des Professors aufgezeichnet; eine fehlerbehaftete Transkription für die spätere Nachbearbeitung bereitgestellt.
+- Die Aussagen des Professors aus eigener Erinnerung ergänzt und wichtige Hinweise bestätigt: funktionale vs. nichtfunktionale Anforderungen, UML-Beziehungen und Zieldefinitionen.
+- Die Empfehlung zur freien Sprachwahl eingeholt und die Umsetzung als **HTML/CSS/JavaScript-Webanwendung** bestätigt.
+- Entschieden, **die Interviews und die 100-Dollar-Auswertung nicht erneut zu verändern**, weil sie fachlich stimmen und positiv bewertet wurden.
+
+**Zeitliche Klarstellung:** Das Gespräch fand am 20.11. statt. Die KI-gestützte Auswertung und die Korrekturen erfolgten **erst danach**, nicht während des Gesprächs.
+
+### 3. Nachbearbeitung des Professorenfeedbacks (nach dem 20.11., vor Abschluss der Architektur)
+
+**KI-Werkzeug:** ChatGPT (OpenAI).
+
+**Prompts sinngemäß:** „Korrigiere die Zuordnung funktionaler und nichtfunktionaler Anforderungen, ohne unsere fachlichen Regeln zu ändern.“ / „Verbessere das UML-Use-Case-Diagramm anhand der Folien und des Professorenfeedbacks.“ / „Überarbeite den Zielbaum: Ziele sollen Ergebnisse statt Funktionen beschreiben.“
+
+**KI-Beitrag:** Formulierung korrigierter Fassungen von `docs/requirements/nichtfunktional.md`, `anforderungen.md`, `use-cases.md` und `ziele.md`; Erstellung eines UML-Diagrammentwurfs und von Dateien zum Kopieren.
+
+**Eigener Beitrag / fachliche Verantwortung:**
+- Die vom Professor angesprochenen Fehler benannt und erklärt, welche Stellen er als funktionale Anforderungen angesehen hat, einschließlich der früheren Randbedingung **RB-04**.
+- Bestätigt, welche bestehenden MatchDay-Regeln erhalten bleiben müssen, und die neuen Fassungen inhaltlich kontrolliert.
+- Beim GitHub-Upload selbständig bearbeitet: Datei geöffnet, alten Inhalt gezielt ersetzt, die **Markdown-Vorschau** überprüft und Formatierungsprobleme bei Tabellen erkannt und behoben.
+- Das UML-Bild im passenden GitHub-Ordner abgelegt, damit es in `use-cases.md` angezeigt werden kann.
+- Die überarbeiteten Dateien selbst gespeichert, Commits auf Deutsch formuliert und die Projektstruktur kontrolliert.
+
+**Ergebnis:** Die Professorenkorrekturen sind dokumentiert; kein Programmcode und keine Tests entstanden in diesem Arbeitsschritt.
+
+### 4. Abschluss der Anforderungsdokumentation / Versionsstand v0.1 (bis 30.11.2026)
+
+**KI-Werkzeug:** ChatGPT (OpenAI).
+
+**Prompts sinngemäß:** „Erstelle die noch fehlenden Phase-1-Dokumente und gib mir genaue GitHub-Pfade und deutsche Commit-Nachrichten.“ / „Prüfe die Querverweise und IDs, ohne die Interviewzahlen zu verändern.“
+
+**KI-Beitrag:** Erstellung bzw. Überarbeitung von Glossar, MoSCoW-Priorisierung, Konflikt- und Entscheidungsdokumentation, `docs/requirements/README.md`, Change-Request/Impact-Analyse, Requirements-Review und Traceability-Matrix sowie eines CHANGELOG-Eintrags.
+
+**Eigener Beitrag / fachliche Verantwortung:**
+- Die erstellten Texte und die berechneten Interviewprioritäten selbst durchgesehen; die bisherigen Interviews unverändert gelassen.
+- Die von der KI vorgeschlagenen Muss-Funktionen und die bewusste Abgrenzung von Zusatzfunktionen fachlich bestätigt.
+- Die Beschreibung der eigenen Umfangsentscheidung als **CR-01** mit den tatsächlichen Projektentscheidungen abgeglichen; zwischen dieser Entscheidung und einem möglicherweise gesonderten Änderungsauftrag vom 13.11. unterschieden.
+- Dateien selbst in die GitHub-Ordner eingeordnet, Dateinamen korrigiert, vorhandene Dokumente editiert und neue Dokumente hochgeladen; die Commit-Historie aufgebaut und kontrolliert.
+- `CHANGELOG.md` aktualisiert und den Git-Tag **`v0.1`** als Versionsstand der Anforderungsphase gesetzt.
+
+**Offene Frage:** Ob zusätzlich eine konkrete, am 13.11. ausgegebene Änderungsanforderung vorliegt, soll schriftlich mit Prof. Petersen geklärt werden. **CR-01 ist noch nicht durch Code und Tests umgesetzt.**
+
+### 5. Architekturphase am 30.11.2026 – Entwurf und eigene Freigabe
+
+**KI-Werkzeug:** ChatGPT (OpenAI).
+
+**Prompt sinngemäß:** „Bereite die sechs Architekturaufgaben aus Claudes Fahrplan entlang der offiziellen Vorlesungsanforderungen vor. Halte MatchDay einfach und dokumentiere die Entscheidungen einschließlich ihrer Nachteile.“
+
+**KI-Beitrag:** Entwürfe für `qualitaetsszenarien.md`, `architekturstil.md`, `komponenten.md`, Komponentendiagramm, `verteilung.md`, `adr-nfr-mapping.md` sowie drei Architecture Decision Records:
+- **ADR-01:** Schichtenarchitektur / modularer Monolith.
+- **ADR-02:** `localStorage` hinter einer Repository-Schnittstelle.
+- **ADR-03:** HTML, CSS und JavaScript ohne verpflichtendes Framework.
+
+**Eigener Beitrag / fachliche Verantwortung:**
+- Die drei Architekturentscheidungen einzeln gelesen, Verständnisfragen zu ADRs gestellt und nach Erklärung **alle drei gleichzeitig als verbindliche Entscheidungen angenommen**.
+- Sich bewusst für die Umsetzung als lokale Webanwendung entschieden und bestätigt, dass die sichtbare Gestaltung später gemeinsam abgestimmt werden soll.
+- Sämtliche Architekturdateien selbst in GitHub hochgeladen und einen eigenen Ablagefehler erkannt: Dateien waren zunächst versehentlich unter `docs/architecture/adr/` gespeichert.
+- Fünf Markdown-Dateien manuell eine Ebene nach oben verschoben und das PNG-Diagramm im richtigen Verzeichnis abgelegt; kontrolliert, dass **nur die drei ADR-Dateien** unter `docs/architecture/adr/` liegen.
+- In den ADR-Dateien die Statusangaben von **„Vorgeschlagen“ zu „Angenommen“** vereinheitlicht und `architekturstil.md` entsprechend korrigiert.
+- `docs/traceability.md` um die Verknüpfungen von Anforderungen zu ADRs ergänzt und die GitHub-Struktur kontrolliert.
+- Den Systemvergleich in den korrekten Erhebungsordner verschoben und das versehentliche Leerzeichen im Dateinamen der Interview-Gesamtauswertung entfernt.
+
+**Ergebnis und Grenze:** Die Architekturentscheidungen sind fachlich freigegeben und dokumentiert. **Das Komponentendiagramm soll nach Claudes Prüfung noch an die konkrete UML-Notation der Folien angepasst werden.** Die App ist noch nicht implementiert; Tests sind noch nicht ausgeführt.
+
+### 6. Repository-Abgleich durch Claude am 30.11.2026
+
+**KI-Werkzeug:** Claude (Anthropic), über die vom Projektverfasser eingerichtete GitHub-Verbindung.
+
+**Prompt sinngemäß:** „Lies mein GitHub-Repository `osamaalhelo123/matchday`, aktualisiere deinen Projektfahrplan und nenne fachliche Lücken und die nächsten Schritte. Bitte noch keinen Code schreiben.“
+
+**KI-Beitrag:** Durchsicht der Repository-Unterlagen; Feststellung uneinheitlicher ADR-Statusangaben, Abweichungen des Komponentendiagramms von der vorgegebenen Notation, fehlender KI-Nutzungsnachträge und kleiner Dateipfadfehler; Aktualisierung des Projektfahrplans und Vorschläge für Phase 3.
+
+**Eigener Beitrag / fachliche Verantwortung:**
+- Die GitHub-Verbindung für das private MatchDay-Repository selbst eingerichtet und Claude den Zugriff auf die MatchDay-Unterlagen ermöglicht.
+- Den aktualisierten Projektstand mit Claude geteilt und dessen Befunde mit den vorhandenen Dateien verglichen.
+- Die ADR-Statuskorrektur, die Verschiebung des Systemvergleichs und die Dateinamenkorrektur selbst in GitHub umgesetzt.
+- Festgelegt, dass die **Korrektur des Komponentendiagramms mit Claude** erfolgt und dass Gestaltungsvorgaben und spätere Programmierung erst nach Abstimmung beginnen sollen.
+
+### 7. Gesamtverantwortung, Nachprüfung und noch offene Punkte
+
+- **Eigenständig durch den Projektverfasser:** Projektidee und Umfangsentscheidungen; Durchführung und Dokumentation der drei Interviews; Member Checking; Rückfragen beim Professor; Bewertung und Bestätigung von fachlichen Regeln; Bedienung und Pflege des GitHub-Repositories; manuelle Dateiänderungen, Verschiebungen und Commits; Entscheidung über die Architektur und den geplanten Technologieeinsatz.
+- **Mit KI erstellt bzw. unterstützt:** Projektfahrplan und Interviewvorlagen (Claude); Strukturierung der Interviewauswertung, Formulierung großer Teile der Markdown-Dokumentation, Diagrammentwürfe, Review- und Traceability-Entwürfe (ChatGPT); späterer Repository-Abgleich und Hinweise zu Architekturfehlern (Claude).
+- **Noch nicht durchgeführt:** Programmierung einer lauffähigen MatchDay-App, automatisierte Unit-/Integrationstests, Abnahmeprüfungen, praktische Verifikation der Architektur sowie Umsetzung eines etwaigen gesonderten Änderungsauftrags vom 13.11.
+- **Noch nachzutragen, sobald erledigt:** finale UML-Korrektur des Komponentendiagramms, Phase 3/Detailentwurf, Code, tatsächlich ausgeführte Tests und deren Ergebnisse, spätere Releases sowie die Antwort des Professors zur Änderungsanforderung.
+
+**Transparenzhinweis:** Dieser Eintrag wurde am **30.11.2026 rückblickend mit ChatGPT formuliert**. Er soll die tatsächlich geleistete eigene Arbeit und die KI-Beiträge nachvollziehbar darstellen, **ohne einzelne Tätigkeiten auf nicht belegte Tage zu verschieben**. Maßgeblich für konkrete Änderungszeitpunkte bleiben die GitHub-Commits und für die KI-Gespräche die jeweiligen Chatverläufe.
