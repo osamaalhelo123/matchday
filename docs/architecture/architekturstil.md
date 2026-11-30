@@ -1,6 +1,6 @@
 # MatchDay – Architekturstil und Alternativen
 
-**Stand:** 30.11.2026 · **Status:** vorgeschlagener Architekturentwurf für Phase 2  
+**Stand:** 30.11.2026 · **Status:** angenommener Architekturentwurf für Phase 2  
 **Quellen:** [`qualitaetsszenarien.md`](qualitaetsszenarien.md), [`../requirements/anforderungen.md`](../requirements/anforderungen.md), [`../requirements/nichtfunktional.md`](../requirements/nichtfunktional.md), Softwarearchitektur-Folien (Schichten, Komponentendiagramm, ADR).
 
 ## 1. Kontext
