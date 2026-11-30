@@ -14,7 +14,7 @@ Die Wahl der Programmiersprache ist nach dem Professorengespräch frei. MatchDay
 
 ## Entscheidung und Begründung
 
-**Vorgeschlagen:** Statische Weboberfläche mit **HTML + CSS + JavaScript-ES-Modulen**. Komponenten werden als übersichtliche Module organisiert; fachliche Funktionen werden durch Unit-Tests geprüft. Keine externen CDN-Abhängigkeiten zur Laufzeit. Für die Entwicklung und Vorführung ist ein **lokaler HTTP-Startweg** vorzusehen, weil `file://` mit ES-Modulen browserabhängig problematisch sein kann.
+**Angenommen:** Statische Weboberfläche mit **HTML + CSS + JavaScript-ES-Modulen**. Komponenten werden als übersichtliche Module organisiert; fachliche Funktionen werden durch Unit-Tests geprüft. Keine externen CDN-Abhängigkeiten zur Laufzeit. Für die Entwicklung und Vorführung ist ein **lokaler HTTP-Startweg** vorzusehen, weil `file://` mit ES-Modulen browserabhängig problematisch sein kann.
 
 ## Positive Konsequenzen
 
