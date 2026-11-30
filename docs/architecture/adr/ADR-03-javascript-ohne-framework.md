@@ -1,6 +1,6 @@
 # ADR-03 – HTML, CSS und JavaScript ohne verpflichtendes Framework
 
-**Status:** Vorgeschlagen · **Datum:** 30.11.2026 · **Verfasser:** MatchDay-Projekt (Architekturentwurf mit KI-Unterstützung)
+**Status:** Angenommen · **Datum:** 30.11.2026 · **Verfasser:** MatchDay-Projekt (Architekturentwurf mit KI-Unterstützung)
 
 ## Kontext
 
