@@ -1,12 +1,12 @@
 # Traceability-Matrix – MatchDay
 
-**Stand:** 28.11.2026  
-**Status:** **Erste fachliche Nachverfolgbarkeit für Phase 1 / v0.1 – keine implementierten oder bestandenen Tests**  
+**Stand:** 30.11.2026  
+**Status:** **Fachliche Traceability aus v0.1 ergänzt um die freigegebene Architektur aus Phase 2; keine implementierten oder bestandenen Tests**  
 **Ablage:** `docs/traceability.md`
 
 ## 1. Zweck und Leseregel
 
-Diese Matrix verbindet **Ziele → User Stories → Anforderungen → Use Cases → später Code und Tests**. Sie erfüllt zunächst die *fachliche Vor-Traceability*. Architektur, Module, tatsächlich implementierter Code und ausgeführte Tests werden in den folgenden Phasen ergänzt. Die `TC-xx`-Kennungen unten sind **reservierte Vorschläge**, keine vorhandenen Testdateien oder Ergebnisse.
+Diese Matrix verbindet **Ziele → User Stories → Anforderungen → Use Cases → später Code und Tests**. Sie erfüllt zunächst die *fachliche Vor-Traceability*. Die Architekturentscheidungen aus Phase 2 sind in Abschnitt 5 verknüpft. Konkrete Entwurfsmodule, tatsächlich implementierter Code und ausgeführte Tests werden in den folgenden Phasen ergänzt. Die `TC-xx`-Kennungen unten sind **reservierte Vorschläge**, keine vorhandenen Testdateien oder Ergebnisse.
 
 Die ursprünglichen Interviews `INT-01` bis `INT-03` bleiben unverändert; detaillierte Interview-/Quellenbezüge befinden sich in [`requirements/anforderungen.md`](requirements/anforderungen.md) und [`requirements/priorisierung.md`](requirements/priorisierung.md).
 
@@ -48,21 +48,58 @@ Die ursprünglichen Interviews `INT-01` bis `INT-03` bleiben unverändert; detai
 
 Der mögliche **separate Änderungsauftrag vom 13.11.2026** ist noch nicht konkret nachgewiesen und kann zusätzliche Einträge erfordern.
 
-## 5. Spätere Architektur, Implementierung und Testnachweise
+## 5. Architekturverknüpfungen aus Phase 2 (Stand 30.11.2026)
 
-| Baustein | Heute nachgewiesen? | Wann ergänzen? |
+**Architekturfreigabe:** Die folgenden Entscheidungen wurden vom Projektverantwortlichen am 30.11.2026 nach eigener Prüfung als fachlicher Entwurfsstand bestätigt. Sie sind **noch nicht implementiert oder praktisch getestet**.
+
+- **[ADR-01](architecture/adr/ADR-01-schichtenarchitektur.md):** Modularer Monolith mit Schichtenarchitektur (UI, Anwendungssteuerung, Domänenlogik, Speicheradapter).
+- **[ADR-02](architecture/adr/ADR-02-lokale-speicherung.md):** Lokale Browser-Speicherung (`localStorage`) hinter einer Repository-Schnittstelle.
+- **[ADR-03](architecture/adr/ADR-03-javascript-ohne-framework.md):** HTML, CSS und JavaScript mit ES-Modulen ohne verpflichtendes Framework.
+
+Die übergeordneten Architekturartefakte sind [Architekturstil](architecture/architekturstil.md), [Komponenten/Schnittstellen](architecture/komponenten.md), [Qualitätsszenarien](architecture/qualitaetsszenarien.md), [Verteilung](architecture/verteilung.md) sowie die ausführliche [ADR↔NFR-Zuordnung](architecture/adr-nfr-mapping.md).
+
+### 5.1 Funktionale Anforderungen → ADR und Architekturkomponenten
+
+| Anforderung(en) | Architekturentscheidung(en) | Geplante verantwortliche Komponente(n) / Begründung |
 |---|---|---|
-| Architekturstil, Komponentendiagramm, ADR | **Nein** | Phase 2: Verweis auf konkrete ADR-/Komponenten-IDs |
-| Modulentwurf, Datenmodell, Diagramme | **Nein** | Phase 3: Zuordnung von REQ/UC zu Modulen und Abläufen |
-| Pfade und Commit-IDs des implementierten Codes | **Nein** | Phase 4: echte `src/`-Pfade, nicht fiktive Dateien |
-| Automatisierte und manuelle Tests | **Nein** | Phase 5: reale `tests/`-Dateien, Ergebnisse und Testbericht |
-| Release-Tags und Changelog | **Noch nicht für v0.1 nachgewiesen** | Nach Review und zugehörigem tatsächlichem Git-Tag |
+| **REQ-01** Turnier anlegen | ADR-01, ADR-03 | UI + Anwendungssteuerung + Eingabevalidierung |
+| **REQ-02–04** Teams anlegen, umbenennen, entfernen | ADR-01 | UI + Anwendungssteuerung / Domänenvalidierung |
+| **REQ-05–06** Teamgrenzen und Ligaspielplan | ADR-01 | **SpielplanGenerator** und Domänenvalidierung unabhängig vom Browser |
+| **REQ-07** Spielplan anzeigen | ADR-01, ADR-03 | UI liest den von der Anwendungssteuerung bereitgestellten Spielplan |
+| **REQ-08–09** Endstand eingeben / korrigieren | ADR-01, ADR-02 | UI + Validierung + Anwendungssteuerung; Ergebnis über Repository speichern |
+| **REQ-10–13** Punkte, Statistiken, Sortierung, Aktualisierung | ADR-01 | **TabellenRechner** als separat testbare Domänenlogik; UI zeigt berechnete Daten |
+| **REQ-14** Turnierdaten erhalten | ADR-02 | **TurnierRepository / LocalStorageAdapter**, Laden und Speichern |
+| **REQ-15** Teams nach Spielplan sperren | ADR-01 | Anwendungssteuerung / Domänenvalidierung erzwingt die Regel, nicht nur UI |
+| **REQ-16** Keine Anmeldung | ADR-03 | Lokale Browseroberfläche ohne Login-Backend |
+| **REQ-17** Offline-Nutzung | ADR-02, ADR-03 | Lokale Ressourcen und Datenspeicherung ohne externe Laufzeit-Dienste |
+
+**Hinweis:** Diese Komponentennamen sind ein Architekturentwurf, **keine nachgewiesenen JavaScript-Dateien**. Die wirklichen Pfade werden in Phase 3/4 ergänzt.
+
+### 5.2 Nichtfunktionale Anforderungen → ADR, Qualitätsszenario und Test-ID
+
+| Anforderung | Architekturentscheidung(en) | Qualitätsszenario | Geplanter Test aus Abschnitt 3 | Stand |
+|---|---|---|---|---|
+| **NFR-01** Browser-Kompatibilität | ADR-01, ADR-03 | [QS-01](architecture/qualitaetsszenarien.md) | **TC-18**: Chrome / Edge, 4 Teams | Noch nicht ausgeführt |
+| **NFR-02** Reaktionszeit | ADR-01, ADR-02 | [QS-02](architecture/qualitaetsszenarien.md) | **TC-19**: 8 Teams, 5 Änderungen, ≤ 2 s | Noch nicht ausgeführt |
+| **NFR-03** Bedienbarkeit | ADR-01, ADR-03 | [QS-03](architecture/qualitaetsszenarien.md) | **TC-20**: 3 Endstände, je ≤ 60 s | Noch nicht ausgeführt |
+
+Die früheren **NFR-04 bis NFR-07** sind seit dem Professorenfeedback **keine aktiven Qualitätsanforderungen** mehr. Datenerhalt und Offline-Nutzung sind weiterhin als **REQ-14 / REQ-17** nachvollziehbar.
+
+### 5.3 Was für die vollständige Traceability noch fehlt
+
+| Nachweis | Stand / nächster Schritt |
+|---|---|
+| Architekturentscheidungen und Komponentendiagramm | **Dokumentiert und fachlich bestätigt**; siehe Links oben |
+| Detailentwurf (Klassen, Datenmodell, Abläufe) | **Noch offen** – Phase 3; echte Entwurfsartefakte verlinken |
+| Implementierung / JavaScript-Module unter `src/` | **Noch offen** – Phase 4; reale Dateipfade und Commits ergänzen |
+| Unit-, Integrations-, Akzeptanztests unter `tests/` | **Noch offen** – Phase 5; TC-IDs auf echte Tests und Testergebnisse abbilden |
+| Release-Tags | `v0.1` wurde laut Projektstand erstellt; vor `v0.2` die Dokumente und tatsächlichen Git-Tags prüfen |
 
 ## 6. Prüfregeln und Status
 
 - **Vollständigkeit:** Alle **17 aktiven REQ-IDs** und alle **3 aktiven NFR-IDs** sind in den Tabellen enthalten. Die früheren NFR-04 bis NFR-07 sind nach fachlicher Korrektur nicht mehr aktiv; RB-04 entfiel zugunsten von REQ-15.
-- **Verlinkung:** Vor v0.1 die identischen IDs in `requirements/user-stories.md`, `requirements/priorisierung.md` und `requirements/use-cases.md` kontrollieren.
+- **Verlinkung:** Vor jeder weiteren Versionsmarkierung die identischen IDs in `requirements/user-stories.md`, `requirements/priorisierung.md` und `requirements/use-cases.md` kontrollieren.
 - **Tests:** Alle TC-IDs sind **Planungskennungen**. Keine Testdurchführung und kein Testbestehen werden behauptet.
 - **Änderungen:** Neue Anforderungen erhalten eine neue ID und müssen über Ziel, Entwurf, Code und Test fortgeschrieben werden; IDs werden nicht stillschweigend umgedeutet.
 
-**Freigabe:** Erst nach Abschluss von [`requirements/review-v0.1.md`](requirements/review-v0.1.md) und Kontrolle der tatsächlichen GitHub-Dateien.
+**Freigabe Phase 2:** Die ADR-Inhalte wurden vom Projektverantwortlichen geprüft und bestätigt. Die Umsetzung und die Testnachweise bleiben ausdrücklich offen; nach Phase 3/4/5 wird diese Matrix fortgeschrieben.
