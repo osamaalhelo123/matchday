@@ -1,6 +1,6 @@
 # ADR-02 – Turnierdaten per LocalStorage hinter einer Repository-Schnittstelle
 
-**Status:** Vorgeschlagen · **Datum:** 30.11.2026 · **Verfasser:** MatchDay-Projekt (Architekturentwurf mit KI-Unterstützung)
+**Status:** Angenommen · **Datum:** 30.11.2026 · **Verfasser:** MatchDay-Projekt (Architekturentwurf mit KI-Unterstützung)
 
 ## Kontext
 
