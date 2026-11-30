@@ -15,7 +15,7 @@ MatchDay ist eine kleine lokale Liga-Webanwendung. Die Universität verlangt nac
 
 ## Entscheidung und Begründung
 
-**Vorgeschlagen:** Ein modularer Monolith mit UI-, Anwendungs-, Domänen- und Persistenzschicht. Die Spielplan- und Tabellenfunktionen verwenden reine Daten und sind separat testbar. Datenzugriff geschieht ausschließlich über einen Repository-Vertrag. Kein eigenes Server-Backend.
+**Angenommen:** Ein modularer Monolith mit UI-, Anwendungs-, Domänen- und Persistenzschicht. Die Spielplan- und Tabellenfunktionen verwenden reine Daten und sind separat testbar. Datenzugriff geschieht ausschließlich über einen Repository-Vertrag. Kein eigenes Server-Backend.
 
 ## Positive Konsequenzen
 
