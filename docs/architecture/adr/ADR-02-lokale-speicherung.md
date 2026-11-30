@@ -15,7 +15,7 @@
 
 ## Entscheidung und Begründung
 
-**Vorgeschlagen:** Ein `ITurnierRepository`-Vertrag kapselt einen **LocalStorageAdapter**. Der Turnierzustand wird als JSON gespeichert; beim Start wird er gelesen und validiert. Eine Version des Datenformats kann im gespeicherten Objekt vorgesehen werden. Die Tabelle wird bei Bedarf aus den Ergebnissen **neu berechnet**, statt separat dauerhaft als zweite Datenwahrheit gepflegt zu werden.
+**Angenommen:** Ein `ITurnierRepository`-Vertrag kapselt einen **LocalStorageAdapter**. Der Turnierzustand wird als JSON gespeichert; beim Start wird er gelesen und validiert. Eine Version des Datenformats kann im gespeicherten Objekt vorgesehen werden. Die Tabelle wird bei Bedarf aus den Ergebnissen **neu berechnet**, statt separat dauerhaft als zweite Datenwahrheit gepflegt zu werden.
 
 ## Positive Konsequenzen
 
