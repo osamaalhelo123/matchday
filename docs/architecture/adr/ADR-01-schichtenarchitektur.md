@@ -1,6 +1,6 @@
 # ADR-01 – Modularer Monolith mit Schichtenarchitektur
 
-**Status:** Vorgeschlagen · **Datum:** 30.11.2026 · **Verfasser:** MatchDay-Projekt (Architekturentwurf mit KI-Unterstützung)
+**Status:** Angenommen · **Datum:** 30.11.2026 · **Verfasser:** MatchDay-Projekt (Architekturentwurf mit KI-Unterstützung)
 
 ## Kontext
 
