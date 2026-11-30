@@ -1,0 +1,28 @@
+# MatchDay – Zuordnung Architekturentscheidungen zu Qualitätsanforderungen
+
+**Stand:** 30.11.2026 · **Status:** Architekturentwurf  
+**Quelle:** [`qualitaetsszenarien.md`](qualitaetsszenarien.md), [`../requirements/nichtfunktional.md`](../requirements/nichtfunktional.md).
+
+## 1. ADR ↔ aktive NFR
+
+| Qualitätsanforderung | Architekturentscheidung | Warum unterstützt die Entscheidung das Qualitätsziel? | Prüfplan |
+|---|---|---|---|
+| **NFR-01** Kompatibilität | [ADR-03](adr/ADR-03-javascript-ohne-framework.md), [ADR-01](adr/ADR-01-schichtenarchitektur.md) | Standard-Browsertechniken und klar getrennte UI erleichtern Tests in Chrome und Edge. | **QS-01**, vollständiger 4-Team-Ablauf in beiden Browsern. |
+| **NFR-02** Reaktionszeit | [ADR-01](adr/ADR-01-schichtenarchitektur.md), [ADR-02](adr/ADR-02-lokale-speicherung.md) | Tabellenberechnung bleibt lokal und synchron auf kleiner Datenmenge; keine externen Serviceaufrufe. | **QS-02**, 5 Änderungen bei 8 Teams, Anzeige jeweils ≤ 2 s. |
+| **NFR-03** Bedienbarkeit | [ADR-01](adr/ADR-01-schichtenarchitektur.md), [ADR-03](adr/ADR-03-javascript-ohne-framework.md) | UI kann unabhängig von Sportlogik einfach gestaltet und getestet werden. | **QS-03**, drei Endstände jeweils ≤ 60 s. |
+
+## 2. Verknüpfungen zu funktionalen Anforderungen – nicht als NFR ausgeben
+
+| Funktionale Anforderung | Entscheidung | Umsetzungsidee |
+|---|---|---|
+| **REQ-05/06** Mannschaftszahl / Spielplan | ADR-01 | SpielplanGenerator als separat prüfbare Domänenfunktion. |
+| **REQ-08–13** Ergebnisse / Tabelle | ADR-01 | Validierung und TabellenRechner getrennt von DOM. |
+| **REQ-14** Datenerhalt | ADR-02 | Lokaler Browser-Speicher über Repository-Vertrag. |
+| **REQ-15** Teamsperre | ADR-01 | Zentrale Geschäftsregel in Anwendungssteuerung. |
+| **REQ-16/17** Kein Login / offline | ADR-03 und [`verteilung.md`](verteilung.md) | Browser-App ohne externe Laufzeit-Dienste. |
+
+## 3. Offene Nachweise
+
+- Die Zuordnung belegt eine **Architekturbegründung**, noch keine reale Erfüllung. Die tatsächlichen Tests erfolgen erst nach der Implementierung.
+- In `docs/traceability.md` nach Freigabe der Architektur die **ADR-IDs als neue Spalte/Verweise** ergänzen; bestehende REQ-/NFR-IDs unverändert lassen.
+- Keine Verweise auf gelöschte `NFR-04` bis `NFR-07`: Sie sind nach Professorenfeedback **keine aktiven NFRs** mehr.
