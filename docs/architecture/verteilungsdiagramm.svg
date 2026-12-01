@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" font-family="Arial, Helvetica, sans-serif">
+  <title>MatchDay – UML-Verteilungsdiagramm (lokaler Betrieb)</title>
+  <defs>
+    <marker id="pfad-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#333333"/>
+    </marker>
+    <!-- Artefakt-Symbol (Dokument mit Eselsohr) -->
+    <g id="artsymbol">
+      <path d="M0 0 H9 L13 4 V17 H0 Z" fill="#FFFFFF" stroke="#333333" stroke-width="1.1"/>
+      <path d="M9 0 V4 H13" fill="none" stroke="#333333" stroke-width="1.1"/>
+    </g>
+  </defs>
+  <rect x="0" y="0" width="1000" height="600" fill="#FFFFFF"/>
+
+  <text x="40" y="32" font-size="17" font-weight="bold" fill="#1F1F1F">MatchDay – UML-Verteilungsdiagramm (lokaler Betrieb, ADR-02, ADR-03)</text>
+
+  <!-- Knoten: Windows-PC (3D-Quader) -->
+  <g stroke="#333333" stroke-width="1.5">
+    <polygon points="40,75 54,61 744,61 730,75" fill="#EEF1F5"/>
+    <polygon points="730,75 744,61 744,551 730,565" fill="#DDE2E8"/>
+    <rect x="40" y="75" width="690" height="490" fill="#FFFFFF"/>
+  </g>
+  <text x="58" y="98" font-size="12" fill="#555555">«device»</text>
+  <text x="58" y="118" font-size="15" font-weight="bold" fill="#1F1F1F">Windows-PC der Turnierleitung</text>
+
+  <!-- Knoten: Webbrowser -->
+  <g stroke="#333333" stroke-width="1.3">
+    <polygon points="70,160 80,150 360,150 350,160" fill="#EEF1F5"/>
+    <polygon points="350,160 360,150 360,440 350,450" fill="#DDE2E8"/>
+    <rect x="70" y="160" width="280" height="290" fill="#F7F9FC"/>
+  </g>
+  <text x="85" y="182" font-size="11.5" fill="#555555">«executionEnvironment»</text>
+  <text x="85" y="201" font-size="14" font-weight="bold" fill="#1F1F1F">Webbrowser</text>
+  <text x="85" y="219" font-size="12" fill="#444444">Chrome oder Edge (NFR-01)</text>
+
+  <rect x="92" y="240" width="236" height="64" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
+  <use href="#artsymbol" x="304" y="248"/>
+  <text x="104" y="259" font-size="11" fill="#555555">«artifact»</text>
+  <text x="104" y="277" font-size="13" font-weight="bold" fill="#1F1F1F">Turnierdaten (JSON)</text>
+  <text x="104" y="294" font-size="11.5" fill="#444444">im localStorage (REQ-14)</text>
+
+  <text x="92" y="340" font-size="12" fill="#444444">Führt die geladenen</text>
+  <text x="92" y="356" font-size="12" fill="#444444">JavaScript-Module aus:</text>
+  <text x="92" y="372" font-size="12" fill="#444444">UI, Anwendungssteuerung,</text>
+  <text x="92" y="388" font-size="12" fill="#444444">Domänenlogik, LocalStorageAdapter</text>
+  <text x="92" y="404" font-size="12" fill="#444444">(siehe Komponentendiagramm)</text>
+
+  <!-- Knoten: Lokaler HTTP-Server -->
+  <g stroke="#333333" stroke-width="1.3">
+    <polygon points="440,160 450,150 710,150 700,160" fill="#EEF1F5"/>
+    <polygon points="700,160 710,150 710,500 700,510" fill="#DDE2E8"/>
+    <rect x="440" y="160" width="260" height="350" fill="#F7F9FC"/>
+  </g>
+  <text x="455" y="182" font-size="11.5" fill="#555555">«executionEnvironment»</text>
+  <text x="455" y="201" font-size="14" font-weight="bold" fill="#1F1F1F">Lokaler HTTP-Server</text>
+  <text x="455" y="219" font-size="12" fill="#444444">liefert nur statische Dateien</text>
+
+  <g>
+    <rect x="462" y="240" width="216" height="56" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
+    <use href="#artsymbol" x="654" y="248"/>
+    <text x="474" y="259" font-size="11" fill="#555555">«artifact»</text>
+    <text x="474" y="279" font-size="13" font-weight="bold" fill="#1F1F1F">index.html</text>
+
+    <rect x="462" y="312" width="216" height="56" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
+    <use href="#artsymbol" x="654" y="320"/>
+    <text x="474" y="331" font-size="11" fill="#555555">«artifact»</text>
+    <text x="474" y="351" font-size="13" font-weight="bold" fill="#1F1F1F">Stylesheets (*.css)</text>
+
+    <rect x="462" y="384" width="216" height="56" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
+    <use href="#artsymbol" x="654" y="392"/>
+    <text x="474" y="403" font-size="11" fill="#555555">«artifact»</text>
+    <text x="474" y="423" font-size="13" font-weight="bold" fill="#1F1F1F">JavaScript-Module (*.js)</text>
+  </g>
+  <text x="462" y="470" font-size="11.5" fill="#555555">Dateinamen werden in Phase 3/4 festgelegt</text>
+
+  <!-- Kommunikationspfad -->
+  <line x1="362" y1="320" x2="438" y2="320" stroke="#333333" stroke-width="1.5" marker-end="url(#pfad-arrow)"/>
+  <text x="400" y="306" font-size="12" text-anchor="middle" fill="#1F1F1F">HTTP</text>
+  <text x="400" y="340" font-size="12" text-anchor="middle" fill="#1F1F1F">localhost</text>
+
+  <!-- Notiz: keine externen Dienste -->
+  <g>
+    <path d="M770 80 H962 L978 96 V190 H770 Z" fill="#FFFDF2" stroke="#333333" stroke-width="1.2"/>
+    <path d="M962 80 V96 H978" fill="none" stroke="#333333" stroke-width="1.2"/>
+    <text x="784" y="106" font-size="12" fill="#1F1F1F">Keine Verbindung zu</text>
+    <text x="784" y="122" font-size="12" fill="#1F1F1F">externen Diensten oder</text>
+    <text x="784" y="138" font-size="12" fill="#1F1F1F">Internet nötig; keine</text>
+    <text x="784" y="154" font-size="12" fill="#1F1F1F">Synchronisation mit anderen</text>
+    <text x="784" y="170" font-size="12" fill="#1F1F1F">Geräten (REQ-17, RB-01, RB-05)</text>
+    <line x1="770" y1="140" x2="746" y2="140" stroke="#333333" stroke-width="1.1" stroke-dasharray="5 4"/>
+  </g>
+
+  <!-- Legende nach Folie 52 -->
+  <rect x="770" y="300" width="210" height="190" fill="#FFFFFF" stroke="#444444" stroke-width="1.2"/>
+  <text x="875" y="322" font-size="13" font-weight="bold" text-anchor="middle" fill="#1F1F1F">Legende</text>
+  <line x1="770" y1="331" x2="980" y2="331" stroke="#444444" stroke-width="1"/>
+  <g stroke="#333333" stroke-width="1.2">
+    <polygon points="785,352 791,346 835,346 829,352" fill="#EEF1F5"/>
+    <polygon points="829,352 835,346 835,374 829,380" fill="#DDE2E8"/>
+    <rect x="785" y="352" width="44" height="28" fill="#FFFFFF"/>
+  </g>
+  <text x="850" y="370" font-size="12" fill="#1F1F1F">Knoten</text>
+  <rect x="785" y="396" width="50" height="28" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
+  <use href="#artsymbol" x="817" y="401"/>
+  <text x="850" y="414" font-size="12" fill="#1F1F1F">«artifact» Artefakt</text>
+  <line x1="785" y1="455" x2="835" y2="455" stroke="#333333" stroke-width="1.5" marker-end="url(#pfad-arrow)"/>
+  <text x="850" y="452" font-size="12" fill="#1F1F1F">Kommunikations-</text>
+  <text x="850" y="467" font-size="12" fill="#1F1F1F">pfad</text>
+</svg>

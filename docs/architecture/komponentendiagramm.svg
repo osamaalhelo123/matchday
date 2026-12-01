@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 900" width="1100" height="900" font-family="Arial, Helvetica, sans-serif">
+  <title>MatchDay – UML-Komponentendiagramm</title>
+  <defs>
+    <marker id="use-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10" fill="none" stroke="#333333" stroke-width="1.4"/>
+    </marker>
+    <!-- UML-Komponentensymbol -->
+    <g id="kompsymbol">
+      <rect x="4" y="0" width="14" height="18" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
+      <rect x="0" y="3" width="8" height="4" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
+      <rect x="0" y="11" width="8" height="4" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
+    </g>
+  </defs>
+  <rect x="0" y="0" width="1100" height="900" fill="#FFFFFF"/>
+
+  <text x="40" y="34" font-size="17" font-weight="bold" fill="#1F1F1F">MatchDay – UML-Komponentendiagramm (Phase 2, ADR-01 bis ADR-03)</text>
+
+  <!-- Subsystem MatchDay -->
+  <rect x="40" y="60" width="800" height="700" fill="#FFFFFF" stroke="#333333" stroke-width="1.6"/>
+  <use href="#kompsymbol" x="808" y="70"/>
+  <text x="440" y="82" font-size="12" text-anchor="middle" fill="#444444">«component»</text>
+  <text x="440" y="101" font-size="15" font-weight="bold" text-anchor="middle" fill="#1F1F1F">MatchDay – lokale Browser-Anwendung</text>
+
+  <!-- Schichten (ADR-01) -->
+  <g fill="#F7F9FC" stroke="#9AA5B1" stroke-width="1" stroke-dasharray="6 4">
+    <rect x="60" y="115" width="760" height="135"/>
+    <rect x="60" y="265" width="760" height="155"/>
+    <rect x="60" y="435" width="760" height="180"/>
+    <rect x="60" y="625" width="760" height="117"/>
+  </g>
+  <g font-size="12" font-style="italic" fill="#5A6673">
+    <text x="72" y="133">Präsentationsschicht</text>
+    <text x="72" y="283">Anwendungsschicht</text>
+    <text x="72" y="453">Domänenschicht</text>
+    <text x="72" y="643">Persistenzschicht</text>
+  </g>
+
+  <!-- Komponenten -->
+  <g fill="#FFFFFF" stroke="#333333" stroke-width="1.4">
+    <rect x="320" y="150" width="220" height="70"/>
+    <rect x="320" y="320" width="220" height="70"/>
+    <rect x="110" y="520" width="190" height="70"/>
+    <rect x="335" y="520" width="190" height="70"/>
+    <rect x="560" y="520" width="190" height="70"/>
+    <rect x="560" y="665" width="190" height="70"/>
+    <rect x="560" y="810" width="190" height="70"/>
+  </g>
+  <use href="#kompsymbol" x="512" y="158"/>
+  <use href="#kompsymbol" x="512" y="328"/>
+  <use href="#kompsymbol" x="272" y="528"/>
+  <use href="#kompsymbol" x="497" y="528"/>
+  <use href="#kompsymbol" x="722" y="528"/>
+  <use href="#kompsymbol" x="722" y="673"/>
+  <use href="#kompsymbol" x="722" y="818"/>
+
+  <g text-anchor="middle" fill="#1F1F1F">
+    <text x="420" y="168" font-size="11" fill="#555555">«component»</text>
+    <text x="420" y="188" font-size="14" font-weight="bold">UI (Oberfläche)</text>
+    <text x="420" y="207" font-size="11.5" fill="#444444">Formulare, Spielplan, Tabelle</text>
+
+    <text x="420" y="338" font-size="11" fill="#555555">«component»</text>
+    <text x="420" y="358" font-size="14" font-weight="bold">Anwendungssteuerung</text>
+    <text x="420" y="377" font-size="11.5" fill="#444444">Abläufe, Teamsperre, Speichern</text>
+
+    <text x="195" y="538" font-size="11" fill="#555555">«component»</text>
+    <text x="195" y="558" font-size="14" font-weight="bold">SpielplanGenerator</text>
+    <text x="195" y="577" font-size="11.5" fill="#444444">Paarungen für 4–8 Teams</text>
+
+    <text x="420" y="538" font-size="11" fill="#555555">«component»</text>
+    <text x="420" y="558" font-size="14" font-weight="bold">TabellenRechner</text>
+    <text x="420" y="577" font-size="11.5" fill="#444444">Punkte, Tore, Rang</text>
+
+    <text x="645" y="538" font-size="11" fill="#555555">«component»</text>
+    <text x="645" y="558" font-size="14" font-weight="bold">Domänenvalidierung</text>
+    <text x="645" y="577" font-size="11.5" fill="#444444">Namen, Anzahl, Endstände</text>
+
+    <text x="645" y="683" font-size="11" fill="#555555">«component»</text>
+    <text x="645" y="703" font-size="14" font-weight="bold">LocalStorageAdapter</text>
+    <text x="645" y="722" font-size="11.5" fill="#444444">TurnierRepository (JSON)</text>
+
+    <text x="645" y="828" font-size="11" fill="#555555">«component» extern</text>
+    <text x="645" y="848" font-size="14" font-weight="bold">Browser-Speicher</text>
+    <text x="645" y="867" font-size="11.5" fill="#444444">localStorage (Chrome / Edge)</text>
+  </g>
+
+  <!-- Bereitgestellte Schnittstellen (Lollipop) -->
+  <g stroke="#333333" stroke-width="1.4" fill="#FFFFFF">
+    <line x1="420" y1="320" x2="420" y2="303"/><circle cx="420" cy="295" r="8"/>
+    <line x1="195" y1="520" x2="195" y2="503"/><circle cx="195" cy="495" r="8"/>
+    <line x1="420" y1="520" x2="420" y2="503"/><circle cx="420" cy="495" r="8"/>
+    <line x1="645" y1="520" x2="645" y2="503"/><circle cx="645" cy="495" r="8"/>
+    <line x1="645" y1="665" x2="645" y2="653"/><circle cx="645" cy="645" r="8"/>
+    <line x1="645" y1="810" x2="645" y2="798"/><circle cx="645" cy="790" r="8"/>
+  </g>
+  <g font-size="12" fill="#1F1F1F">
+    <text x="432" y="299">IAnwendungssteuerung</text>
+    <text x="183" y="499" text-anchor="end">ISpielplanGenerator</text>
+    <text x="432" y="487">ITabellenBerechnung</text>
+    <text x="657" y="499">IValidierung</text>
+    <text x="633" y="641" text-anchor="end">ITurnierRepository</text>
+    <text x="657" y="794">Web-Storage-API</text>
+  </g>
+
+  <!-- Benötigte Schnittstellen (Socket) -->
+  <g stroke="#333333" stroke-width="1.4" fill="none">
+    <!-- UI benötigt IAnwendungssteuerung -->
+    <line x1="420" y1="220" x2="420" y2="235"/><path d="M412 243 A8 8 0 0 1 428 243"/>
+    <!-- Anwendungssteuerung benötigt ISpielplanGenerator, ITabellenBerechnung, IValidierung -->
+    <line x1="360" y1="390" x2="360" y2="405"/><path d="M352 413 A8 8 0 0 1 368 413"/>
+    <line x1="420" y1="390" x2="420" y2="405"/><path d="M412 413 A8 8 0 0 1 428 413"/>
+    <line x1="480" y1="390" x2="480" y2="405"/><path d="M472 413 A8 8 0 0 1 488 413"/>
+    <!-- Anwendungssteuerung benötigt ITurnierRepository (rechts) -->
+    <line x1="540" y1="355" x2="556" y2="355"/><path d="M564 347 A8 8 0 0 0 564 363"/>
+    <!-- LocalStorageAdapter benötigt Web-Storage-API -->
+    <line x1="645" y1="735" x2="645" y2="752"/><path d="M637 760 A8 8 0 0 1 653 760"/>
+  </g>
+
+  <!-- Abhängigkeiten «use» (gestrichelt) -->
+  <g stroke="#333333" stroke-width="1.3" fill="none" stroke-dasharray="6 4" marker-end="url(#use-arrow)">
+    <line x1="420" y1="245" x2="420" y2="285"/>
+    <line x1="360" y1="415" x2="203" y2="491"/>
+    <line x1="420" y1="415" x2="420" y2="485"/>
+    <line x1="480" y1="415" x2="637" y2="491"/>
+    <path d="M566 355 H795 V645 H655"/>
+    <line x1="645" y1="762" x2="645" y2="780"/>
+  </g>
+  <g font-size="11" fill="#555555">
+    <text x="408" y="270" text-anchor="end">«use»</text>
+    <text x="268" y="447" text-anchor="end">«use»</text>
+    <text x="408" y="455" text-anchor="end">«use»</text>
+    <text x="572" y="447">«use»</text>
+    <text x="700" y="347">«use»</text>
+    <text x="633" y="777" text-anchor="end">«use»</text>
+  </g>
+
+  <!-- Legende nach Folie 50/51 -->
+  <rect x="870" y="115" width="210" height="300" fill="#FFFFFF" stroke="#444444" stroke-width="1.2"/>
+  <text x="975" y="137" font-size="13" font-weight="bold" text-anchor="middle" fill="#1F1F1F">Legende</text>
+  <line x1="870" y1="146" x2="1080" y2="146" stroke="#444444" stroke-width="1"/>
+  <rect x="885" y="160" width="60" height="34" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
+  <use href="#kompsymbol" x="922" y="164" transform="scale(1)"/>
+  <text x="955" y="182" font-size="12" fill="#1F1F1F">Komponente</text>
+  <g stroke="#333333" stroke-width="1.3" fill="#FFFFFF">
+    <line x1="890" y1="222" x2="912" y2="222"/><circle cx="920" cy="222" r="8"/>
+  </g>
+  <text x="955" y="219" font-size="12" fill="#1F1F1F">Bereitgestellte</text>
+  <text x="955" y="234" font-size="12" fill="#1F1F1F">Schnittstelle (Lollipop)</text>
+  <g stroke="#333333" stroke-width="1.3" fill="none">
+    <line x1="890" y1="262" x2="906" y2="262"/><path d="M914 254 A8 8 0 0 0 914 270"/>
+  </g>
+  <text x="955" y="259" font-size="12" fill="#1F1F1F">Benötigte</text>
+  <text x="955" y="274" font-size="12" fill="#1F1F1F">Schnittstelle (Socket)</text>
+  <line x1="885" y1="304" x2="940" y2="304" stroke="#333333" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#use-arrow)"/>
+  <text x="955" y="301" font-size="12" fill="#1F1F1F">Abhängigkeit</text>
+  <text x="955" y="316" font-size="12" fill="#1F1F1F">«use»</text>
+  <rect x="885" y="336" width="55" height="30" fill="#F7F9FC" stroke="#9AA5B1" stroke-width="1" stroke-dasharray="6 4"/>
+  <text x="955" y="348" font-size="12" fill="#1F1F1F">Schicht</text>
+  <text x="955" y="363" font-size="12" fill="#1F1F1F">(ADR-01)</text>
+  <text x="885" y="395" font-size="11" fill="#555555">Schnittstellen: komponenten.md, §3</text>
+</svg>

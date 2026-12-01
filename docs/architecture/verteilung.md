@@ -1,20 +1,13 @@
 # MatchDay – Verteilung und lokaler Start (Phase 2)
 
-**Stand:** 30.11.2026 · **Status:** Architekturentwurf  
-**Entscheidung:** MatchDay wird **nicht** über GitHub Pages veröffentlicht. Ein Verteilungsdiagramm ist laut aktuellem Phase-2-Fahrplan nur *falls* GitHub Pages verwendet werden soll erforderlich. Dieses Dokument hält die lokale Verteilung trotzdem nachvollziehbar fest.
+**Stand:** 01.12.2026 · **Status:** Architekturentwurf  
+**Entscheidung:** MatchDay wird **nicht** über GitHub Pages veröffentlicht, sondern lokal auf einem Rechner gestartet. Die Projektaufgabe verlangt ein Verteilungsdiagramm bei Bedarf. Weil ES-Module einen lokalen HTTP-Startweg brauchen ([ADR-03](adr/ADR-03-javascript-ohne-framework.md)) und die Daten im Browser liegen ([ADR-02](adr/ADR-02-lokale-speicherung.md)), wird die lokale Verteilung hier als UML-Verteilungsdiagramm dokumentiert.
 
 ## 1. Lokaler Einsatz
 
-```mermaid
-flowchart TD
-  PC[Windows-PC der Turnierleitung]
-  PC --> SRV[Lokaler HTTP-Startweg / statische Dateien]
-  PC --> BROWSER[Chrome oder Edge]
-  SRV -->|localhost, lokal| BROWSER
-  BROWSER --> UI[MatchDay: HTML / CSS / JS]
-  BROWSER --> STORAGE[Browserspeicher: localStorage]
-  UI --> STORAGE
-```
+![MatchDay – UML-Verteilungsdiagramm](verteilungsdiagramm.png)
+
+**Notation nach Folie 52:** Knoten = 3D-Quader («device» für Hardware, «executionEnvironment» für Laufzeitumgebungen) · Artefakt = Rechteck mit «artifact» und Dokumentsymbol · Kommunikationspfad = Linie mit Protokoll. **Dateien:** `verteilungsdiagramm.png` (Bild) und `verteilungsdiagramm.svg` (bearbeitbare Quelle) in `docs/architecture/`.
 
 - **Gerät/Knoten:** Ein Windows-Rechner (Laptop oder PC).
 - **Laufzeit:** Chrome oder Edge führt den JavaScript-Code im Browser aus.
@@ -38,4 +31,4 @@ Bei JavaScript-ES-Modulen kann das direkte Öffnen per `file://` an Browser-Sich
 | Daten auf anderem Browser/anderer Adresse? | Nicht automatisch übertragbar; `localStorage` hängt am Browserprofil und Origin. |
 | Datensicherung? | Nicht im MVP garantiert; Löschen des Browserprofils kann Daten entfernen. |
 
-**Konsequenz:** Für die im Fahrplan ausdrücklich *bedingte* Aufgabe „Verteilungsdiagramm falls GitHub Pages“ ist hier keine GitHub-Pages-Grafik nötig; die lokale Verteilung ist trotzdem dokumentiert.
+**Konsequenz:** Eine Verteilung über GitHub Pages entfällt. Das Diagramm zeigt die lokale Verteilung, auf die sich REQ-14, REQ-17, RB-01 und RB-05 sowie ADR-02 und ADR-03 beziehen.

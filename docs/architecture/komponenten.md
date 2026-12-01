@@ -1,13 +1,15 @@
 # MatchDay – Komponentendiagramm und Schnittstellen
 
-**Stand:** 30.11.2026 · **Status:** Architekturentwurf (noch kein implementierter Code)  
-**Quellen:** `REQ-01`–`REQ-17`, `NFR-01`–`NFR-03`, Softwarearchitektur-Folien (Komponentendiagramm: bereitgestellte/benötigte Schnittstellen, Abhängigkeiten).
+**Stand:** 01.12.2026 · **Status:** Architekturentwurf (noch kein implementierter Code)  
+**Quellen:** `REQ-01`–`REQ-17`, `NFR-01`–`NFR-03`, Softwarearchitektur-Folien 50/51 (Komponentendiagramm: Komponente, bereitgestellte und benötigte Schnittstelle, Abhängigkeit).
 
-## 1. UML-orientiertes Komponentendiagramm
+## 1. UML-Komponentendiagramm
 
-![MatchDay-Komponentendiagramm mit Schnittstellen](komponentendiagramm.png)
+![MatchDay – UML-Komponentendiagramm](komponentendiagramm.png)
 
-**Datei-Hinweis:** `komponentendiagramm.png` muss zusammen mit `komponenten.md` im Ordner `docs/architecture/` liegen.
+**Notation nach Folie 50/51:** Komponente = Rechteck mit Komponentensymbol · bereitgestellte Schnittstelle = Kreis („Lollipop“) · benötigte Schnittstelle = Halbkreis („Socket“) · Abhängigkeit = gestrichelter Pfeil «use» zur genutzten Schnittstelle. Die gestrichelten Rahmen zeigen die vier Schichten aus [ADR-01](adr/ADR-01-schichtenarchitektur.md). Der Browser-Speicher liegt außerhalb von MatchDay und wird vom Browser bereitgestellt ([ADR-02](adr/ADR-02-lokale-speicherung.md)).
+
+**Dateien:** `komponentendiagramm.png` (Bild) und `komponentendiagramm.svg` (bearbeitbare Quelle) liegen zusammen mit `komponenten.md` im Ordner `docs/architecture/`.
 
 Die Komponentenkästen stellen logische Module dar. Das Diagramm benennt benötigte und bereitgestellte Schnittstellen; die konkreten Modulnamen und Dateipfade werden im Detailentwurf bestätigt. Das sind **logische Schnittstellen**, keine HTTP-APIs.
 
