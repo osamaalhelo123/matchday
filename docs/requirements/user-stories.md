@@ -1,7 +1,7 @@
 # Epics, User Stories und Akzeptanzkriterien – MatchDay
 
 **Modul:** Software Engineering · Hochschule Flensburg · WS 2026/27  
-**Stand:** 28.11.2026 · **Status:** nach bestätigten MVP-Entscheidungen aktualisierter Entwurf für Review v0.1  
+**Stand:** 02.12.2026 · **Status:** Phase-3-Abgleich der Akzeptanzkriterien, noch nicht implementiert oder getestet  
 **Ablage:** `docs/requirements/user-stories.md`  
 **Grundlagen:** [Vision](vision.md) · [Zielbaum](ziele.md) · [Stakeholder/Nutzerrollen](stakeholder.md) · [Interviews](erhebung/interview-gesamtauswertung-fuer-claude.md)
 
@@ -32,7 +32,8 @@
 **Akzeptanzkriterien:**
 - **AK-01-01:** Bei Eingabe eines Turniernamens kann ein Turnier erstellt werden.
 - **AK-01-02:** Nach dem Anlegen ist der Turniername in der Anwendung sichtbar.
-- **AK-01-03:** Eine Eingabe ohne Turniernamen wird nicht als gültiges Turnier übernommen (vorgeschlagene Eingabeprüfung).
+- **AK-01-03:** Eine Eingabe ohne Turniernamen wird nicht als gültiges Turnier übernommen.
+- **AK-01-04:** Ist bereits ein Turnier gespeichert, wird vor dem Ersetzen ausdrücklich gefragt; Abbrechen oder ein Speicherfehler lässt das alte Turnier unverändert (`REQ-01`, D-02).
 
 **Zielbezug:** Z1.1 · **Quelle/Begründung:** Projektkonzept; INT-02 B1
 
@@ -41,8 +42,8 @@
 **User Story:** Als **Turnierleitung** möchte ich **Mannschaften hinzufügen, umbenennen und entfernen**, damit **die teilnehmenden Teams korrekt erfasst sind**.
 
 **Akzeptanzkriterien:**
-- **AK-02-01:** Vor der Spielplanerstellung kann eine Mannschaft mit Namen hinzugefügt und in der Liste angezeigt werden.
-- **AK-02-02:** Der Name einer vorhandenen Mannschaft kann vor der Spielplanerstellung geändert werden.
+- **AK-02-01:** Vor der Spielplanerstellung kann eine Mannschaft hinzugefügt werden. Rand-Leerzeichen werden entfernt; leere und bei ignorierter Groß-/Kleinschreibung bereits vorhandene Namen werden abgewiesen. Die gewählte Schreibweise bleibt bei der Anzeige erhalten (D-03).
+- **AK-02-02:** Der Name einer vorhandenen Mannschaft kann vor der Spielplanerstellung geändert werden; die gleichen Namensregeln gelten auch beim Umbenennen.
 - **AK-02-03:** Eine Mannschaft kann vor der Spielplanerstellung entfernt werden; sie erscheint anschließend nicht mehr in der Liste.
 - **AK-02-04:** Nach der Spielplanerstellung sind Hinzufügen, Umbenennen und Entfernen von Teams gesperrt; das System erklärt den Grund (`REQ-15`).
 
@@ -57,8 +58,9 @@
 - **AK-03-02:** Bei 5 Mannschaften erzeugt die App genau 10 unterschiedliche Begegnungen.
 - **AK-03-03:** Jedes mögliche Mannschaftspaar tritt genau einmal gegeneinander an; eine Mannschaft spielt nicht gegen sich selbst.
 - **AK-03-04:** Bei 3 oder 9 Teams wird die Spielplanerstellung abgelehnt; zulässig sind 4 bis 8 Teams (`REQ-05`).
+- **AK-03-05:** Die Begegnungen sind in organisatorische Spielrunden eingeteilt. Pro Runde spielt eine Mannschaft höchstens einmal; bei 5 Teams sind es 5 Runden mit jeweils genau einer spielfreien Mannschaft. Eine Runde ist kein Datum oder Kalender-„Spieltag“ (D-04).
 
-**Zielbezug:** Z2.1 · **Quelle/Begründung:** Projektkonzept; INT-02 C3/D2; INT-01 D2; nur eine einfache Liga-Runde im MVP; keine separate Pausenoptimierung (OFF-02)
+**Zielbezug:** Z2.1 · **Quelle/Begründung:** Projektkonzept; INT-02 C3/D2; INT-01 D2; eine Einfachrunde (jede Paarung einmal) im MVP; organisatorische Spielrunden ohne Datums-/Pausenoptimierung (D-04)
 
 ### US-04 – Spielergebnis eintragen (EP-03)
 
@@ -100,7 +102,8 @@
 **Akzeptanzkriterien:**
 - **AK-07-01:** Mannschaften mit mehr Punkten stehen vor Mannschaften mit weniger Punkten.
 - **AK-07-02:** Bei gleicher Punktzahl wird zunächst nach Tordifferenz und danach nach erzielten Toren sortiert.
-- **AK-07-03:** Bei vollständiger Gleichheit von Punkten, Tordifferenz und erzielten Toren wird derselbe Tabellenplatz angezeigt; kein Entscheidungsspiel wird automatisch angelegt (`REQ-12`).
+- **AK-07-03:** Bei vollständiger Gleichheit von Punkten, Tordifferenz und erzielten Toren wird derselbe Tabellenplatz angezeigt; der nächste Rang überspringt entsprechend viele Plätze (`1, 1, 3`). Kein Entscheidungsspiel wird automatisch angelegt (`REQ-12`, D-01).
+- **AK-07-04:** Teams mit vollständig gleichen Sortierwerten werden innerhalb ihrer gemeinsamen Ranggruppe alphabetisch angezeigt; sie erhalten dadurch keine unterschiedlichen Platznummern.
 
 **Zielbezug:** Z3.2 · **Quelle/Begründung:** Projektkonzept REQ-05 (Entwurf); INT-01/02/03 D5; Gleichstandsregel am 18.11.2026 bestätigt (OFF-03)
 
@@ -109,7 +112,7 @@
 **User Story:** Als **Turnierleitung** möchte ich **Spielplan, Ergebnisse und Tabelle auf meinem Gerät anzeigen**, damit **ich den Turnierverlauf verfolgen kann**.
 
 **Akzeptanzkriterien:**
-- **AK-08-01:** Die Anwendung zeigt den erzeugten Spielplan mit den Begegnungen an.
+- **AK-08-01:** Die Anwendung zeigt den erzeugten Spielplan nach Spielrunden gruppiert mit den Begegnungen an; Runden sind keine Kalendertage (`REQ-07`, D-04).
 - **AK-08-02:** Erfasste Endstände und die aktuelle Tabelle sind sichtbar.
 - **AK-08-03:** Das Anzeigen am Gerät der Turnierleitung erfordert keinen eigenen Benutzeraccount; ein öffentliches Live-Portal wird nicht zugesagt.
 
@@ -123,10 +126,15 @@
 - **AK-09-01:** Nach dem Neuladen im gleichen unterstützten Browser sind Turniername und Mannschaften wieder vorhanden.
 - **AK-09-02:** Ein bereits erzeugter Spielplan und gespeicherte Endstände bleiben nach dem Neuladen verfügbar.
 - **AK-09-03:** Die daraus berechnete Tabelle entspricht nach dem Neuladen weiterhin den gespeicherten Ergebnissen.
+- **AK-09-05:** Es wird genau ein Turnier im Browser gespeichert. Beim abgebrochenen Ersetzen bleiben der bisherige Turnierzustand und seine Spielrunden erhalten (`REQ-01`, `REQ-14`, D-02).
 - **AK-09-04:** Nach dem lokalen Start sind die Kernfunktionen ohne aktive Internetverbindung nutzbar (`REQ-17`); eine Synchronisierung zwischen Geräten wird nicht zugesagt.
 
 **Zielbezug:** Z4.1 · **Quelle/Begründung:** Projektkonzept NFR-02 (Entwurf); Vision; INT-01/02/03 F2
 
+
+### Präzisierungen aus Phase 3 (01.12.2026)
+
+Die Ergänzungen zu `AK-01-04`, `AK-03-05`, `AK-07-04` und `AK-09-05` sowie die präzisierten Kriterien sind **fachliche Entscheidungen des Projektverfassers**, keine neuen Interviewaussagen. Die Interviewprotokolle und 100-Dollar-Auswertung bleiben unverändert. Technische Umsetzung und Tests sind noch offen.
 
 ## 4. Bewusst nicht als feste MVP-User-Stories aufgenommen
 
