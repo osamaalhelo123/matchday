@@ -1,0 +1,55 @@
+# MatchDay – Geplanter lokaler Startweg und Entwicklungswerkzeuge
+
+**Stand:** 02.12.2026  
+**Status:** Entwurf, noch nicht installiert oder getestet  
+**Ablage:** `docs/design/startweg.md`  
+**Bezug:** [ADR-03](../architecture/adr/ADR-03-javascript-ohne-framework.md), [Verteilung](../architecture/verteilung.md), [Coding-Standard](../coding-standard.md).
+
+## 1. Ziel
+
+MatchDay läuft lokal auf **einem Rechner** im Browser (Chrome oder Edge). Alle Turnierberechnungen und die Speicherung erfolgen dort. Für ES-Module werden die statischen Dateien über eine **lokale HTTP-Adresse** statt per Doppelklick (`file://`) geöffnet. Es gibt keinen öffentlichen Backend-Dienst.
+
+## 2. Vorgeschlagene Werkzeuge
+
+| Werkzeug | Aufgabe | Status |
+|---|---|---|
+| VS Code oder vergleichbarer Editor | HTML, CSS, JS bearbeiten | Vor Implementierung prüfen |
+| Node.js (aktuelle LTS-Version) samt npm | Entwicklungsserver und Testläufe | Installation prüfen |
+| Vite als **reines lokales Entwicklungswerkzeug** | Statische App im Browser starten, ohne Frontend-Framework | Vorschlag, noch nicht eingerichtet |
+| `node:test` | Unit- und Integrationstests | Geplant, noch nicht ausgeführt |
+| ESLint (Flat Config) | Statische Codeprüfung | Geplant, noch nicht eingerichtet |
+| Chrome und Edge | Visuelle und funktionale Browserkontrolle | Vor Tests prüfen |
+| Git und GitHub | Versionierung, Branches, Pull Requests und Releases | Im Projekt bereits verwendet |
+
+**Warum Vite?** Es stellt die Dateien lokal bereit und unterstützt native JavaScript-Module. **Vite ist kein React/Vue-Framework** und führt keine MatchDay-Fachlogik auf einem Server aus. Benötigte Pakete werden einmalig installiert. Danach soll die lokale Entwicklung ohne externen Dienst funktionieren, soweit die Werkzeuge vorhanden sind.
+
+## 3. Vorgesehener Ablauf nach der Implementierung
+
+1. Repository lokal klonen bzw. aktualisieren.
+2. Mit VS Code im Repository-Hauptordner öffnen.
+3. Bei der erstmaligen Einrichtung die von Claude angelegten npm-Abhängigkeiten installieren (`npm install`; dafür kann zunächst Internet nötig sein).
+4. Die App mit dem von Claude eingerichteten Skript starten: **geplant** `npm run dev`.
+5. Die angezeigte lokale Adresse im Browser öffnen; **geplant** `http://127.0.0.1:5173/`.
+6. Die App im Browser bedienen; Änderungen bleiben im `localStorage` des jeweiligen Browserprofils und **derselben Origin** gespeichert.
+7. Mit `npm test` die automatisierten Tests und mit `npm run lint` die statische Prüfung ausführen, **sobald diese Skripte eingerichtet sind**.
+8. Server nach der Nutzung im Terminal stoppen (`Strg + C`).
+
+**Achtung:** Diese Befehle sind **Planwerte und aktuell nicht lauffähig**, da `package.json`, die Vite-Konfiguration und der App-Code noch nicht erstellt bzw. geprüft sind. Die exakten Befehle kommen nach der Implementierung in die Root-`README.md`.
+
+## 4. Konfiguration für Claude in Phase 4
+
+- Einfache `package.json` mit ES-Modul-Modus (`"type": "module"`) und eindeutigen Skripten für Start, Tests und Lint.
+- Entwicklungsserver an `127.0.0.1` und einen **festen Port** binden (Vorschlag: `5173`); bei belegtem Port **Fehler melden statt still auf anderen Port wechseln**. Dadurch bleibt die `localStorage`-Origin stabil.
+- Statische Dateien und Module konsistent aus `src/` bereitstellen. Keine externe Datenbank und kein Server, der Turniere speichert oder berechnet.
+- Keine extern geladenen Schriftarten, CDNs oder Bilder als Pflichtbestandteil der App. Die lokal benötigten Assets gehören ins Repository.
+- Für Mobilansichten Browser-Entwicklertools nutzen; Zugriff von einem zweiten Smartphone ist **nicht** Teil der lokalen MVP-Verteilung.
+
+## 5. Vor der Freigabe testen und in README dokumentieren
+
+- Lokalen Start **tatsächlich durchführen** und dokumentieren, welche Befehle funktionieren.
+- Start in Chrome und Edge prüfen; Responsive-Darstellung am kleinen Viewport prüfen.
+- Turnier speichern, Seite neu laden und Wiederherstellung auf **derselben Origin** prüfen.
+- Offline-Verhalten **nach lokaler Installation** prüfen, ohne einen externen Dienst zu benötigen.
+- Fehlerfall „Port belegt“, leerer Speicher und beschädigte gespeicherte Daten prüfen.
+
+**Status:** Bislang nur Entwurf. Die Umsetzung und Tests finden in Phase 4/5 mit Claude statt.
