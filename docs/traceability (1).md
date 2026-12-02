@@ -1,0 +1,121 @@
+# Traceability-Matrix – MatchDay
+
+**Stand:** 02.12.2026  
+**Status:** **Fachliche Traceability aus v0.1, Phase-2-Architektur und Phase-3-Entwurf; noch keine implementierten oder bestandenen Tests**  
+**Ablage:** `docs/traceability.md`
+
+## 1. Zweck und Leseregel
+
+Diese Matrix verbindet **Ziele → User Stories → Anforderungen → Use Cases → später Code und Tests**. Sie erfüllt zunächst die *fachliche Vor-Traceability*. Die Architekturentscheidungen aus Phase 2 sind in Abschnitt 5 verknüpft. Die bereits dokumentierten Phase-3-Entwurfsartefakte sind in Abschnitt 6 zugeordnet; tatsächlich implementierter Code und ausgeführte Tests werden später ergänzt. Die `TC-xx`-Kennungen unten sind **reservierte Vorschläge**, keine vorhandenen Testdateien oder Ergebnisse.
+
+Die ursprünglichen Interviews `INT-01` bis `INT-03` bleiben unverändert; detaillierte Interview-/Quellenbezüge befinden sich in [`requirements/anforderungen.md`](requirements/anforderungen.md) und [`requirements/priorisierung.md`](requirements/priorisierung.md).
+
+## 2. Funktionale Anforderungen
+
+| Anforderung | Ziel | Story | Use Case(s) | Geplanter Test | Prüfgegenstand |
+|---|---|---|---|---|---|
+| REQ-01 | Z1 | US-01 | UC-01 | **TC-01 (geplant)** | Turnier anlegen, bei bestehendem Turnier Bestätigung bzw. Abbruch (D-02) |
+| REQ-02 | Z1.1 | US-02 | UC-02 | **TC-02 (geplant)** | Teamnamen trimmen, Doppelname unabhängig von Groß-/Kleinschreibung (D-03) |
+| REQ-03 | Z1.1 | US-02 | UC-02 | **TC-03 (geplant)** | Team vor Spielplan umbenennen; Namensregeln auch beim Umbenennen |
+| REQ-04 | Z1.1 | US-02 | UC-02 | **TC-04 (geplant)** | Team vor Spielplan entfernen |
+| REQ-05 | Z1.1 | US-03 | UC-03 / UC-11 | **TC-05 (geplant)** | 4 und 8 zulässig; 3 und 9 unzulässig |
+| REQ-06 | Z1 / Z2.1 | US-03 | UC-03 | **TC-06 (geplant)** | 4→6 (3 Runden), 5→10 (5 Runden mit Freirunden), 8→28 (7 Runden); keine Doppelspiele je Runde |
+| REQ-07 | Z2.1 | US-08 | UC-06 | **TC-07 (geplant)** | Spielplan nach Runden vollständig anzeigen (D-04) |
+| REQ-08 | Z2.2 | US-04 | UC-04 / UC-08 / UC-10 | **TC-08 (geplant)** | 0:0 gültig; -1 / 1,5 / leer ungültig |
+| REQ-09 | Z2.2 | US-05 | UC-05 / UC-08 / UC-09 | **TC-09 (geplant)** | 2:1 zu 1:1 korrigieren |
+| REQ-10 | Z3.1 | US-06 | UC-09 | **TC-10 (geplant)** | 3/1/0; nicht gewertete Spiele zählen nicht |
+| REQ-11 | Z3.1 | US-06 | UC-09 | **TC-11 (geplant)** | SP/S/U/N/T/GT/TD/PKT berechnen |
+| REQ-12 | Z3.2 | US-07 | UC-06 / UC-09 | **TC-12 (geplant)** | Punkte/TD/Tore; `1,1,3`, alphabetische Reihenfolge in gemeinsamer Ranggruppe |
+| REQ-13 | Z3 | US-06 / US-08 | UC-06 / UC-09 | **TC-13 (geplant)** | Tabelle nach Ergebnis sofort aktualisieren |
+| REQ-14 | Z4.1 | US-09 | UC-07 | **TC-14 (geplant)** | Ein Turnier lokal, Neuladen, Ersetzen nur nach Bestätigung (D-02) |
+| REQ-15 | Z1.2 | US-02 | UC-02 / UC-03 | **TC-15 (geplant)** | Nach Spielplan keine Teamänderung |
+| REQ-16 | Z4 | US-08 | UC-06 | **TC-16 (geplant)** | Anzeige ohne Anmeldung |
+| REQ-17 | Z4 | US-09 | UC-07 | **TC-17 (geplant)** | Lokaler Ablauf ohne Internet |
+
+## 3. Qualitätsanforderungen
+
+| Anforderung | Ziel | Berührte Use Cases | Geplanter Test | Prüfgegenstand |
+|---|---|---|---|---|
+| NFR-01 | Z4.2 | UC-01–UC-07 | **TC-18 (geplant)** | Chrome/Edge, 1366×768 px |
+| NFR-02 | Z4 | UC-04/05/09 | **TC-19 (geplant)** | Tabelle ≤2s bei 8 Teams |
+| NFR-03 | Z4.2 | UC-04 | **TC-20 (geplant)** | Ergebnis ≤60s, 3 Versuche |
+
+## 4. Change Request und betroffene Anforderungen
+
+| Änderungsdokument | Entscheidung | Betroffene REQ | Betroffene Use Cases | Geplante Tests | Stand |
+|---|---|---|---|---|---|
+| [`CR-01`](change-request.md) | 4–8 Teams, einfache Liga, Sperre nach Spielplan | REQ-05, REQ-06, REQ-15 | UC-02, UC-03, UC-11 | TC-05, TC-06, TC-15 | Fachlich spezifiziert; Code und Tests ausstehend |
+
+**Hinweis zur externen Änderung:** Laut der vom Projektverfasser gezeigten Mitteilung von Prof. Petersen vom 01.12.2026 wird keine zusätzliche externe Änderungsanforderung gestellt; der Umgang damit ist nicht Teil der Bewertung. `CR-01` bleibt als interne Dokumentation einer Umfangsentscheidung bestehen.
+
+## 5. Architekturverknüpfungen aus Phase 2 (Stand 30.11.2026)
+
+**Architekturfreigabe:** Die folgenden Entscheidungen wurden vom Projektverantwortlichen am 30.11.2026 nach eigener Prüfung als fachlicher Entwurfsstand bestätigt. Sie sind **noch nicht implementiert oder praktisch getestet**.
+
+- **[ADR-01](architecture/adr/ADR-01-schichtenarchitektur.md):** Modularer Monolith mit Schichtenarchitektur (UI, Anwendungssteuerung, Domänenlogik, Speicheradapter).
+- **[ADR-02](architecture/adr/ADR-02-lokale-speicherung.md):** Lokale Browser-Speicherung (`localStorage`) hinter einer Repository-Schnittstelle.
+- **[ADR-03](architecture/adr/ADR-03-javascript-ohne-framework.md):** HTML, CSS und JavaScript mit ES-Modulen ohne verpflichtendes Framework.
+
+Die übergeordneten Architekturartefakte sind [Architekturstil](architecture/architekturstil.md), [Komponenten/Schnittstellen](architecture/komponenten.md), [Qualitätsszenarien](architecture/qualitaetsszenarien.md), [Verteilung](architecture/verteilung.md) sowie die ausführliche [ADR↔NFR-Zuordnung](architecture/adr-nfr-mapping.md).
+
+### 5.1 Funktionale Anforderungen → ADR und Architekturkomponenten
+
+| Anforderung(en) | Architekturentscheidung(en) | Geplante verantwortliche Komponente(n) / Begründung |
+|---|---|---|
+| **REQ-01** Turnier anlegen | ADR-01, ADR-03 | UI + Anwendungssteuerung + Eingabevalidierung |
+| **REQ-02–04** Teams anlegen, umbenennen, entfernen | ADR-01 | UI + Anwendungssteuerung / Domänenvalidierung |
+| **REQ-05–06** Teamgrenzen und Ligaspielplan | ADR-01 | **SpielplanGenerator** und Domänenvalidierung unabhängig vom Browser |
+| **REQ-07** Spielplan anzeigen | ADR-01, ADR-03 | UI liest den von der Anwendungssteuerung bereitgestellten Spielplan |
+| **REQ-08–09** Endstand eingeben / korrigieren | ADR-01, ADR-02 | UI + Validierung + Anwendungssteuerung; Ergebnis über Repository speichern |
+| **REQ-10–13** Punkte, Statistiken, Sortierung, Aktualisierung | ADR-01 | **TabellenRechner** als separat testbare Domänenlogik; UI zeigt berechnete Daten |
+| **REQ-14** Turnierdaten erhalten | ADR-02 | **TurnierRepository / LocalStorageAdapter**, Laden und Speichern |
+| **REQ-15** Teams nach Spielplan sperren | ADR-01 | Anwendungssteuerung / Domänenvalidierung erzwingt die Regel, nicht nur UI |
+| **REQ-16** Keine Anmeldung | ADR-03 | Lokale Browseroberfläche ohne Login-Backend |
+| **REQ-17** Offline-Nutzung | ADR-02, ADR-03 | Lokale Ressourcen und Datenspeicherung ohne externe Laufzeit-Dienste |
+
+**Hinweis:** Diese Komponentennamen sind ein Architekturentwurf, **keine nachgewiesenen JavaScript-Dateien**. Die wirklichen Pfade werden in Phase 3/4 ergänzt.
+
+### 5.2 Nichtfunktionale Anforderungen → ADR, Qualitätsszenario und Test-ID
+
+| Anforderung | Architekturentscheidung(en) | Qualitätsszenario | Geplanter Test aus Abschnitt 3 | Stand |
+|---|---|---|---|---|
+| **NFR-01** Browser-Kompatibilität | ADR-01, ADR-03 | [QS-01](architecture/qualitaetsszenarien.md) | **TC-18**: Chrome / Edge, 4 Teams | Noch nicht ausgeführt |
+| **NFR-02** Reaktionszeit | ADR-01, ADR-02 | [QS-02](architecture/qualitaetsszenarien.md) | **TC-19**: 8 Teams, 5 Änderungen, ≤ 2 s | Noch nicht ausgeführt |
+| **NFR-03** Bedienbarkeit | ADR-01, ADR-03 | [QS-03](architecture/qualitaetsszenarien.md) | **TC-20**: 3 Endstände, je ≤ 60 s | Noch nicht ausgeführt |
+
+Die früheren **NFR-04 bis NFR-07** sind seit dem Professorenfeedback **keine aktiven Qualitätsanforderungen** mehr. Datenerhalt und Offline-Nutzung sind weiterhin als **REQ-14 / REQ-17** nachvollziehbar.
+
+### 5.3 Was für die vollständige Traceability noch fehlt
+
+| Nachweis | Stand / nächster Schritt |
+|---|---|
+| Architekturentscheidungen und Komponentendiagramm | **Dokumentiert und fachlich bestätigt**; siehe Links oben |
+| Detailentwurf (Klassen, Datenmodell, Abläufe) | **Dokumentiert (Phase 3)**: siehe Abschnitt 6; noch nicht implementiert oder getestet |
+| Implementierung / JavaScript-Module unter `src/` | **Noch offen** – Phase 4; reale Dateipfade und Commits ergänzen |
+| Unit-, Integrations-, Akzeptanztests unter `tests/` | **Noch offen** – Phase 5; TC-IDs auf echte Tests und Testergebnisse abbilden |
+| Release-Tags | `v0.1` wurde laut Projektstand erstellt; vor `v0.2` die Dokumente und tatsächlichen Git-Tags prüfen |
+
+## 6. Detailentwurf und fachliche Entscheidungen (Phase 3, 01.–02.12.2026)
+
+**Verbindliche Entscheidungen:** `D-01` Wettbewerbsgleichstand (`1,1,3`) mit alphabetischer Anzeige, `D-02` genau ein gespeichertes Turnier und Bestätigung vor Ersatz, `D-03` Teamnamen trimmen und case-insensitive prüfen, `D-04` organisatorische Spielrunden. Die Entscheidungen wurden vom Projektverfasser am 01.12.2026 bestätigt und sind keine zusätzlichen Interviewergebnisse.
+
+| Anforderung / Entscheidung | Entwurfsnachweis | Zugehörige Akzeptanzkriterien / geplante Tests | Stand |
+|---|---|---|---|
+| `REQ-01`, `REQ-14`; **D-02** | [Klassendiagramm](design/klassendiagramm.md) (TurnierService, TurnierRepository); [Datenmodell](design/datenmodell.md) (ein JSON-Turnier); [UI-Entwurf](design/ui-entwurf.md) (Ersetzen-Dialog) | AK-01-04, AK-09-05; **TC-01, TC-14 (geplant)** | Entworfen, nicht implementiert |
+| `REQ-02`, `REQ-03`; **D-03** | [Klassendiagramm](design/klassendiagramm.md) (DomaenenValidierung); [UI-Entwurf](design/ui-entwurf.md) | AK-02-01, AK-02-02; **TC-02, TC-03 (geplant)** | Entworfen, nicht implementiert |
+| `REQ-05`, `REQ-06`, `REQ-07`; **D-04** | [Klassendiagramm](design/klassendiagramm.md) (SpielplanGenerator); [Spielplan-Ablauf](design/ablauf-spielplan.md); [Datenmodell](design/datenmodell.md) (`runde`); [UI-Entwurf](design/ui-entwurf.md) | AK-03-03, AK-03-05, AK-08-01; **TC-05, TC-06, TC-07 (geplant)** | Entworfen, nicht implementiert |
+| `REQ-08`, `REQ-09` | [Ergebnis-Ablauf](design/ablauf-ergebnis-eintragen.md); [Datenmodell](design/datenmodell.md) | AK-04-01 bis AK-04-03, AK-05-01 bis AK-05-03; **TC-08, TC-09 (geplant)** | Entworfen, nicht implementiert |
+| `REQ-10`–`REQ-13`; **D-01** | [Klassendiagramm](design/klassendiagramm.md) (TabellenRechner); [Datenmodell](design/datenmodell.md) (Tabelle nicht separat gespeichert); [UI-Entwurf](design/ui-entwurf.md) | AK-07-03, AK-07-04; **TC-10 bis TC-13 (geplant)** | Entworfen, nicht implementiert |
+| `REQ-15`, `REQ-16`, `REQ-17` | [Klassendiagramm](design/klassendiagramm.md) (Status/Sperre); [UI-Entwurf](design/ui-entwurf.md); [Startweg](design/startweg.md) | AK-02-04, AK-08-03, AK-09-04; **TC-15 bis TC-17 (geplant)** | Entworfen, nicht implementiert |
+| `NFR-01`–`NFR-03` | [UI-Entwurf](design/ui-entwurf.md); [Coding-Standard](coding-standard.md); [Startweg](design/startweg.md) | **TC-18 bis TC-20 (geplant)** | Entworfen, nicht nachgewiesen |
+
+**Bisheriger Reviewstatus:** Die vorliegenden Dokumente wurden auf gemeinsame Begriffe, IDs und fachliche Regeln abgeglichen. Der endgültige Review auf dem aktuellen GitHub-Branch einschließlich Linkprüfung, anschließender Programmierung und Testdurchführung steht noch aus. Die ursprünglich reservierten Test-IDs wurden nicht umnummeriert.
+
+## 7. Prüfregeln und Status
+
+- **Vollständigkeit:** Alle **17 aktiven REQ-IDs** und alle **3 aktiven NFR-IDs** sind in den Tabellen enthalten. Die früheren NFR-04 bis NFR-07 sind nach fachlicher Korrektur nicht mehr aktiv; RB-04 entfiel zugunsten von REQ-15.
+- **Verlinkung:** Vor `v0.2` die identischen IDs in `requirements/user-stories.md`, `requirements/priorisierung.md` und `requirements/use-cases.md` auf dem aktuellen Branch kontrollieren. Die Texte in `anforderungen.md` und `user-stories.md` wurden für D-01 bis D-04 präzisiert; Interviewzahlen nicht geändert.
+- **Tests:** Alle TC-IDs sind **Planungskennungen**. Keine Testdurchführung und kein Testbestehen werden behauptet.
+- **Änderungen:** Neue Anforderungen erhalten eine neue ID und müssen über Ziel, Entwurf, Code und Test fortgeschrieben werden; IDs werden nicht stillschweigend umgedeutet.
+
+**Freigabe Phase 2:** Die ADR-Inhalte wurden vom Projektverantwortlichen geprüft und bestätigt. **Phase 3:** Die Entwurfsdokumente liegen vor; der abschließende Pull-Request-Review steht noch aus. Umsetzung und Testnachweise bleiben ausdrücklich offen.
