@@ -21,6 +21,17 @@
 - Dokumentation des Coding-Standards und des lokalen Startwegs.
 - Erweiterte Traceability-Matrix mit Zuordnung der Anforderungen zu Architektur- und Entwurfsartefakten.
 
+### Hinzugefügt – Architektur aus Phase 2 (30.11.–01.12.2026)
+
+*Nachgetragen am 03.12.2026 anhand der Git-Historie. Diese Arbeiten sind im Stand von `v0.2` enthalten; Tag und Release `v0.2` wurden dafür nicht verändert.*
+
+- 30.11.2026: Architekturstil „modularer Monolith mit Schichten“ (UI, Anwendungssteuerung, Domäne, Persistenz) mit Alternativenvergleich (`docs/architecture/architekturstil.md`; Commits `8cc209c`, `f864753`) – Issue #14.
+- 30.11.2026: Qualitätsszenarien QS-01 bis QS-03 (`docs/architecture/qualitaetsszenarien.md`; Commit `8cc209c`) – Issue #14.
+- 30.11.2026: Komponentenbeschreibung mit erstem Komponentendiagramm und Verteilungsbeschreibung (`docs/architecture/komponenten.md`, `komponentendiagramm.png`, `verteilung.md`; Commit `8cc209c`) – Issue #15.
+- 30.11.2026: Drei Architekturentscheidungen ADR-01 (Schichtenarchitektur), ADR-02 (lokale Speicherung) und ADR-03 (JavaScript ohne Framework) (`docs/architecture/adr/`; Commit `2f8784b`, Status am selben Tag vereinheitlicht und bestätigt) – Issue #16.
+- 30.11.2026: Zuordnung der ADRs zu den nichtfunktionalen Anforderungen (`docs/architecture/adr-nfr-mapping.md`; Commit `8cc209c`) und Traceability-Matrix um die Architekturentscheidungen ergänzt (Commit `e8fa6db`) – Issue #17.
+- 01.12.2026: UML-Komponentendiagramm überarbeitet und UML-Verteilungsdiagramm ergänzt, jeweils als PNG und SVG (`docs/architecture/komponentendiagramm.*`, `verteilungsdiagramm.*`; Commit `694857c`) – Issue #15.
+
 ### Geändert
 - Detailentscheidungen für die Umsetzung konkretisiert:
   - D-01: Geteilte Tabellenplätze werden beispielsweise als 1, 1, 3 dargestellt; bei gleicher Platzierung erfolgt die alphabetische Anzeige.
