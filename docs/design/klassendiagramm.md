@@ -16,6 +16,7 @@ Am **01.12.2026** hat der Projektverfasser ausdrücklich festgelegt:
 | D-02 | **Genau ein gespeichertes Turnier** | Ein neues Turnier ersetzt das bisherige erst nach **ausdrücklicher Bestätigung**. Bei Abbruch bleibt das alte unverändert. Speicherung unter einem stabilen lokalen Schlüssel. |
 | D-03 | Mannschaftsnamen bereinigen | Leerzeichen **am Anfang und Ende** entfernen; Groß-/Kleinschreibung für die **Eindeutigkeit ignorieren**. Die vom Nutzer gewünschte Schreibweise bleibt bei der Anzeige erhalten. Nur Leerzeichen und doppelte Namen werden abgewiesen. |
 | D-04 | Spielplan in **Spielrunden** | Die einfache Jeder-gegen-jeden-Liga wird so organisiert, dass eine Mannschaft **innerhalb einer Runde höchstens einmal spielt**. Eine Runde ist **kein Kalendertag**: Alle Runden dürfen an einem Tag stattfinden. Bei ungerader Teamzahl ist in jeder Runde ein Team spielfrei. |
+| D-05 | **Höchstens 8 Mannschaften** (festgelegt am 03.12.2026) | Eine **neunte Mannschaft wird bereits beim Hinzufügen abgelehnt** (Multiplizität `0..8`). Während der Vorbereitung dürfen **weniger als 4** Mannschaften vorhanden sein. Ein Spielplan wird erst mit **4 bis 8** Mannschaften erzeugt; diese Prüfung bleibt als zusätzliche Sicherung bestehen. |
 
 **Die letzte Bestätigung gilt:** Anders als eine zuvor versehentlich gewählte Option wird **nicht** das Speichern mehrerer Turniere umgesetzt.
 
@@ -82,6 +83,7 @@ classDiagram
         +pruefeTurniername(name)
         +bereinigeTeamname(name) String
         +pruefeTeamname(name, mannschaften, ausnahmeTeamId)
+        +pruefePlatzFuerMannschaft(mannschaften)
         +pruefeTeamanzahl(mannschaften)
         +pruefeEndstand(heimTore, gastTore)
         +pruefeTeamAenderung(turnier)
@@ -122,7 +124,7 @@ classDiagram
 | Baustein | Verantwortung | Bezug |
 |---|---|---|
 | `Turnier` | Enthält Teams und Spiele eines Turniers; Status `vorbereitung` oder `spielplan_erstellt` | REQ-01–07, REQ-15 |
-| `Mannschaft` / `DomaenenValidierung` | Anzeigename erhalten, Rand-Leerzeichen entfernen, Doppelname unabhängig von Groß-/Kleinschreibung verhindern | REQ-02–04 (präzisieren) |
+| `Mannschaft` / `DomaenenValidierung` | Anzeigename erhalten, Rand-Leerzeichen entfernen, Doppelname unabhängig von Groß-/Kleinschreibung verhindern; höchstens 8 Mannschaften (D-05) | REQ-02–04 (präzisieren) |
 | `SpielplanGenerator` | 4–8 Teams; jede Paarung genau einmal; Runden nach Rotationsprinzip; bei ungerader Zahl eine Freirunde je Team | REQ-05–07 (Runden ergänzen) |
 | `Spiel` | Eine Paarung, ihre Rundennummer und einen optionalen Endstand | REQ-07–09 |
 | `TabellenRechner` | Nur gewertete Spiele zählen, 3/1/0, S/U/N/T/GT/TD/PKT, Rang nach Punkten/TD/Toren; gleichauf `1,1,3`; innerhalb Gleichstand alphabetisch anzeigen | REQ-10–13 (REQ-12 präzisieren) |
@@ -174,7 +176,7 @@ Gemäß ADR-03 und dem JavaScript-Hinweis in `entwurfsprinzipien.md` §4 werden 
 | UML-Element | Umsetzung | Issue |
 |---|---|---|
 | `Turnier`, `Mannschaft`, `Spiel` | Einfache Datenobjekte im JSON-Format aus `datenmodell.md` §3, erzeugt über `erstelleTurnier`, `erstelleMannschaft` und `erstelleSpiel` in `src/domain/fachobjekte.js`. Dazu `setzeEndstand` (Endstand eintragen oder korrigieren) und `istGewertet`. | #24 |
-| `DomaenenValidierung` | Modul `src/domain/domaenen-validierung.js` mit den sechs Funktionen aus dem Diagramm. Ungültige Eingaben lösen einen `ValidierungsFehler` (Code und deutsche Meldung, `src/domain/validierungs-fehler.js`) aus. | #24 |
+| `DomaenenValidierung` | Modul `src/domain/domaenen-validierung.js` mit den sieben Funktionen aus dem Diagramm (`pruefePlatzFuerMannschaft` seit D-05). Ungültige Eingaben lösen einen `ValidierungsFehler` (Code und deutsche Meldung, `src/domain/validierungs-fehler.js`) aus. | #24 |
 | Grenzwerte und Statuswerte | `MIN_TEAMS`, `MAX_TEAMS`, `TURNIER_STATUS` in `src/domain/konstanten.js` | #24 |
 | `SpielplanGenerator` | geplant: `src/domain/` | #25 |
 | `TabellenRechner`, `TabellenZeile` | geplant: `src/domain/` | #26 |

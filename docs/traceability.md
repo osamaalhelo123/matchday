@@ -97,7 +97,7 @@ Die früheren **NFR-04 bis NFR-07** sind seit dem Professorenfeedback **keine ak
 
 ## 6. Detailentwurf und fachliche Entscheidungen (Phase 3, 01.–02.12.2026)
 
-**Verbindliche Entscheidungen:** `D-01` Wettbewerbsgleichstand (`1,1,3`) mit alphabetischer Anzeige, `D-02` genau ein gespeichertes Turnier und Bestätigung vor Ersatz, `D-03` Teamnamen trimmen und case-insensitive prüfen, `D-04` organisatorische Spielrunden. Die Entscheidungen wurden vom Projektverfasser am 01.12.2026 bestätigt und sind keine zusätzlichen Interviewergebnisse.
+**Verbindliche Entscheidungen:** `D-01` Wettbewerbsgleichstand (`1,1,3`) mit alphabetischer Anzeige, `D-02` genau ein gespeichertes Turnier und Bestätigung vor Ersatz, `D-03` Teamnamen trimmen und case-insensitive prüfen, `D-04` organisatorische Spielrunden. Die Entscheidungen wurden vom Projektverfasser am 01.12.2026 bestätigt und sind keine zusätzlichen Interviewergebnisse. **Ergänzt am 03.12.2026:** `D-05` höchstens 8 Mannschaften, die neunte wird bereits beim Hinzufügen abgelehnt (präzisiert `REQ-02`, `REQ-05`).
 
 | Anforderung / Entscheidung | Entwurfsnachweis | Zugehörige Akzeptanzkriterien / geplante Tests | Stand |
 |---|---|---|---|
