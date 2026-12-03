@@ -53,3 +53,16 @@ MatchDay läuft lokal auf **einem Rechner** im Browser (Chrome oder Edge). Alle 
 - Fehlerfall „Port belegt“, leerer Speicher und beschädigte gespeicherte Daten prüfen.
 
 **Status:** Bislang nur Entwurf. Die Umsetzung und Tests finden in Phase 4/5 mit Claude statt.
+
+## 6. Umsetzungsstand in Phase 4 (Nachtrag 03.12.2026)
+
+Auf dem Branch `phase-4-implementierung` (Issue #23) angelegt: `package.json`, `vite.config.js`, `eslint.config.js`, `.gitignore`, `src/index.html`, `src/main.js`, `src/styles.css` und `tests/unit/projekt-konfiguration.test.js`.
+
+| Befehl | Zweck | Stand am 03.12.2026 |
+|---|---|---|
+| `npm install` | Vite und ESLint einmalig lokal installieren (Node.js ab 22.13) | Noch nicht ausgeführt |
+| `npm run dev` | App unter `http://127.0.0.1:5173/` starten | Noch nicht ausgeführt |
+| `npm test` | Automatisierte Tests mit `node --test` | Von Claude in seiner Arbeitsumgebung ausgeführt: 5 von 5 Tests bestanden |
+| `npm run lint` | Statische Prüfung mit ESLint | Noch nicht ausgeführt |
+
+Claude konnte `npm install` nicht ausführen (kein Netzzugang für Paketinstallationen). Deshalb sind `npm run dev` und `npm run lint` erst geprüft, wenn sie auf dem Rechner des Projektverantwortlichen gelaufen sind. Die Root-`README.md` erhält die Startanleitung erst danach (Issue #31).

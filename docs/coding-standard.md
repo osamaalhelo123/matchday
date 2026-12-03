@@ -73,4 +73,6 @@ Die genaue Dateiaufteilung darf Claude in Phase 4 vorschlagen. Änderungen müss
 
 Die Installation und die konkreten Skripte (`npm run dev`, `npm test`, `npm run lint`) erfolgen **erst in Phase 4 mit Claude**. Dieser Standard beschreibt die gewünschte Arbeitsweise und behauptet weder vorhandene Programme noch erfolgreiche Start- oder Testergebnisse.
 
+**Nachtrag 03.12.2026 (Issue #23):** Die drei Skripte sind in `package.json` angelegt. Vorschlag für ESLint: nur die empfohlenen Grundregeln (`js.configs.recommended`), keine Plugins; weitere Regeln erst nach gemeinsamer Festlegung. Der Prüfstand der Befehle steht in [startweg.md §6](design/startweg.md#6-umsetzungsstand-in-phase-4-nachtrag-03122026).
+
 **KI-Nutzung:** Technische Vorschläge von Claude und ChatGPT sowie eigene Prüfung/Änderungen in `docs/ki-nutzung.md` fortlaufend dokumentieren.
