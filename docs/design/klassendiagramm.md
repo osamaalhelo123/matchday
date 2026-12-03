@@ -166,3 +166,19 @@ Die vier neuen Detailentscheidungen sind vom Projektverfasser bestätigt, aber i
 - `docs/design/entwurfsprinzipien.md` – Verantwortlichkeiten, Entkopplung, KISS und Testbarkeit
 
 **Stand:** Entwurf fachlich an die vier bestätigten Detailentscheidungen angepasst. Die praktische Umsetzung, konkrete Startanleitung und Tests erfolgen erst später.
+
+## 7. Umsetzung im Code (Phase 4, Nachtrag 03.12.2026)
+
+Gemäß ADR-03 und dem JavaScript-Hinweis in `entwurfsprinzipien.md` §4 werden die UML-Klassen als **ES-Module** umgesetzt. Der Entwurf oben bleibt unverändert; diese Tabelle zeigt nur, wo die Elemente im Code stehen.
+
+| UML-Element | Umsetzung | Issue |
+|---|---|---|
+| `Turnier`, `Mannschaft`, `Spiel` | Einfache Datenobjekte im JSON-Format aus `datenmodell.md` §3, erzeugt über `erstelleTurnier`, `erstelleMannschaft` und `erstelleSpiel` in `src/domain/fachobjekte.js`. Dazu `setzeEndstand` (Endstand eintragen oder korrigieren) und `istGewertet`. | #24 |
+| `DomaenenValidierung` | Modul `src/domain/domaenen-validierung.js` mit den sechs Funktionen aus dem Diagramm. Ungültige Eingaben lösen einen `ValidierungsFehler` (Code und deutsche Meldung, `src/domain/validierungs-fehler.js`) aus. | #24 |
+| Grenzwerte und Statuswerte | `MIN_TEAMS`, `MAX_TEAMS`, `TURNIER_STATUS` in `src/domain/konstanten.js` | #24 |
+| `SpielplanGenerator` | geplant: `src/domain/` | #25 |
+| `TabellenRechner`, `TabellenZeile` | geplant: `src/domain/` | #26 |
+| `TurnierRepository`, `LocalStorageAdapter` | geplant: `src/storage/` | #27 |
+| `TurnierService` | geplant: `src/app/` | #49 |
+
+**Warum Datenobjekte statt JavaScript-Klassen?** Sie lassen sich ohne Umwandlung als JSON speichern und laden. Die Funktionen verändern übergebene Objekte nicht, sondern liefern neue. So bleibt der alte Zustand erhalten, wenn ein Speichern fehlschlägt (`datenmodell.md` §5).

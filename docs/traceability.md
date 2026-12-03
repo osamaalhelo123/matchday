@@ -1,7 +1,7 @@
 # Traceability-Matrix – MatchDay
 
-**Stand:** 02.12.2026  
-**Status:** **Fachliche Traceability aus v0.1, Phase-2-Architektur und Phase-3-Entwurf; noch keine implementierten oder bestandenen Tests**  
+**Stand:** 03.12.2026  
+**Status:** **Fachliche Traceability aus v0.1, Phase-2-Architektur und Phase-3-Entwurf; ab 03.12.2026 erste Code- und Unit-Test-Nachweise aus Phase 4 (Abschnitt 8).** Die TC-IDs bleiben Planungskennungen für die vollständigen Tests.  
 **Ablage:** `docs/traceability.md`
 
 ## 1. Zweck und Leseregel
@@ -91,9 +91,9 @@ Die früheren **NFR-04 bis NFR-07** sind seit dem Professorenfeedback **keine ak
 |---|---|
 | Architekturentscheidungen und Komponentendiagramm | **Dokumentiert und fachlich bestätigt**; siehe Links oben |
 | Detailentwurf (Klassen, Datenmodell, Abläufe) | **Dokumentiert (Phase 3)**: siehe Abschnitt 6; noch nicht implementiert oder getestet |
-| Implementierung / JavaScript-Module unter `src/` | **Noch offen** – Phase 4; reale Dateipfade und Commits ergänzen |
-| Unit-, Integrations-, Akzeptanztests unter `tests/` | **Noch offen** – Phase 5; TC-IDs auf echte Tests und Testergebnisse abbilden |
-| Release-Tags | `v0.1` wurde laut Projektstand erstellt; vor `v0.2` die Dokumente und tatsächlichen Git-Tags prüfen |
+| Implementierung / JavaScript-Module unter `src/` | **Begonnen** (Phase 4): reale Dateipfade in Abschnitt 8 |
+| Unit-, Integrations-, Akzeptanztests unter `tests/` | **Erste Unit-Tests vorhanden** (Abschnitt 8); vollständige Abbildung der TC-IDs auf Tests in Phase 5 |
+| Release-Tags | `v0.1` (Commit `e538f39`) und `v0.2` (Commit `d3baaa5`) erstellt; `v0.3` nach Phase 4 |
 
 ## 6. Detailentwurf und fachliche Entscheidungen (Phase 3, 01.–02.12.2026)
 
@@ -115,7 +115,25 @@ Die früheren **NFR-04 bis NFR-07** sind seit dem Professorenfeedback **keine ak
 
 - **Vollständigkeit:** Alle **17 aktiven REQ-IDs** und alle **3 aktiven NFR-IDs** sind in den Tabellen enthalten. Die früheren NFR-04 bis NFR-07 sind nach fachlicher Korrektur nicht mehr aktiv; RB-04 entfiel zugunsten von REQ-15.
 - **Verlinkung:** Vor `v0.2` die identischen IDs in `requirements/user-stories.md`, `requirements/priorisierung.md` und `requirements/use-cases.md` auf dem aktuellen Branch kontrollieren. Die Texte in `anforderungen.md` und `user-stories.md` wurden für D-01 bis D-04 präzisiert; Interviewzahlen nicht geändert.
-- **Tests:** Alle TC-IDs sind **Planungskennungen**. Keine Testdurchführung und kein Testbestehen werden behauptet.
+- **Tests:** Alle TC-IDs sind **Planungskennungen** für die vollständigen Tests. Tatsächlich ausgeführte Unit-Tests für Teilaspekte stehen mit Datum und Umgebung in Abschnitt 8; darüber hinaus wird kein Testbestehen behauptet.
 - **Änderungen:** Neue Anforderungen erhalten eine neue ID und müssen über Ziel, Entwurf, Code und Test fortgeschrieben werden; IDs werden nicht stillschweigend umgedeutet.
 
 **Freigabe Phase 2:** Die ADR-Inhalte wurden vom Projektverantwortlichen geprüft und bestätigt. **Phase 3:** Die Entwurfsdokumente liegen vor; der abschließende Pull-Request-Review steht noch aus. Umsetzung und Testnachweise bleiben ausdrücklich offen.
+
+## 8. Code- und Testnachweise (Phase 4, fortlaufend ab 03.12.2026)
+
+**Leseregel:** „Domänenanteil“ heißt: Die fachliche Regel ist im Code umgesetzt und per Unit-Test geprüft. Der vollständige Testfall (z. B. über Oberfläche und Speicherung) folgt mit späteren Issues. Die Spalte „Ergebnis“ nennt nur tatsächlich ausgeführte Läufe.
+
+| Anforderung / Regel | Code | Unit-Test | Abgedeckter Anteil | Ergebnis |
+|---|---|---|---|---|
+| Startweg §4, ADR-03 (#23) | `package.json`, `vite.config.js`, `src/index.html` | `tests/unit/projekt-konfiguration.test.js` | Feste lokale Adresse, Start aus `src/`, keine externen Ressourcen | Bestanden: Claude (03.12.) und Projektverantwortlicher unter Windows (03.12.) |
+| REQ-01 | `src/domain/domaenen-validierung.js` (`pruefeTurniername`), `src/domain/fachobjekte.js` (`erstelleTurnier`) | `domaenen-validierung.test.js`, `fachobjekte.test.js` | Name nicht leer, Rand-Leerzeichen entfernt. Ersetzen mit Bestätigung (TC-01) folgt mit #49 | Bestanden: Claude (03.12.) |
+| REQ-02, D-03 | `pruefeTeamname`, `bereinigeTeamname`, `erstelleMannschaft` | `domaenen-validierung.test.js`, `fachobjekte.test.js` | Domänenanteil von **TC-02** | Bestanden: Claude (03.12.) |
+| REQ-03 | `pruefeTeamname` mit `ausnahmeTeamId` | `domaenen-validierung.test.js` | Domänenanteil von **TC-03** | Bestanden: Claude (03.12.) |
+| REQ-05 | `pruefeTeamanzahl`, Konstanten in `src/domain/konstanten.js` | `domaenen-validierung.test.js` | Domänenanteil von **TC-05** (4/8 zulässig, 3/9 abgewiesen) | Bestanden: Claude (03.12.) |
+| REQ-08 | `pruefeEndstand`, `setzeEndstand` | `domaenen-validierung.test.js`, `fachobjekte.test.js` | Domänenanteil von **TC-08** (0:0 gültig; -1, 1,5, leer abgewiesen) | Bestanden: Claude (03.12.) |
+| REQ-09 | `setzeEndstand` | `fachobjekte.test.js` | Endstand 2:1 → 1:1 ersetzbar. Neuberechnung der Tabelle (TC-09) folgt mit #26/#49 | Bestanden: Claude (03.12.) |
+| REQ-15 | `pruefeTeamAenderung` | `domaenen-validierung.test.js` | Domänenanteil von **TC-15** | Bestanden: Claude (03.12.) |
+| Datenmodell §3/§4 | `src/domain/fachobjekte.js` (Turnier, Mannschaft, Spiel) | `fachobjekte.test.js` | Struktur und JSON-Hin- und Rückumwandlung | Bestanden: Claude (03.12.) |
+
+**Testumgebung Claude:** Linux, Node.js 22, `npm test` am 03.12.2026: 54 von 54 Tests bestanden. Ein Lauf der #24-Tests auf dem Rechner des Projektverantwortlichen steht noch aus.
