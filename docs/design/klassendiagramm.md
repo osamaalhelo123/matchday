@@ -178,7 +178,7 @@ Gemäß ADR-03 und dem JavaScript-Hinweis in `entwurfsprinzipien.md` §4 werden 
 | `Turnier`, `Mannschaft`, `Spiel` | Einfache Datenobjekte im JSON-Format aus `datenmodell.md` §3, erzeugt über `erstelleTurnier`, `erstelleMannschaft` und `erstelleSpiel` in `src/domain/fachobjekte.js`. Dazu `setzeEndstand` (Endstand eintragen oder korrigieren) und `istGewertet`. | #24 |
 | `DomaenenValidierung` | Modul `src/domain/domaenen-validierung.js` mit den sieben Funktionen aus dem Diagramm (`pruefePlatzFuerMannschaft` seit D-05). Ungültige Eingaben lösen einen `ValidierungsFehler` (Code und deutsche Meldung, `src/domain/validierungs-fehler.js`) aus. | #24 |
 | Grenzwerte und Statuswerte | `MIN_TEAMS`, `MAX_TEAMS`, `TURNIER_STATUS` in `src/domain/konstanten.js` | #24 |
-| `SpielplanGenerator` | geplant: `src/domain/` | #25 |
+| `SpielplanGenerator` | Modul `src/domain/spielplan-generator.js`: `generieren(mannschaften)` nach dem Kreisverfahren mit Freilos bei ungerader Anzahl; dazu `pruefeSpielplan` als Selbstprüfung „Paarungen korrekt?“ aus `ablauf-spielplan.md`. | #25 |
 | `TabellenRechner`, `TabellenZeile` | geplant: `src/domain/` | #26 |
 | `TurnierRepository`, `LocalStorageAdapter` | geplant: `src/storage/` | #27 |
 | `TurnierService` | geplant: `src/app/` | #49 |

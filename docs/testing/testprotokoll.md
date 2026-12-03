@@ -24,6 +24,9 @@
 | TL-07 | 03.12.2026 | U-C | `8e2fdd0` | Gegenprobe mit 11 absichtlich eingebauten Fehlern (Abschnitt 3) | Jeder Fehler von mindestens einem Test erkannt | #24 |
 | TL-08 | 03.12.2026 | U-W | `8e2fdd0` (nach `git pull --ff-only origin phase-4-implementierung`) | `npm test` | 54 von 54 bestanden, 0 fehlgeschlagen | #24 |
 | TL-09 | 03.12.2026 | U-W | `8e2fdd0` | `npm run lint` | Keine Fehler | #24 |
+| TL-10 | 03.12.2026 | U-C | `dfe72fc` | `npm test` nach Umsetzung von D-05; Gegenproben G-12 bis G-14 | 60 von 60 bestanden; jede Gegenprobe erkannt | #49 (D-05) |
+| TL-11 | 03.12.2026 | U-C | `341c41c` | `npm test`; Gegenproben G-15 bis G-22; Lint ersatzweise mit lokaler ESLint 10.1.0 | 86 von 86 bestanden; jede Gegenprobe erkannt; keine Lint-Befunde | #25 |
+| TL-12 | – | U-W | `341c41c` oder neuer | `npm test`, `npm run lint` | **Ausstehend** | #25 |
 
 ## 3. Gegenproben (absichtlich eingebaute Fehler)
 
@@ -42,3 +45,14 @@ Eine Gegenprobe zeigt, dass die Tests einen Fehler wirklich bemerken. Dazu baut 
 | G-09 | `fachobjekte.js` | Mannschaft darf gegen sich selbst spielen | 1 |
 | G-10 | `fachobjekte.js` | Runde 0 erlaubt | 1 |
 | G-11 | `fachobjekte.js` | Endstand wird nicht geprüft | 1 |
+| G-12 | `domaenen-validierung.js` | Neunte Mannschaft beim Hinzufügen erlaubt | 3 |
+| G-13 | `fachobjekte.js` | `erstelleMannschaft` prüft die Obergrenze nicht | 1 |
+| G-14 | `domaenen-validierung.js` | Schon ab 4 Mannschaften keine weitere erlaubt | 2 |
+| G-15 | `spielplan-generator.js` | Auch die feste erste Position rotiert mit (ungültiger Spielplan) | 23 |
+| G-16 | `spielplan-generator.js` | Wie G-15 und zusätzlich Selbstprüfung `pruefeSpielplan` entfernt | 10 |
+| G-17 | `spielplan-generator.js` | Rotation in Gegenrichtung (gültig, aber anders als das Beispiel in `datenmodell.md` §3) | 1 |
+| G-18 | `spielplan-generator.js` | Freilos wird nicht übersprungen | 8 |
+| G-19 | `spielplan-generator.js` | Letzte Runde fehlt | 23 |
+| G-20 | `spielplan-generator.js` | `pruefeSpielplan` erkennt doppelte Paarungen nicht | 1 |
+| G-21 | `spielplan-generator.js` | `pruefeSpielplan` erkennt Mehrfachspiele in einer Runde nicht | 1 |
+| G-22 | `spielplan-generator.js` | Mannschaftsanzahl wird vor dem Erzeugen nicht geprüft | 2 |

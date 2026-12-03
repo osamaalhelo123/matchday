@@ -1,6 +1,6 @@
 # MatchDay – Aktivitätsdiagramm: Liga-Spielplan erzeugen (UC-03)
 
-**Stand:** 01.12.2026 · **Status:** Phase 3 – Detailentwurf, nicht implementiert  
+**Stand:** 01.12.2026, Nachtrag 03.12.2026 · **Status:** Phase 3 – Detailentwurf; Generator-Teil in Phase 4 umgesetzt (#25, Abschnitt 5)  
 **Ablage:** `docs/design/ablauf-spielplan.md`  
 **Bezug:** UC-03, REQ-05–07, REQ-15, ADR-01, `klassendiagramm.md`
 
@@ -63,4 +63,18 @@ flowchart TD
 - 3 oder 9 Teams: verständliche Ablehnung, keine Speicherung.
 - Nach erfolgreicher Generierung sind Hinzufügen, Entfernen und Umbenennen von Teams gesperrt.
 
-**Noch kein Code und keine Tests ausgeführt.**
+**Stand 01.12.2026:** Noch kein Code und keine Tests ausgeführt. Umsetzung und Testläufe seit 03.12.2026 siehe Abschnitt 5.
+
+## 5. Umsetzung im Code (Nachtrag 03.12.2026)
+
+| Schritt im Diagramm | Umsetzung | Stand |
+|---|---|---|
+| 4 bis 8 Mannschaften vorhanden? | `pruefeTeamanzahl` in `src/domain/domaenen-validierung.js`, aufgerufen von `generieren` | Umgesetzt (#24, #25) |
+| Mannschaftsreihenfolge übernehmen, Freilos ergänzen, Runden nach Rotationsprinzip bilden, Paarungen ohne Freilos erzeugen, Rundennummer zuweisen | `generieren(mannschaften)` in `src/domain/spielplan-generator.js` | Umgesetzt (#25) |
+| Prüfen: Jedes Paar genau einmal / Paarungen korrekt? | `pruefeSpielplan(mannschaften, spiele)`; bei einem Fehler bricht `generieren` mit einer Fehlermeldung ab | Umgesetzt (#25) |
+| Turnierzustand lesen, bereits Spielplan vorhanden?, speichern, Teamänderungen sperren | `TurnierService.spielplanErzeugen()` | Geplant (#49) |
+| Spielplan nach Runden anzeigen | Oberfläche | Geplant (#29) |
+
+**Verfahren:** Die 1. Mannschaft bleibt fest, alle anderen rücken nach jeder Runde im Kreis eine Position weiter. In jeder Runde spielt die 1. gegen die letzte, die 2. gegen die vorletzte usw. Spiel-IDs sind fortlaufend (`spiel-01`, `spiel-02`, …). Für 4 Mannschaften entsteht genau das Beispiel aus `datenmodell.md` §3. Gleiche Eingabe ergibt immer denselben Spielplan.
+
+Die geplanten Tests aus Abschnitt 4 zu 4, 5 und 8 Mannschaften sowie zu 3 und 9 Mannschaften sind als Unit-Tests in `tests/unit/spielplan-generator.test.js` umgesetzt. Die Teamsperre nach der Spielplanerstellung ist als Domänenregel getestet (`pruefeTeamAenderung`); im Ablauf folgt sie mit #49. Testläufe: [Testprotokoll](../testing/testprotokoll.md).
