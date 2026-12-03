@@ -67,7 +67,25 @@ export function pruefeTeamname(name, mannschaften, ausnahmeTeamId) {
 }
 
 /**
+ * Prüft beim Hinzufügen, ob noch Platz für eine weitere Mannschaft ist (D-05, REQ-02).
+ * Höchstens 8 Mannschaften sind erlaubt; weniger als 4 sind in der Vorbereitung zulässig.
+ *
+ * @param {Array<unknown>} mannschaften Bereits vorhandene Mannschaften.
+ * @throws {ValidierungsFehler} `TEAMANZAHL_MAXIMUM`, wenn schon 8 Mannschaften erfasst sind.
+ */
+export function pruefePlatzFuerMannschaft(mannschaften) {
+  if (mannschaften.length >= MAX_TEAMS) {
+    throw new ValidierungsFehler(
+      FEHLER_CODE.TEAMANZAHL_MAXIMUM,
+      `Es sind bereits ${MAX_TEAMS} Mannschaften erfasst. Mehr als ${MAX_TEAMS} Mannschaften sind nicht möglich.`,
+    );
+  }
+}
+
+/**
  * Prüft vor der Spielplanerstellung, ob 4 bis 8 Mannschaften vorhanden sind (REQ-05).
+ * Durch D-05 können eigentlich nie mehr als 8 entstehen; die Obergrenze wird hier trotzdem
+ * geprüft, damit auch fehlerhafte gespeicherte Daten keinen ungültigen Spielplan erzeugen.
  *
  * @param {Array<unknown>} mannschaften Mannschaften des Turniers.
  * @throws {ValidierungsFehler} `TEAMANZAHL_UNGUELTIG` bei weniger als 4 oder mehr als 8 Mannschaften.

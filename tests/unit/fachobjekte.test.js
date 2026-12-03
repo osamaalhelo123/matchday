@@ -61,6 +61,26 @@ describe('erstelleMannschaft (REQ-02, D-03)', () => {
   test('eine fehlende ID ist ein Programmierfehler (TypeError)', () => {
     assert.throws(() => erstelleMannschaft('  ', 'Team Rot'), TypeError);
   });
+
+  test('D-05: die ersten Mannschaften lassen sich nacheinander anlegen, auch unter 4', () => {
+    const liste = [];
+    for (let i = 1; i <= 3; i += 1) {
+      liste.push(erstelleMannschaft(`team-${i}`, `Team ${i}`, liste));
+    }
+    assert.equal(liste.length, 3);
+  });
+
+  test('D-05: die achte Mannschaft wird angelegt, die neunte abgelehnt', () => {
+    const liste = [];
+    for (let i = 1; i <= 8; i += 1) {
+      liste.push(erstelleMannschaft(`team-${i}`, `Team ${i}`, liste));
+    }
+    assert.equal(liste.length, 8);
+    assert.throws(() => erstelleMannschaft('team-9', 'Team 9', liste), {
+      name: 'ValidierungsFehler',
+      code: FEHLER_CODE.TEAMANZAHL_MAXIMUM,
+    });
+  });
 });
 
 describe('erstelleSpiel (D-04)', () => {

@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import {
   bereinigeTeamname,
   pruefeEndstand,
+  pruefePlatzFuerMannschaft,
   pruefeTeamAenderung,
   pruefeTeamanzahl,
   pruefeTeamname,
@@ -118,6 +119,28 @@ describe('pruefeTeamname beim Umbenennen (REQ-03, TC-03)', () => {
 
   test('die umbenannte Mannschaft blockiert sich nicht selbst (z. B. nur andere Schreibweise)', () => {
     assert.equal(pruefeTeamname('TEAM ROT', vorhanden, 'team-a'), 'TEAM ROT');
+  });
+});
+
+describe('pruefePlatzFuerMannschaft beim Hinzufügen (D-05, REQ-02)', () => {
+  test('in der Vorbereitung sind auch weniger als 4 Mannschaften erlaubt (0 bis 3 vorhanden)', () => {
+    for (const anzahl of [0, 1, 2, 3]) {
+      assert.doesNotThrow(() => pruefePlatzFuerMannschaft(mannschaftsliste(anzahl)), String(anzahl));
+    }
+  });
+
+  test('bei 7 vorhandenen Mannschaften darf die achte noch hinzukommen', () => {
+    assert.doesNotThrow(() => pruefePlatzFuerMannschaft(mannschaftsliste(7)));
+  });
+
+  test('bei 8 vorhandenen Mannschaften wird die neunte abgelehnt', () => {
+    assert.throws(() => pruefePlatzFuerMannschaft(mannschaftsliste(8)), fehler(FEHLER_CODE.TEAMANZAHL_MAXIMUM));
+  });
+
+  test('die Meldung erklärt die Obergrenze', () => {
+    assert.throws(() => pruefePlatzFuerMannschaft(mannschaftsliste(8)), {
+      message: 'Es sind bereits 8 Mannschaften erfasst. Mehr als 8 Mannschaften sind nicht möglich.',
+    });
   });
 });
 

@@ -9,7 +9,12 @@
  * So bleibt ein alter Zustand erhalten, falls ein späteres Speichern fehlschlägt (datenmodell.md §5).
  */
 import { TURNIER_STATUS } from './konstanten.js';
-import { pruefeEndstand, pruefeTeamname, pruefeTurniername } from './domaenen-validierung.js';
+import {
+  pruefeEndstand,
+  pruefePlatzFuerMannschaft,
+  pruefeTeamname,
+  pruefeTurniername,
+} from './domaenen-validierung.js';
 
 /**
  * @typedef {object} Mannschaft
@@ -57,18 +62,21 @@ export function erstelleTurnier(id, name) {
 }
 
 /**
- * Erstellt eine Mannschaft. Der Name wird bereinigt und gegen die vorhandenen Mannschaften
- * auf Duplikate geprüft (REQ-02, D-03).
+ * Erstellt eine Mannschaft. Zuerst wird geprüft, ob noch Platz ist (höchstens 8, D-05).
+ * Danach wird der Name bereinigt und gegen die vorhandenen Mannschaften auf Duplikate geprüft
+ * (REQ-02, D-03).
  *
  * @param {string} id Eindeutige ID der Mannschaft.
  * @param {unknown} name Eingegebener Mannschaftsname.
  * @param {Mannschaft[]} [vorhandeneMannschaften=[]] Bereits vorhandene Mannschaften des Turniers.
  * @returns {Mannschaft}
- * @throws {import('./validierungs-fehler.js').ValidierungsFehler} Bei leerem oder doppeltem Namen.
+ * @throws {import('./validierungs-fehler.js').ValidierungsFehler} Bei 8 vorhandenen Mannschaften
+ *   oder bei leerem bzw. doppeltem Namen.
  * @throws {TypeError} Wenn die ID fehlt (Programmierfehler).
  */
 export function erstelleMannschaft(id, name, vorhandeneMannschaften = []) {
   pruefeId(id, 'Mannschaft');
+  pruefePlatzFuerMannschaft(vorhandeneMannschaften);
   return { id, name: pruefeTeamname(name, vorhandeneMannschaften) };
 }
 
