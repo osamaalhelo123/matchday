@@ -127,13 +127,13 @@ Die früheren **NFR-04 bis NFR-07** sind seit dem Professorenfeedback **keine ak
 | Anforderung / Regel | Code | Unit-Test | Abgedeckter Anteil | Ergebnis |
 |---|---|---|---|---|
 | Startweg §4, ADR-03 (#23) | `package.json`, `vite.config.js`, `src/index.html` | `tests/unit/projekt-konfiguration.test.js` | Feste lokale Adresse, Start aus `src/`, keine externen Ressourcen | Bestanden: Claude (03.12.) und Projektverantwortlicher unter Windows (03.12.) |
-| REQ-01 | `src/domain/domaenen-validierung.js` (`pruefeTurniername`), `src/domain/fachobjekte.js` (`erstelleTurnier`) | `domaenen-validierung.test.js`, `fachobjekte.test.js` | Name nicht leer, Rand-Leerzeichen entfernt. Ersetzen mit Bestätigung (TC-01) folgt mit #49 | Bestanden: Claude (03.12.) |
-| REQ-02, D-03 | `pruefeTeamname`, `bereinigeTeamname`, `erstelleMannschaft` | `domaenen-validierung.test.js`, `fachobjekte.test.js` | Domänenanteil von **TC-02** | Bestanden: Claude (03.12.) |
-| REQ-03 | `pruefeTeamname` mit `ausnahmeTeamId` | `domaenen-validierung.test.js` | Domänenanteil von **TC-03** | Bestanden: Claude (03.12.) |
-| REQ-05 | `pruefeTeamanzahl`, Konstanten in `src/domain/konstanten.js` | `domaenen-validierung.test.js` | Domänenanteil von **TC-05** (4/8 zulässig, 3/9 abgewiesen) | Bestanden: Claude (03.12.) |
-| REQ-08 | `pruefeEndstand`, `setzeEndstand` | `domaenen-validierung.test.js`, `fachobjekte.test.js` | Domänenanteil von **TC-08** (0:0 gültig; -1, 1,5, leer abgewiesen) | Bestanden: Claude (03.12.) |
-| REQ-09 | `setzeEndstand` | `fachobjekte.test.js` | Endstand 2:1 → 1:1 ersetzbar. Neuberechnung der Tabelle (TC-09) folgt mit #26/#49 | Bestanden: Claude (03.12.) |
-| REQ-15 | `pruefeTeamAenderung` | `domaenen-validierung.test.js` | Domänenanteil von **TC-15** | Bestanden: Claude (03.12.) |
-| Datenmodell §3/§4 | `src/domain/fachobjekte.js` (Turnier, Mannschaft, Spiel) | `fachobjekte.test.js` | Struktur und JSON-Hin- und Rückumwandlung | Bestanden: Claude (03.12.) |
+| REQ-01 | `src/domain/domaenen-validierung.js` (`pruefeTurniername`), `src/domain/fachobjekte.js` (`erstelleTurnier`) | `domaenen-validierung.test.js`, `fachobjekte.test.js` | Name nicht leer, Rand-Leerzeichen entfernt. Ersetzen mit Bestätigung (TC-01) folgt mit #49 | Bestanden: Claude und Projektverantwortlicher unter Windows (03.12.) |
+| REQ-02, D-03 | `pruefeTeamname`, `bereinigeTeamname`, `erstelleMannschaft` | `domaenen-validierung.test.js`, `fachobjekte.test.js` | Domänenanteil von **TC-02** | Bestanden: Claude und Projektverantwortlicher unter Windows (03.12.) |
+| REQ-03 | `pruefeTeamname` mit `ausnahmeTeamId` | `domaenen-validierung.test.js` | Domänenanteil von **TC-03** | Bestanden: Claude und Projektverantwortlicher unter Windows (03.12.) |
+| REQ-05 | `pruefeTeamanzahl`, Konstanten in `src/domain/konstanten.js` | `domaenen-validierung.test.js` | Domänenanteil von **TC-05** (4/8 zulässig, 3/9 abgewiesen) | Bestanden: Claude und Projektverantwortlicher unter Windows (03.12.) |
+| REQ-08 | `pruefeEndstand`, `setzeEndstand` | `domaenen-validierung.test.js`, `fachobjekte.test.js` | Domänenanteil von **TC-08** (0:0 gültig; -1, 1,5, leer abgewiesen) | Bestanden: Claude und Projektverantwortlicher unter Windows (03.12.) |
+| REQ-09 | `setzeEndstand` | `fachobjekte.test.js` | Endstand 2:1 → 1:1 ersetzbar. Neuberechnung der Tabelle (TC-09) folgt mit #26/#49 | Bestanden: Claude und Projektverantwortlicher unter Windows (03.12.) |
+| REQ-15 | `pruefeTeamAenderung` | `domaenen-validierung.test.js` | Domänenanteil von **TC-15** | Bestanden: Claude und Projektverantwortlicher unter Windows (03.12.) |
+| Datenmodell §3/§4 | `src/domain/fachobjekte.js` (Turnier, Mannschaft, Spiel) | `fachobjekte.test.js` | Struktur und JSON-Hin- und Rückumwandlung | Bestanden: Claude und Projektverantwortlicher unter Windows (03.12.) |
 
-**Testumgebung Claude:** Linux, Node.js 22, `npm test` am 03.12.2026: 54 von 54 Tests bestanden. Ein Lauf der #24-Tests auf dem Rechner des Projektverantwortlichen steht noch aus.
+**Testläufe:** Alle Läufe mit Datum, Umgebung und Commit stehen im [Testprotokoll](testing/testprotokoll.md). Stand #24 (`8e2fdd0`): 54 von 54 Tests bestanden bei Claude (TL-06) und beim Projektverantwortlichen unter Windows (TL-08); `npm run lint` ohne Fehler (TL-09).

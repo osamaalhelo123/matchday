@@ -5,6 +5,7 @@
 ### Hinzugefügt
 - Technisches Projektgerüst für Phase 4 (#23): `package.json` mit den Skripten `dev`, `test` und `lint`, Vite-Konfiguration für den lokalen Start unter `127.0.0.1:5173`, ESLint-Konfiguration, `.gitignore`, minimale Startseite und ein erster Konfigurationstest; `package-lock.json` nach der ersten Installation.
 - Fachobjekte und Eingabevalidierung (#24): `src/domain/fachobjekte.js` (Turnier, Mannschaft, Spiel), `src/domain/domaenen-validierung.js` mit den Regeln für Turnier- und Mannschaftsnamen, Mannschaftsanzahl, Endstände und Teamsperre sowie Unit-Tests.
+- Testprotokoll `docs/testing/testprotokoll.md` mit allen tatsächlich ausgeführten Testläufen und Gegenproben.
 
 ### Geändert
 - Coding-Standard mit der tatsächlichen Konfiguration abgeglichen und am 03.12.2026 angenommen.
@@ -13,7 +14,7 @@
 ### Stand und Einschränkungen
 - Noch keine Oberfläche, kein Spielplan, keine Tabelle und keine Speicherung implementiert.
 - Projektgerüst am 03.12.2026 vom Projektverantwortlichen unter Windows geprüft (`npm install`, `npm run dev`, `npm test`, `npm run lint` erfolgreich).
-- Unit-Tests zu #24 von Claude ausgeführt (insgesamt 54 von 54 bestanden); Lauf auf dem Rechner des Projektverantwortlichen steht noch aus.
+- Unit-Tests zu #24 am 03.12.2026 von Claude und vom Projektverantwortlichen unter Windows ausgeführt: jeweils 54 von 54 bestanden; `npm run lint` ohne Fehler (siehe `docs/testing/testprotokoll.md`).
 
 ## [v0.2] – 2026-12-02
 

@@ -1,0 +1,44 @@
+# MatchDay – Testprotokoll der ausgeführten Testläufe
+
+**Stand:** 03.12.2026  
+**Ablage:** `docs/testing/testprotokoll.md`  
+**Zweck:** Hier stehen **nur tatsächlich ausgeführte** Testläufe mit Datum, Person, Umgebung und Code-Stand. Geplante Testfälle (TC-01 bis TC-20) stehen in der [Traceability-Matrix](../traceability.md). Testkonzept (#32) und Testbericht (#37) folgen in Phase 5.
+
+## 1. Testumgebungen
+
+| Kürzel | Wer | Umgebung |
+|---|---|---|
+| U-C | Claude (KI) | Linux-Arbeitsumgebung, Node.js 22; ohne Paketinstallation, daher kein `npm install`/`npm run dev` möglich |
+| U-W | Projektverantwortlicher | Windows-PC, Git 2.56.1, Node.js v26.14.0, npm 11.21.3; Befehle als `npm.cmd …` |
+
+## 2. Testläufe
+
+| Nr. | Datum | Umgebung | Code-Stand (Branch `phase-4-implementierung`) | Befehl / Prüfung | Ergebnis | Issue |
+|---|---|---|---|---|---|---|
+| TL-01 | 03.12.2026 | U-C | `0b41020` | `npm test` | 5 von 5 bestanden | #23 |
+| TL-02 | 03.12.2026 | U-W | `bc5a7b8` | `npm install` | Erfolgreich; 93 Pakete, 0 bekannte Sicherheitslücken; Warnung zu nicht freigegebenem `esbuild`-Installationsskript ohne Auswirkung auf den Start | #23 |
+| TL-03 | 03.12.2026 | U-W | `bc5a7b8` | `npm run dev` | Vite v7.3.8; `http://127.0.0.1:5173/` erreichbar, Schwarz-Grün-Design und Meldung „JavaScript-Module wurden geladen.“ sichtbar | #23 |
+| TL-04 | 03.12.2026 | U-W | `bc5a7b8` | `npm test` | 5 von 5 bestanden, 0 fehlgeschlagen | #23 |
+| TL-05 | 03.12.2026 | U-W | `bc5a7b8` | `npm run lint` | Keine Fehler | #23 |
+| TL-06 | 03.12.2026 | U-C | `8e2fdd0` | `npm test` | 54 von 54 bestanden | #24 |
+| TL-07 | 03.12.2026 | U-C | `8e2fdd0` | Gegenprobe mit 11 absichtlich eingebauten Fehlern (Abschnitt 3) | Jeder Fehler von mindestens einem Test erkannt | #24 |
+| TL-08 | 03.12.2026 | U-W | `8e2fdd0` (nach `git pull --ff-only origin phase-4-implementierung`) | `npm test` | 54 von 54 bestanden, 0 fehlgeschlagen | #24 |
+| TL-09 | 03.12.2026 | U-W | `8e2fdd0` | `npm run lint` | Keine Fehler | #24 |
+
+## 3. Gegenproben (absichtlich eingebaute Fehler)
+
+Eine Gegenprobe zeigt, dass die Tests einen Fehler wirklich bemerken. Dazu baut Claude in einer **Kopie** des Codes gezielt einen Fehler ein, führt die Tests aus und verwirft die Kopie wieder. Im Repository bleibt der Code unverändert.
+
+| Nr. | Datei | Eingebauter Fehler | Fehlgeschlagene Tests |
+|---|---|---|---|
+| G-01 | `domaenen-validierung.js` | Negative Tore erlaubt | 1 |
+| G-02 | `domaenen-validierung.js` | Groß-/Kleinschreibung beim Duplikatvergleich beachtet | 4 |
+| G-03 | `domaenen-validierung.js` | Leere Eingabe als 0 gewertet | 4 |
+| G-04 | `domaenen-validierung.js` | Umbenannte Mannschaft blockiert sich selbst | 1 |
+| G-05 | `domaenen-validierung.js` | 9 Mannschaften für den Spielplan erlaubt | 1 |
+| G-06 | `domaenen-validierung.js` | Keine Teamsperre nach Spielplanerstellung | 2 |
+| G-07 | `fachobjekte.js` | `setzeEndstand` verändert das ursprüngliche Spiel | 2 |
+| G-08 | `fachobjekte.js` | 0:0 gilt als nicht gewertet | 1 |
+| G-09 | `fachobjekte.js` | Mannschaft darf gegen sich selbst spielen | 1 |
+| G-10 | `fachobjekte.js` | Runde 0 erlaubt | 1 |
+| G-11 | `fachobjekte.js` | Endstand wird nicht geprüft | 1 |
