@@ -27,6 +27,8 @@
 | TL-10 | 03.12.2026 | U-C | `dfe72fc` | `npm test` nach Umsetzung von D-05; Gegenproben G-12 bis G-14 | 60 von 60 bestanden; jede Gegenprobe erkannt | #49 (D-05) |
 | TL-11 | 03.12.2026 | U-C | `341c41c` | `npm test`; Gegenproben G-15 bis G-22; Lint ersatzweise mit lokaler ESLint 10.1.0 | 86 von 86 bestanden; jede Gegenprobe erkannt; keine Lint-Befunde | #25 |
 | TL-12 | 03.12.2026 | U-W | `5b3c727` (nach `git pull --ff-only origin phase-4-implementierung`) | `npm test`, `npm run lint` | 86 von 86 bestanden, 0 fehlgeschlagen; Lint erfolgreich ohne Fehlermeldung | #25, #49 (D-05) |
+| TL-13 | 03.12.2026 | U-C | `abc0245` | `npm test`; Gegenproben G-23 bis G-33; Lint ersatzweise mit lokaler ESLint 10.1.0 | 114 von 114 bestanden; jede Gegenprobe erkannt; keine Lint-Befunde | #26 |
+| TL-14 | – | U-W | `abc0245` oder neuer | `npm test`, `npm run lint` | **Ausstehend** | #26 |
 
 ## 3. Gegenproben (absichtlich eingebaute Fehler)
 
@@ -56,3 +58,14 @@ Eine Gegenprobe zeigt, dass die Tests einen Fehler wirklich bemerken. Dazu baut 
 | G-20 | `spielplan-generator.js` | `pruefeSpielplan` erkennt doppelte Paarungen nicht | 1 |
 | G-21 | `spielplan-generator.js` | `pruefeSpielplan` erkennt Mehrfachspiele in einer Runde nicht | 1 |
 | G-22 | `spielplan-generator.js` | Mannschaftsanzahl wird vor dem Erzeugen nicht geprüft | 2 |
+| G-23 | `tabellen-rechner.js` | Unentschieden gibt 3 Punkte | 4 |
+| G-24 | `tabellen-rechner.js` | Ungewertete Spiele werden mitgezählt | 2 |
+| G-25 | `tabellen-rechner.js` | Erzielte Tore vor Tordifferenz sortiert | 2 |
+| G-26 | `tabellen-rechner.js` | Weniger Gegentore statt mehr erzielte Tore als drittes Kriterium | 1 |
+| G-27 | `tabellen-rechner.js` | „Dichte“ Ränge 1, 1, 2 statt Wettbewerbsrang 1, 1, 3 | 3 |
+| G-28 | `tabellen-rechner.js` | Alphabet nach Zeichencode statt deutscher Sortierung (Ä hinter Z) | 1 |
+| G-29 | `tabellen-rechner.js` | Keine alphabetische Anzeige im Gleichstand | 2 |
+| G-30 | `tabellen-rechner.js` | Tordifferenz falsch herum (GT − T) | 6 |
+| G-31 | `tabellen-rechner.js` | Spiel aus Sicht der Gastmannschaft mit vertauschten Toren gewertet | 12 |
+| G-32 | `tabellen-rechner.js` | Halb eingetragener Endstand wird nicht gesondert erkannt | 1 |
+| G-33 | `tabellen-rechner.js` | Ungültiger gespeicherter Endstand wird ignoriert | 1 |

@@ -151,6 +151,8 @@ Der Generator darf die Paarungen nicht einfach nach erstem Team bündeln, weil e
 
 Das sind **geplante Tests**, noch keine bestandenen Tests.
 
+**Nachtrag 03.12.2026:** Die Beispiele 1, 3, 4 und 5 sind inzwischen als Unit-Tests der Domäne umgesetzt und bestanden (#24, #25, #26; siehe `traceability.md` §8 und `testing/testprotokoll.md`). Beispiel 2 (Turnier ersetzen) folgt mit #49.
+
 ## 5. Erforderliche Abgleiche mit bestehenden Dokumenten
 
 Die vier neuen Detailentscheidungen sind vom Projektverfasser bestätigt, aber ihre Formulierungen stehen **noch nicht überall** in den älteren Dateien. Vor `v0.2` müssen wir konsistent nachziehen:
@@ -179,7 +181,7 @@ Gemäß ADR-03 und dem JavaScript-Hinweis in `entwurfsprinzipien.md` §4 werden 
 | `DomaenenValidierung` | Modul `src/domain/domaenen-validierung.js` mit den sieben Funktionen aus dem Diagramm (`pruefePlatzFuerMannschaft` seit D-05). Ungültige Eingaben lösen einen `ValidierungsFehler` (Code und deutsche Meldung, `src/domain/validierungs-fehler.js`) aus. | #24 |
 | Grenzwerte und Statuswerte | `MIN_TEAMS`, `MAX_TEAMS`, `TURNIER_STATUS` in `src/domain/konstanten.js` | #24 |
 | `SpielplanGenerator` | Modul `src/domain/spielplan-generator.js`: `generieren(mannschaften)` nach dem Kreisverfahren mit Freilos bei ungerader Anzahl; dazu `pruefeSpielplan` als Selbstprüfung „Paarungen korrekt?“ aus `ablauf-spielplan.md`. | #25 |
-| `TabellenRechner`, `TabellenZeile` | geplant: `src/domain/` | #26 |
+| `TabellenRechner`, `TabellenZeile` | Modul `src/domain/tabellen-rechner.js`: `berechnen(mannschaften, spiele)` liefert `TabellenZeile`-Objekte mit genau den Feldern aus dem Diagramm, sortiert und mit Wettbewerbsrang. Punktwerte `PUNKTE_SIEG`, `PUNKTE_UNENTSCHIEDEN`, `PUNKTE_NIEDERLAGE` in `konstanten.js`. | #26 |
 | `TurnierRepository`, `LocalStorageAdapter` | geplant: `src/storage/` | #27 |
 | `TurnierService` | geplant: `src/app/` | #49 |
 

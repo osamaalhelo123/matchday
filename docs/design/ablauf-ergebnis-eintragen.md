@@ -1,6 +1,6 @@
 # MatchDay – Sequenzdiagramm: Spielergebnis eintragen (UC-04)
 
-**Stand:** 01.12.2026 · **Status:** Phase 3 – Detailentwurf, nicht implementiert  
+**Stand:** 01.12.2026, Nachtrag 03.12.2026 · **Status:** Phase 3 – Detailentwurf; Domänenteile in Phase 4 umgesetzt (Abschnitt 5)  
 **Ablage:** `docs/design/ablauf-ergebnis-eintragen.md`  
 **Bezug:** UC-04, UC-05, UC-08, UC-09, REQ-08–14, ADR-01, ADR-02
 
@@ -62,4 +62,16 @@ Die Berechnung verwendet die bestätigte Rangregel: **Punkte → Tordifferenz �
 | Korrektur `2:1` → `1:1` | Frühere Siegpunkte weg; beide Teams je 1 Punkt |
 | Gleichstand bei Punkten, TD und Toren | Gleicher Rang und alphabetische Anzeige |
 
-Die konkreten Klassen- und Dateinamen werden mit der Implementierung abgeglichen. **Es wurden noch keine Tests durchgeführt.**
+Die konkreten Klassen- und Dateinamen werden mit der Implementierung abgeglichen. **Stand 01.12.2026:** Es wurden noch keine Tests durchgeführt. Umsetzung und Testläufe seit 03.12.2026 siehe Abschnitt 5.
+
+## 5. Umsetzung im Code (Nachtrag 03.12.2026)
+
+| Teilnehmer im Diagramm | Umsetzung | Stand |
+|---|---|---|
+| `DomaenenValidierung.pruefeEndstand` | `src/domain/domaenen-validierung.js`; `setzeEndstand` in `src/domain/fachobjekte.js` liefert die „Arbeitskopie“ des Spiels, das Original bleibt unverändert | Umgesetzt (#24) |
+| `TabellenRechner.berechnen` | `src/domain/tabellen-rechner.js` | Umgesetzt (#26) |
+| `TurnierRepository` | `src/storage/` | Geplant (#27) |
+| `TurnierService.ergebnisSetzen` | `src/app/` | Geplant (#49) |
+| Benutzeroberfläche | `src/ui/` | Geplant (#29, #30) |
+
+Alle fünf Prüfbeispiele aus Abschnitt 4 sind als Unit-Tests der Domäne umgesetzt (`tests/unit/domaenen-validierung.test.js`, `fachobjekte.test.js`, `tabellen-rechner.test.js`). Der vollständige Ablauf über Oberfläche und Speicher folgt mit #49 und #29/#30. Testläufe: [Testprotokoll](../testing/testprotokoll.md).
