@@ -37,7 +37,7 @@ src/
   storage/          Speicheradapter für localStorage (ab #27)
 tests/
   unit/             Unit-Tests (*.test.js)
-  integration/      Integrationstests (Phase 5)
+  integration/      Integrationstests (erster ab #27, weitere in Phase 5)
 package.json        Skripte und Entwicklungswerkzeuge
 package-lock.json   genaue installierte Paketversionen
 vite.config.js      lokaler Entwicklungsserver

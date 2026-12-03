@@ -29,6 +29,9 @@
 | TL-12 | 03.12.2026 | U-W | `5b3c727` (nach `git pull --ff-only origin phase-4-implementierung`) | `npm test`, `npm run lint` | 86 von 86 bestanden, 0 fehlgeschlagen; Lint erfolgreich ohne Fehlermeldung | #25, #49 (D-05) |
 | TL-13 | 03.12.2026 | U-C | `abc0245` | `npm test`; Gegenproben G-23 bis G-33; Lint ersatzweise mit lokaler ESLint 10.1.0 | 114 von 114 bestanden; jede Gegenprobe erkannt; keine Lint-Befunde | #26 |
 | TL-14 | 03.12.2026 | U-W | `38d9dc5` (nach `git pull --ff-only origin phase-4-implementierung`) | `npm test`, `npm run lint`; zusätzlich manuelle Tabellenausgabe mit `console.table` in PowerShell (Rot 2:1 gegen Gelb, Blau 1:1 gegen Gruen) | 114 von 114 bestanden, 0 fehlgeschlagen; Lint ohne Fehler. Tabelle wie erwartet: Rot Platz 1 (3 Punkte), Blau und Gruen gemeinsam Platz 2 (je 1 Punkt, Blau alphabetisch zuerst), Gelb Platz 4 (0 Punkte) | #26 |
+| TL-15 | 03.12.2026 | U-C | `7666782` | `npm test`; Gegenproben G-34 bis G-46; Lint ersatzweise mit lokaler ESLint 10.1.0 | 157 von 157 bestanden (davon 3 Integrationstests); jede Gegenprobe erkannt; keine Lint-Befunde | #27 |
+| TL-16 | 03.12.2026 | U-C, zusätzlich Chromium (Playwright, ohne Bildschirm) | `7666782` | `src/` über einen einfachen lokalen Server geladen; Adapter mit dem **echten** `localStorage`: Turnier speichern, Seite neu laden, laden; beschädigtes JSON; frisches Browserprofil | Leeres Profil → `null`; nach Neuladen identisches Turnier; beschädigte Daten → `SpeicherFehler` `DATEN_UNLESBAR`, Rohdaten unverändert; anderes Profil → `null`; keine Seitenfehler | #27 |
+| TL-17 | – | U-W | `7666782` oder neuer | `npm test`, `npm run lint`, Browserprobe in der Konsole | **Ausstehend** | #27 |
 
 ## 3. Gegenproben (absichtlich eingebaute Fehler)
 
@@ -69,3 +72,16 @@ Eine Gegenprobe zeigt, dass die Tests einen Fehler wirklich bemerken. Dazu baut 
 | G-31 | `tabellen-rechner.js` | Spiel aus Sicht der Gastmannschaft mit vertauschten Toren gewertet | 12 |
 | G-32 | `tabellen-rechner.js` | Halb eingetragener Endstand wird nicht gesondert erkannt | 1 |
 | G-33 | `tabellen-rechner.js` | Ungültiger gespeicherter Endstand wird ignoriert | 1 |
+| G-34 | `local-storage-adapter.js` | Unlesbares JSON wird still als „kein Turnier“ behandelt | 3 |
+| G-35 | `local-storage-adapter.js` | Schema-Version wird nicht geprüft | 3 |
+| G-36 | `local-storage-adapter.js` | Struktur wird beim Laden nicht geprüft | 1 |
+| G-37 | `local-storage-adapter.js` | Beschädigte Daten werden beim Laden überschrieben | 2 |
+| G-38 | `local-storage-adapter.js` | Schreibfehler wird verschluckt (falscher Erfolg) | 2 |
+| G-39 | `local-storage-adapter.js` | Struktur wird vor dem Speichern nicht geprüft | 1 |
+| G-40 | `local-storage-adapter.js` | Anderer Speicherschlüssel | 2 |
+| G-41 | `local-storage-adapter.js` | Fehlender Browser-Speicher wird nicht abgefangen | 1 |
+| G-42 | `turnier-struktur.js` | Halb eingetragener Endstand gilt als gültig | 3 |
+| G-43 | `turnier-struktur.js` | Spiele in der Vorbereitung erlaubt | 1 |
+| G-44 | `turnier-struktur.js` | Mehr als 8 Mannschaften erlaubt | 1 |
+| G-45 | `turnier-struktur.js` | Verweis auf unbekannte Mannschaft erlaubt | 1 |
+| G-46 | `turnier-repository.js` | Vertragsprüfung übersieht fehlendes `speichern` | 1 |

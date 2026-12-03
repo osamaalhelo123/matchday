@@ -7,6 +7,7 @@
 - Fachobjekte und Eingabevalidierung (#24): `src/domain/fachobjekte.js` (Turnier, Mannschaft, Spiel), `src/domain/domaenen-validierung.js` mit den Regeln für Turnier- und Mannschaftsnamen, Mannschaftsanzahl, Endstände und Teamsperre sowie Unit-Tests.
 - Spielplan-Generator (#25): `src/domain/spielplan-generator.js` erzeugt die Jeder-gegen-jeden-Runde in Spielrunden nach dem Kreisverfahren (Freilos bei ungerader Anzahl) und prüft das Ergebnis selbst; Unit-Tests für 3 bis 9 Mannschaften.
 - Tabellenrechner (#26): `src/domain/tabellen-rechner.js` berechnet SP, S, U, N, T, GT, TD und PKT aus den gewerteten Spielen, sortiert nach Punkten, Tordifferenz und Toren und vergibt bei vollständigem Gleichstand denselben Rang (1, 1, 3) mit alphabetischer Anzeige (D-01); Unit-Tests.
+- Lokale Datenspeicherung (#27): `src/storage/local-storage-adapter.js` speichert genau ein Turnier unter `matchday.turnier.v1` im Format `{ schemaVersion: 1, turnier }` und lädt es wieder; Strukturprüfung nach `datenmodell.md` §4, `SpeicherFehler` mit verständlichen Meldungen, beschädigte Daten werden nie still überschrieben; Unit-Tests und erster Integrationstest.
 - Entscheidung D-05 (03.12.2026, #49): höchstens 8 Mannschaften; die neunte wird bereits beim Hinzufügen abgelehnt (`pruefePlatzFuerMannschaft`).
 - Testprotokoll `docs/testing/testprotokoll.md` mit allen tatsächlich ausgeführten Testläufen und Gegenproben.
 
@@ -15,11 +16,12 @@
 - README: Startanleitung nach erfolgreichem lokalem Test aktualisiert.
 
 ### Stand und Einschränkungen
-- Noch keine Oberfläche, keine Speicherung und keine Anwendungssteuerung implementiert; Spielplan und Tabelle existieren bisher nur als Fachlogik ohne Anzeige.
+- Noch keine Oberfläche und keine Anwendungssteuerung implementiert; Spielplan, Tabelle und Speicherung existieren bisher nur als Module ohne Bedienung.
 - Projektgerüst am 03.12.2026 vom Projektverantwortlichen unter Windows geprüft (`npm install`, `npm run dev`, `npm test`, `npm run lint` erfolgreich).
 - Unit-Tests zu #24 am 03.12.2026 von Claude und vom Projektverantwortlichen unter Windows ausgeführt: jeweils 54 von 54 bestanden; `npm run lint` ohne Fehler (siehe `docs/testing/testprotokoll.md`).
 - D-05 und #25 am 03.12.2026 von Claude und vom Projektverantwortlichen unter Windows geprüft: jeweils 86 von 86 Tests bestanden; `npm run lint` ohne Fehler (TL-11, TL-12).
 - #26 am 03.12.2026 von Claude und vom Projektverantwortlichen unter Windows geprüft: jeweils 114 von 114 Tests bestanden; `npm run lint` ohne Fehler; manuelle Tabellenausgabe mit Rang `1, 2, 2, 4` wie erwartet (TL-13, TL-14).
+- #27: 157 von 157 Tests in Claudes Umgebung bestanden und Probe mit echtem Browser-Speicher in Chromium (TL-15, TL-16); Lauf beim Projektverantwortlichen steht noch aus.
 
 ## [v0.2] – 2026-12-02
 

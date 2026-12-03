@@ -182,7 +182,7 @@ Gemäß ADR-03 und dem JavaScript-Hinweis in `entwurfsprinzipien.md` §4 werden 
 | Grenzwerte und Statuswerte | `MIN_TEAMS`, `MAX_TEAMS`, `TURNIER_STATUS` in `src/domain/konstanten.js` | #24 |
 | `SpielplanGenerator` | Modul `src/domain/spielplan-generator.js`: `generieren(mannschaften)` nach dem Kreisverfahren mit Freilos bei ungerader Anzahl; dazu `pruefeSpielplan` als Selbstprüfung „Paarungen korrekt?“ aus `ablauf-spielplan.md`. | #25 |
 | `TabellenRechner`, `TabellenZeile` | Modul `src/domain/tabellen-rechner.js`: `berechnen(mannschaften, spiele)` liefert `TabellenZeile`-Objekte mit genau den Feldern aus dem Diagramm, sortiert und mit Wettbewerbsrang. Punktwerte `PUNKTE_SIEG`, `PUNKTE_UNENTSCHIEDEN`, `PUNKTE_NIEDERLAGE` in `konstanten.js`. | #26 |
-| `TurnierRepository`, `LocalStorageAdapter` | geplant: `src/storage/` | #27 |
+| `TurnierRepository`, `LocalStorageAdapter` | Vertrag in `src/storage/turnier-repository.js` (JSDoc und `pruefeRepositoryVertrag`); Klasse `LocalStorageAdapter` in `src/storage/local-storage-adapter.js` mit `laden()` und `speichern(turnier)`. Dazu `SpeicherFehler` und die Strukturprüfung `findeStrukturfehler` (siehe `datenmodell.md` §8). | #27 |
 | `TurnierService` | geplant: `src/app/` | #49 |
 
 **Warum Datenobjekte statt JavaScript-Klassen?** Sie lassen sich ohne Umwandlung als JSON speichern und laden. Die Funktionen verändern übergebene Objekte nicht, sondern liefern neue. So bleibt der alte Zustand erhalten, wenn ein Speichern fehlschlägt (`datenmodell.md` §5).

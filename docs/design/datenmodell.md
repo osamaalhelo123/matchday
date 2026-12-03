@@ -1,7 +1,7 @@
 # MatchDay – Datenmodell und JSON-Speicherformat
 
 **Projekt:** MatchDay · Software Engineering · Phase 3 (LZ3)  
-**Stand:** 01.12.2026 · **Status:** Detailentwurf; noch kein implementierter oder getesteter Code  
+**Stand:** 01.12.2026, Nachtrag 03.12.2026 · **Status:** Detailentwurf; Speicherformat seit 03.12.2026 implementiert und getestet (Abschnitt 8)  
 **Ablage:** `docs/design/datenmodell.md`  
 **Grundlage:** [Klassendiagramm](klassendiagramm.md), [Spielplan-Ablauf](ablauf-spielplan.md), [Ergebniseingabe](ablauf-ergebnis-eintragen.md), [funktionale Anforderungen](../requirements/anforderungen.md), [ADR-02](../architecture/adr/ADR-02-lokale-speicherung.md)
 
@@ -140,3 +140,29 @@ Wenn noch kein Turnier angelegt wurde, existiert der Schlüssel noch nicht und `
 - **Änderungsanforderung vom 13.11.2026:** noch gesondert mit Prof. Petersen zu klären, nicht mit den heutigen Detailentscheidungen gleichsetzen.
 
 **Fazit:** Dieses Dokument legt das fachliche Datenmodell und das geplante JSON-Speicherformat fest. Es beweist **nicht**, dass Speicherung, Spielplan oder Tests bereits funktionieren.
+
+## 8. Umsetzung im Code (Nachtrag 03.12.2026, Issue #27)
+
+Das JSON-Format aus Abschnitt 3 wurde **unverändert** übernommen.
+
+| Festlegung | Umsetzung |
+|---|---|
+| Schlüssel und Format | `SPEICHER_SCHLUESSEL = 'matchday.turnier.v1'`, gespeichert wird `{ schemaVersion: 1, turnier }` (`src/storage/local-storage-adapter.js`) |
+| Vertrag `TurnierRepository` | `laden()` liefert das Turnier oder `null`; `speichern(turnier)` kehrt nur bei Erfolg normal zurück (`src/storage/turnier-repository.js`) |
+| Browser-Speicher austauschbar | Der Adapter bekommt den Speicher übergeben; ohne Angabe nutzt er `localStorage`. Tests übergeben eine Attrappe und können so Lese- und Schreibfehler nachstellen. |
+| Fehlerbehandlung | `SpeicherFehler` mit festem Code und verständlicher Meldung (`src/storage/speicher-fehler.js`), siehe Tabelle unten |
+| Strukturprüfung (Abschnitt 4) | `findeStrukturfehler(turnier)` in `src/storage/turnier-struktur.js`: Pflichtfelder und Datentypen, Status, höchstens 8 Mannschaften (D-05), eindeutige IDs, Verweise auf vorhandene Mannschaften, Tore beide `null` oder beide ganze Zahlen ab 0, keine Spiele in der Vorbereitung, nach der Spielplanerstellung genau `n × (n − 1) / 2` Spiele. Geprüft wird beim Laden und vor dem Speichern. |
+| Fachliche Feinprüfung | Doppelte Namen ohne Groß-/Kleinschreibung und die Paarungsregeln (jede Paarung genau einmal, niemand doppelt je Runde) prüft die Domäne (`pruefeTeamname`, `pruefeSpielplan`). Laut Komponentendiagramm hängt der Speicher nicht von den Fachregeln ab; diese Prüfung nach dem Laden übernimmt der TurnierService (#49). |
+
+| Fall | Code | Verhalten |
+|---|---|---|
+| Kein Eintrag vorhanden | – | `laden()` liefert `null` (noch kein Turnier) |
+| Browser-Speicher nicht erreichbar | `SPEICHER_NICHT_VERFUEGBAR` | Meldung; nichts wird gelesen oder geschrieben |
+| Lesen wirft einen Fehler | `LADEN_FEHLGESCHLAGEN` | Meldung; ursprünglicher Fehler als `cause` |
+| Unlesbares JSON | `DATEN_UNLESBAR` | Meldung; gespeicherte Daten bleiben unverändert |
+| Fehlende oder andere `schemaVersion` | `SCHEMA_UNBEKANNT` | Meldung; gespeicherte Daten bleiben unverändert |
+| Falsche Struktur | `DATEN_UNGUELTIG` | Meldung, technischer Grund in `detail`; gespeicherte Daten bleiben unverändert |
+| Schreiben schlägt fehl (z. B. Speicher voll) | `SPEICHERN_FEHLGESCHLAGEN` | Meldung; der zuletzt gespeicherte Stand bleibt erhalten |
+| Turnier mit falscher Struktur soll gespeichert werden | – (`TypeError`) | Programmierfehler; es wird nichts geschrieben |
+
+**Testideen aus Abschnitt 6:** „Frisches Browserprofil“, „Vorbereitung mit 3 Mannschaften speichern“, „Browser neu geladen“ (als neuer Adapter auf demselben Speicher) und „Ungültiges JSON oder unbekannte Schema-Version“ sind als Unit- und Integrationstests umgesetzt (`tests/unit/local-storage-adapter.test.js`, `tests/integration/speicherung.test.js`). Zusätzlich hat Claude den Adapter im echten `localStorage` von Chromium geprüft (Testprotokoll TL-16). „Neues Turnier ohne Bestätigung“ folgt mit #49.
