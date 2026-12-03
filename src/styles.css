@@ -1,0 +1,41 @@
+/* Farbwerte aus docs/design/ui-entwurf.md §3 (Design A: dunkel mit grünem Akzent).
+   Weitere Gestaltung folgt mit der Oberfläche (#28–#30). */
+:root {
+  --farbe-hintergrund: #0b1012;
+  --farbe-kopfzeile: #0f1718;
+  --farbe-karte: #182123;
+  --farbe-eingabe: #202b2d;
+  --farbe-primaer: #3bf15b;
+  --farbe-primaer-text: #07110a;
+  --farbe-text: #f5f7f6;
+  --farbe-text-sekundaer: #b8c5c1;
+  --farbe-fehler: #f87171;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--farbe-hintergrund);
+  color: var(--farbe-text);
+  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.seite {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.titel {
+  margin-top: 0;
+  color: var(--farbe-primaer);
+}
+
+.status {
+  color: var(--farbe-text-sekundaer);
+}
