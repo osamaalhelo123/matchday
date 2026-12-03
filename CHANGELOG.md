@@ -19,7 +19,7 @@
 - Projektgerüst am 03.12.2026 vom Projektverantwortlichen unter Windows geprüft (`npm install`, `npm run dev`, `npm test`, `npm run lint` erfolgreich).
 - Unit-Tests zu #24 am 03.12.2026 von Claude und vom Projektverantwortlichen unter Windows ausgeführt: jeweils 54 von 54 bestanden; `npm run lint` ohne Fehler (siehe `docs/testing/testprotokoll.md`).
 - D-05 und #25 am 03.12.2026 von Claude und vom Projektverantwortlichen unter Windows geprüft: jeweils 86 von 86 Tests bestanden; `npm run lint` ohne Fehler (TL-11, TL-12).
-- #26: 114 von 114 Tests in Claudes Umgebung bestanden (TL-13); Lauf beim Projektverantwortlichen steht noch aus.
+- #26 am 03.12.2026 von Claude und vom Projektverantwortlichen unter Windows geprüft: jeweils 114 von 114 Tests bestanden; `npm run lint` ohne Fehler; manuelle Tabellenausgabe mit Rang `1, 2, 2, 4` wie erwartet (TL-13, TL-14).
 
 ## [v0.2] – 2026-12-02
 

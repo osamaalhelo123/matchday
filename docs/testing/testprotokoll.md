@@ -28,7 +28,7 @@
 | TL-11 | 03.12.2026 | U-C | `341c41c` | `npm test`; Gegenproben G-15 bis G-22; Lint ersatzweise mit lokaler ESLint 10.1.0 | 86 von 86 bestanden; jede Gegenprobe erkannt; keine Lint-Befunde | #25 |
 | TL-12 | 03.12.2026 | U-W | `5b3c727` (nach `git pull --ff-only origin phase-4-implementierung`) | `npm test`, `npm run lint` | 86 von 86 bestanden, 0 fehlgeschlagen; Lint erfolgreich ohne Fehlermeldung | #25, #49 (D-05) |
 | TL-13 | 03.12.2026 | U-C | `abc0245` | `npm test`; Gegenproben G-23 bis G-33; Lint ersatzweise mit lokaler ESLint 10.1.0 | 114 von 114 bestanden; jede Gegenprobe erkannt; keine Lint-Befunde | #26 |
-| TL-14 | – | U-W | `abc0245` oder neuer | `npm test`, `npm run lint` | **Ausstehend** | #26 |
+| TL-14 | 03.12.2026 | U-W | `38d9dc5` (nach `git pull --ff-only origin phase-4-implementierung`) | `npm test`, `npm run lint`; zusätzlich manuelle Tabellenausgabe mit `console.table` in PowerShell (Rot 2:1 gegen Gelb, Blau 1:1 gegen Gruen) | 114 von 114 bestanden, 0 fehlgeschlagen; Lint ohne Fehler. Tabelle wie erwartet: Rot Platz 1 (3 Punkte), Blau und Gruen gemeinsam Platz 2 (je 1 Punkt, Blau alphabetisch zuerst), Gelb Platz 4 (0 Punkte) | #26 |
 
 ## 3. Gegenproben (absichtlich eingebaute Fehler)
 
