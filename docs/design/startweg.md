@@ -56,13 +56,21 @@ MatchDay läuft lokal auf **einem Rechner** im Browser (Chrome oder Edge). Alle 
 
 ## 6. Umsetzungsstand in Phase 4 (Nachtrag 03.12.2026)
 
-Auf dem Branch `phase-4-implementierung` (Issue #23) angelegt: `package.json`, `vite.config.js`, `eslint.config.js`, `.gitignore`, `src/index.html`, `src/main.js`, `src/styles.css` und `tests/unit/projekt-konfiguration.test.js`.
+Auf dem Branch `phase-4-implementierung` (Issue #23) angelegt: `package.json`, `package-lock.json`, `vite.config.js`, `eslint.config.js`, `.gitignore`, `src/index.html`, `src/main.js`, `src/styles.css` und `tests/unit/projekt-konfiguration.test.js`.
 
-| Befehl | Zweck | Stand am 03.12.2026 |
+### 6.1 Lokaler Test durch den Projektverantwortlichen (03.12.2026)
+
+**Umgebung:** Windows-PC, Git 2.56.1, Node.js v26.14.0, npm 11.21.3. Repository in einen eigenen lokalen Ordner geklont, Branch `phase-4-implementierung` ausgecheckt. Die Befehle wurden als `npm.cmd …` aufgerufen.
+
+| Befehl | Zweck | Ergebnis am 03.12.2026 |
 |---|---|---|
-| `npm install` | Vite und ESLint einmalig lokal installieren (Node.js ab 22.13) | Noch nicht ausgeführt |
-| `npm run dev` | App unter `http://127.0.0.1:5173/` starten | Noch nicht ausgeführt |
-| `npm test` | Automatisierte Tests mit `node --test` | Von Claude in seiner Arbeitsumgebung ausgeführt: 5 von 5 Tests bestanden |
-| `npm run lint` | Statische Prüfung mit ESLint | Noch nicht ausgeführt |
+| `npm install` | Vite und ESLint einmalig lokal installieren | Erfolgreich; 93 Pakete installiert, 0 bekannte Sicherheitslücken; `package-lock.json` erzeugt und committet |
+| `npm run dev` | App starten | Erfolgreich; Vite v7.3.8, Seite unter `http://127.0.0.1:5173/` erreichbar, Schwarz-Grün-Design sichtbar, Meldung „JavaScript-Module wurden geladen.“ erschienen |
+| `npm test` | Automatisierte Tests mit `node --test` | 5 Tests bestanden, 0 fehlgeschlagen (zuvor auch in Claudes Umgebung: 5/5) |
+| `npm run lint` | Statische Prüfung mit ESLint | Erfolgreich, keine Fehlermeldung |
 
-Claude konnte `npm install` nicht ausführen (kein Netzzugang für Paketinstallationen). Deshalb sind `npm run dev` und `npm run lint` erst geprüft, wenn sie auf dem Rechner des Projektverantwortlichen gelaufen sind. Die Root-`README.md` erhält die Startanleitung erst danach (Issue #31).
+Laut `package-lock.json` wurden u. a. Vite 7.3.8, ESLint 10.16.0, `@eslint/js` 10.0.1 und `globals` 16.5.0 installiert.
+
+**Hinweis esbuild:** `npm install` meldete eine Warnung zu einem nicht freigegebenen Installationsskript des Pakets `esbuild` (eine von Vite genutzte Abhängigkeit; laut `package-lock.json` Version 0.28.2 mit Installationsskript). Die Warnung hat den lokalen Start nicht verhindert. Derzeit besteht kein Handlungsbedarf; sollte Vite später nicht mehr starten, ist diese Warnung der erste Prüfpunkt.
+
+**Damit geprüft:** Projektgerüst, Startweg, Testlauf und Lint. **Nicht geprüft:** Turnierfunktionen (noch nicht implementiert), Edge, Mobilansicht, Fehlerfall „Port belegt“ und Offline-Verhalten (siehe §5).

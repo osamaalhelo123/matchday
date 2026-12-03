@@ -31,18 +31,20 @@ MatchDay ist eine lokal nutzbare Webanwendung zur Organisation kleiner Hobby-Fu�
 
 Die Architekturentscheidungen sind als [ADR-01 bis ADR-03](docs/architecture/adr/) dokumentiert.
 
-## Anwendung lokal starten (nach Einrichtung der Implementierung)
+## Anwendung lokal starten
 
-Für die Entwicklung sind **Node.js und npm** vorgesehen. Die endgültigen Befehle werden während Phase 4 mit dem tatsächlichen `package.json` überprüft.
+**Voraussetzungen:** Git sowie Node.js ab Version 22.13 mit npm.
 
 ```bash
-npm install
-npm run dev
+npm install      # einmalig: Vite und ESLint lokal installieren (Internet nötig)
+npm run dev      # App starten, dann http://127.0.0.1:5173/ im Browser öffnen
+npm test         # automatisierte Tests ausführen
+npm run lint     # Code mit ESLint prüfen
 ```
 
-Die Anwendung soll anschließend im Browser lokal erreichbar sein, voraussichtlich unter `http://127.0.0.1:5173/`. **Diese Anleitung ist derzeit noch nicht praktisch verifiziert.** Bitte vor einem Startversuch prüfen, ob `package.json` und die Vite-Konfiguration bereits auf dem jeweiligen Branch vorhanden sind.
+Der Server wird im Terminal mit `Strg + C` beendet. Ist Port 5173 bereits belegt, bricht Vite mit einer Fehlermeldung ab, statt auf einen anderen Port zu wechseln – sonst wären die im Browser gespeicherten Daten unter der neuen Adresse nicht sichtbar. Unter Windows-PowerShell können die Befehle bei Bedarf als `npm.cmd install` usw. aufgerufen werden.
 
-Weitere Details stehen im [geplanten lokalen Startweg](docs/design/startweg.md). Die spätere Bedienungsanleitung wird nach der Implementierung ergänzt.
+**Geprüft am 03.12.2026** auf dem Branch `phase-4-implementierung` (Windows, Node.js v26.14.0, npm 11.21.3): Installation, Start, Tests und Lint erfolgreich. Zu diesem Zeitpunkt enthielt die App nur das Projektgerüst; die Turnierfunktionen folgen. Details stehen im [lokalen Startweg](docs/design/startweg.md#6-umsetzungsstand-in-phase-4-nachtrag-03122026). Die Bedienungsanleitung wird nach der Implementierung ergänzt.
 
 ## Dokumentation
 
