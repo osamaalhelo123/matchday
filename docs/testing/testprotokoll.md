@@ -26,7 +26,7 @@
 | TL-09 | 03.12.2026 | U-W | `8e2fdd0` | `npm run lint` | Keine Fehler | #24 |
 | TL-10 | 03.12.2026 | U-C | `dfe72fc` | `npm test` nach Umsetzung von D-05; Gegenproben G-12 bis G-14 | 60 von 60 bestanden; jede Gegenprobe erkannt | #49 (D-05) |
 | TL-11 | 03.12.2026 | U-C | `341c41c` | `npm test`; Gegenproben G-15 bis G-22; Lint ersatzweise mit lokaler ESLint 10.1.0 | 86 von 86 bestanden; jede Gegenprobe erkannt; keine Lint-Befunde | #25 |
-| TL-12 | – | U-W | `341c41c` oder neuer | `npm test`, `npm run lint` | **Ausstehend** | #25 |
+| TL-12 | 03.12.2026 | U-W | `5b3c727` (nach `git pull --ff-only origin phase-4-implementierung`) | `npm test`, `npm run lint` | 86 von 86 bestanden, 0 fehlgeschlagen; Lint erfolgreich ohne Fehlermeldung | #25, #49 (D-05) |
 
 ## 3. Gegenproben (absichtlich eingebaute Fehler)
 
