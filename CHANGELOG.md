@@ -13,14 +13,22 @@
 - Oberfläche (#28–#30): Turnier und Mannschaften, Spielplan und Ergebnisse, Ligatabelle im Design A (`src/ui/`, `src/main.js`, `src/index.html`, `src/styles.css`).
 - README mit Projektstruktur und Bedienungsanleitung; Code-Traceability in `docs/traceability.md` §9 (#31).
 - Testprotokoll `docs/testing/testprotokoll.md` mit allen tatsächlich ausgeführten Testläufen und Gegenproben.
+- Testkonzept `docs/testing/testkonzept.md` mit Testebenen, Werkzeugen, Strategie und erwarteten Ergebnissen für TC-01 bis TC-20 (#32).
+- Integrationstest `tests/integration/turnier-ablauf.test.js`: TurnierService, Domäne und Speicher-Adapter zusammen, inkl. Neuladen, Speicherfehler und beschädigter Daten (#34).
+- Automatisierter Browser-Systemtest `tests/system/browser-systemtest.mjs` für TC-01 bis TC-19 mit Playwright (nicht Teil von `npm test`) (#35).
+- Gegenproben am TurnierService (G-47 bis G-59, #33) und an der Oberfläche (G-60 bis G-71, #35); Teststatus je Testfall in `docs/traceability.md` §10.
 
 ### Geändert
 - Rückmeldung Prof. Petersen (06.12.2026): Komponentendiagramm mit TurnierService und getrennten Oberflächen-Komponenten; NFRs messbar formuliert und NFR-01 als Portabilität statt Kompatibilität eingeordnet; „Turnier anlegen“ (US-01, REQ-01, Akzeptanzkriterien) an einer Stelle zusammengeführt; Alternativabläufe der Use Cases mit Schrittbezug.
 - Coding-Standard mit der tatsächlichen Konfiguration abgeglichen und am 03.12.2026 angenommen.
 - README: Startanleitung nach erfolgreichem lokalem Test aktualisiert.
+- ESLint-Konfiguration: Node- und Browser-Globals für den Browser-Systemtest `tests/system/*.mjs` (#35).
+
+### Behoben
+- F-01 (#29, #35): Bei „−1“ oder „1,5“ im Torfeld blockierte die eingebaute Browser-Prüfung das Absenden, sodass die Meldung der App am Spiel fehlte. Das Ergebnisformular prüft jetzt immer selbst (`novalidate`).
 
 ### Stand und Einschränkungen
-- MVP-Umfang auf dem Arbeitsbranch implementiert; systematische System- und Akzeptanztests (Phase 5) stehen aus.
+- MVP-Umfang auf dem Arbeitsbranch implementiert. Phase 5: Unit-, Integrations- und Browser-Systemtests bei Claude bestanden (TL-21 bis TL-25); offen sind der Lauf auf dem neuen Stand unter Windows, TC-18 in Edge und der Akzeptanztest TC-20.
 - Projektgerüst am 03.12.2026 vom Projektverantwortlichen unter Windows geprüft (`npm install`, `npm run dev`, `npm test`, `npm run lint` erfolgreich).
 - Unit-Tests zu #24 am 03.12.2026 von Claude und vom Projektverantwortlichen unter Windows ausgeführt: jeweils 54 von 54 bestanden; `npm run lint` ohne Fehler (siehe `docs/testing/testprotokoll.md`).
 - D-05 und #25 am 03.12.2026 von Claude und vom Projektverantwortlichen unter Windows geprüft: jeweils 86 von 86 Tests bestanden; `npm run lint` ohne Fehler (TL-11, TL-12).

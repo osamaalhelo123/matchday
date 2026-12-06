@@ -1,14 +1,14 @@
 # MatchDay – Testprotokoll der ausgeführten Testläufe
 
-**Stand:** 03.12.2026  
+**Stand:** 06.12.2026  
 **Ablage:** `docs/testing/testprotokoll.md`  
-**Zweck:** Hier stehen **nur tatsächlich ausgeführte** Testläufe mit Datum, Person, Umgebung und Code-Stand. Geplante Testfälle (TC-01 bis TC-20) stehen in der [Traceability-Matrix](../traceability.md). Testkonzept (#32) und Testbericht (#37) folgen in Phase 5.
+**Zweck:** Hier stehen **nur tatsächlich ausgeführte** Testläufe mit Datum, Person, Umgebung und Code-Stand. Geplante Testfälle (TC-01 bis TC-20) stehen in der [Traceability-Matrix](../traceability.md). Testebenen, Werkzeuge und erwartete Ergebnisse stehen im [Testkonzept](testkonzept.md) (#32); der Testbericht (#37) folgt.
 
 ## 1. Testumgebungen
 
 | Kürzel | Wer | Umgebung |
 |---|---|---|
-| U-C | Claude (KI) | Linux-Arbeitsumgebung, Node.js 22; ohne Paketinstallation, daher kein `npm install`/`npm run dev` möglich |
+| U-C | Claude (KI) | Linux-Arbeitsumgebung, Node.js 22; ohne Paketinstallation, daher kein `npm install`/`npm run dev` möglich. Für Browserprüfungen ein vorinstalliertes Playwright 1.63.0 mit Chromium (ohne Bildschirm); `src/` wird dann über einen einfachen lokalen Server (`python3 -m http.server`) ausgeliefert |
 | U-W | Projektverantwortlicher | Windows-PC, Git 2.56.1, Node.js v26.14.0, npm 11.21.3; Befehle als `npm.cmd …` |
 
 ## 2. Testläufe
@@ -33,8 +33,13 @@
 | TL-16 | 03.12.2026 | U-C, zusätzlich Chromium (Playwright, ohne Bildschirm) | `7666782` | `src/` über einen einfachen lokalen Server geladen; Adapter mit dem **echten** `localStorage`: Turnier speichern, Seite neu laden, laden; beschädigtes JSON; frisches Browserprofil | Leeres Profil → `null`; nach Neuladen identisches Turnier; beschädigte Daten → `SpeicherFehler` `DATEN_UNLESBAR`, Rohdaten unverändert; anderes Profil → `null`; keine Seitenfehler | #27 |
 | TL-17 | 03.12.2026 | U-W | `1529c0f` | `npm test`, `npm run lint`; Browserprobe in der Entwicklerkonsole mit dem echten `localStorage` (`npm run dev`) | 157 von 157 bestanden, 0 Fehler; Lint ohne Fehler. Turnier „Freitagscup“ mit Mannschaft „Team Rot“ gespeichert, nach Neuladen wieder geladen, danach Speicher bereinigt | #27 |
 | TL-18 | 06.12.2026 | U-C | `7cf802c` | `npm test`; Lint ersatzweise mit lokaler ESLint 10.1.0 | 191 von 191 bestanden (neu: 30 Tests TurnierService, 4 Tests Toreingabe); keine Lint-Befunde. Gegenproben für #49 und die Oberfläche sind für Phase 5 vorgesehen | #49, #28–#30 |
-| TL-19 | 06.12.2026 | U-C, Chromium (Playwright, ohne Bildschirm) bei 1366 × 768 | `7cf802c` | `src/` über einen einfachen lokalen Server; kompletter Ablauf über die Oberfläche | Leerer Name abgewiesen; „Freitagscup“ angelegt; 4 Mannschaften („  Team Rot  “ bereinigt); „team rot“ als Duplikat abgewiesen; Umbenennen und Entfernen; Spielplan-Knopf bei 3 Mannschaften deaktiviert; mit 5 Mannschaften 5 Runden / 10 Spiele, „Spielfrei“ angezeigt, Teamknöpfe danach weg; leere und negative Toreingabe am Spiel gemeldet; 2:1 gespeichert (Anzeige nach rund 0,1 s); Korrektur 2:1 → 1:1 mit Tabelle 1, 1, 1, 1, 5; Ersetzen-Dialog: „Abbrechen“ behält „Freitagscup“, „Ersetzen“ legt „Hallencup“ an; nach Neuladen alle Daten da; kein horizontales Scrollen; beschädigte Daten → Warnung; keine Konsolenfehler, keine externen Anfragen | #28–#30, #49 |
+| TL-19 | 06.12.2026 | U-C, Chromium (Playwright, ohne Bildschirm) bei 1366 × 768 | `7cf802c` | `src/` über einen einfachen lokalen Server; kompletter Ablauf über die Oberfläche | Leerer Name abgewiesen; „Freitagscup“ angelegt; 4 Mannschaften („  Team Rot  “ bereinigt); „team rot“ als Duplikat abgewiesen; Umbenennen und Entfernen; Spielplan-Knopf bei 3 Mannschaften deaktiviert; mit 5 Mannschaften 5 Runden / 10 Spiele, „Spielfrei“ angezeigt, Teamknöpfe danach weg; leere und negative Toreingabe am Spiel gemeldet; 2:1 gespeichert (Anzeige nach rund 0,1 s); Korrektur 2:1 → 1:1 mit Tabelle 1, 1, 1, 1, 5; Ersetzen-Dialog: „Abbrechen“ behält „Freitagscup“, „Ersetzen“ legt „Hallencup“ an; nach Neuladen alle Daten da; kein horizontales Scrollen; beschädigte Daten → Warnung; keine Konsolenfehler, keine externen Anfragen. **Nachtrag 06.12.:** Die Aussage „negative Toreingabe gemeldet“ war falsch: Der Lauf prüfte ohne Assertions, die angezeigte Meldung stammte noch vom vorherigen leeren Versuch (Befund F-01, §4) | #28–#30, #49 |
 | TL-20 | 06.12.2026 | U-W | `d81a82f` | `npm test`, `npm run lint`; manueller Gesamtablauf über `npm run dev` (Browser nicht protokolliert) | 191 von 191 bestanden, 0 Fehler; Lint fehlerfrei. Turnier mit 5 Mannschaften erstellt; doppelte Namen unabhängig von Groß-/Kleinschreibung abgelehnt; Spielplan mit 5 Runden und 10 Spielen; Ergebnisse gespeichert und korrigiert; Punkte, Siege, Unentschieden, Niederlagen, Tore und Tordifferenz korrekt; Punktgleichstand korrekt über die Tordifferenz aufgelöst; alle 10 Ergebnisse nach F5 vorhanden; Navigation und weitere Funktionen der Oberfläche geprüft | #28–#30, #49, #35 |
+| TL-21 | 06.12.2026 | U-C | `80785dc` | Gegenproben G-47 bis G-59 am TurnierService (§3) mit `npm test` | Jeder der 13 eingebauten Fehler von mindestens einem Test erkannt; ohne eingebauten Fehler 191 von 191 bestanden | #33, #49 |
+| TL-22 | 06.12.2026 | U-C | `114090c` | `npm test` mit neuem Integrationstest `tests/integration/turnier-ablauf.test.js`; Lint ersatzweise mit lokaler ESLint 10.1.0 | 199 von 199 bestanden (davon 11 Integrationstests); keine Lint-Befunde | #34 |
+| TL-23 | 06.12.2026 | U-C, Chromium (Playwright) bei 1366 × 768 | `8c5d0f5` | Erster Lauf des automatisierten Browser-Systemtests `tests/system/browser-systemtest.mjs` (19 Testfälle mit Assertions) | 18 von 19 bestanden. **TC-08 fehlgeschlagen:** Nach „−1“ erscheint keine Meldung der App → Befund F-01 (§4). Ein Lauf davor mit noch fehlerhaftem Testskript (Ergebnis zu früh gelesen, bevor der Ersetzen-Dialog sein Schließen gemeldet hatte) ist nicht gezählt; das Skript wurde vor dem Commit korrigiert | #35 |
+| TL-24 | 06.12.2026 | U-C, Chromium (Playwright) bei 1366 × 768 | `6eac41a` | Nach Korrektur von F-01: Browser-Systemtest; `npm test`; Lint ersatzweise mit lokaler ESLint 10.1.0 (jetzt einschließlich `tests/system/`) | Browser-Systemtest 19 von 19 bestanden (TC-01 bis TC-19 und „Gesamt“: keine Konsolenfehler, keine externen Anfragen). TC-19: Klick auf „Speichern“ bis aktualisierte Tabelle bei 8 Mannschaften und 28 Ergebnissen Median 1 ms, Maximum 3 ms (Grenze 2 s). `npm test` 199 von 199; keine Lint-Befunde | #35, #29 |
+| TL-25 | 06.12.2026 | U-C, Chromium (Playwright) | `6eac41a` | Gegenproben G-60 bis G-71 an der Oberfläche (§3) mit dem Browser-Systemtest | Jeder der 12 eingebauten Fehler von mindestens einem Testfall erkannt; ohne eingebauten Fehler 19 von 19 bestanden | #35 |
 
 ## 3. Gegenproben (absichtlich eingebaute Fehler)
 
@@ -88,3 +93,41 @@ Eine Gegenprobe zeigt, dass die Tests einen Fehler wirklich bemerken. Dazu baut 
 | G-44 | `turnier-struktur.js` | Mehr als 8 Mannschaften erlaubt | 1 |
 | G-45 | `turnier-struktur.js` | Verweis auf unbekannte Mannschaft erlaubt | 1 |
 | G-46 | `turnier-repository.js` | Vertragsprüfung übersieht fehlendes `speichern` | 1 |
+| G-47 | `turnier-service.js` | Zustand wird vor dem Speichern übernommen (bei Speicherfehler bliebe er trotzdem) | 2 |
+| G-48 | `turnier-service.js` | Ersetzen ohne Bestätigung erlaubt | 2 |
+| G-49 | `turnier-service.js` | Beschädigte gespeicherte Daten ohne Bestätigung ersetzbar | 1 |
+| G-50 | `turnier-service.js` | Keine Teamsperre beim Hinzufügen nach dem Spielplan | 1 |
+| G-51 | `turnier-service.js` | Jede neue Mannschaft erhält die ID `team-1` | 16 |
+| G-52 | `turnier-service.js` | `zustandLesen` liefert das interne Objekt statt einer Kopie | 1 |
+| G-53 | `turnier-service.js` | Keine fachliche Prüfung der geladenen Daten | 2 |
+| G-54 | `turnier-service.js` | Zweiter Spielplan erlaubt | 1 |
+| G-55 | `turnier-service.js` | Ergebnis ohne Spielplan zugelassen | 1 |
+| G-56 | `turnier-service.js` | Turniername erst nach der Ersetzen-Frage geprüft | 1 |
+| G-57 | `turnier-service.js` | Ladefehler bleibt nach dem neuen Turnier bestehen | 1 |
+| G-58 | `turnier-service.js` | Tabelle im Zustand ohne die Ergebnisse berechnet | 2 |
+| G-59 | `turnier-service.js` | Speicherfehler beim Laden wird nicht abgefangen | 3 |
+
+**Ab G-60: Oberfläche.** Der Fehler wird in eine Kopie von `src/` eingebaut, die Kopie über einen lokalen Server ausgeliefert und der Browser-Systemtest dagegen ausgeführt. Gezählt werden die fehlgeschlagenen **Testfälle** des Systemtests (TL-25).
+
+| Nr. | Datei | Eingebauter Fehler | Fehlgeschlagene Testfälle |
+|---|---|---|---|
+| G-60 | `ui/eingabe.js` | Leeres Torfeld wird als 0 gelesen | 1 (TC-08) |
+| G-61 | `ui/turnier-ansicht.js` | Ersetzen ohne Rückfrage (Dialog übersprungen) | 2 (TC-01, TC-14) |
+| G-62 | `ui/spielplan-ansicht.js` | Nach gespeichertem Ergebnis kein Neuzeichnen der Ansichten | 7 (TC-08, TC-09, TC-10/11/12, TC-12, TC-13, TC-17, TC-19) |
+| G-63 | `ui/tabellen-ansicht.js` | Spalten S und N vertauscht | 5 (TC-09, TC-10/11/12, TC-13, TC-14, TC-17) |
+| G-64 | `ui/turnier-ansicht.js` | Teamknöpfe auch nach dem Spielplan sichtbar | 1 (TC-15) |
+| G-65 | `ui/turnier-ansicht.js` | Spielplan-Knopf schon bei 3 Mannschaften aktiv | 1 (TC-05) |
+| G-66 | `ui/spielplan-ansicht.js` | Rundenwahl ohne Wirkung (immer Runde 1) | 8 (TC-06, TC-07, TC-09, TC-10/11/12, TC-13, TC-14, TC-17, TC-19) |
+| G-67 | `ui/tabellen-ansicht.js` | Tordifferenz ohne Vorzeichen | 5 (TC-09, TC-10/11/12, TC-13, TC-14, TC-17) |
+| G-68 | `main.js` | Oberfläche schreibt in eine Speicher-Attrappe statt in `localStorage` | 5 (TC-01, TC-04, TC-08, TC-14, TC-17) |
+| G-69 | `ui/dom.js` | Fehlermeldungen werden leer angezeigt | 4 (TC-01, TC-02, TC-03, TC-08) |
+| G-70 | `ui/tabellen-ansicht.js` | Tabelle alphabetisch statt nach Rang sortiert | 3 (TC-10/11/12, TC-13, TC-14) |
+| G-71 | `ui/spielplan-ansicht.js` | Korrektur von F-01 rückgängig gemacht (`novalidate` entfernt) | 1 (TC-08) |
+
+## 4. Befunde
+
+Hier stehen Fehler der App, die beim Testen gefunden wurden. Fehler im Testcode selbst werden beim jeweiligen Testlauf erwähnt, aber nicht als Befund gezählt.
+
+| Nr. | Gefunden | Beschreibung | Ursache | Korrektur | Nachweis |
+|---|---|---|---|---|---|
+| F-01 | 06.12.2026, TL-23 (U-C) | Bei „−1“ oder „1,5“ im Torfeld und Klick auf „Speichern“ erschien nicht die Meldung der App („Bitte gib für beide Mannschaften eine ganze Zahl ab 0 ein.“), sondern nur eine kurze Blase des Browsers. Gespeichert wurde nichts; die feste Meldung am Spiel aus REQ-08 und UC-10 fehlte aber. Zusätzlich geprüft am Stand `8c5d0f5`: Nach „−1“ wurde das Formular gar nicht abgeschickt (0 submit-Ereignisse, Browser meldet „Value must be greater than or equal to 0.“) | Die Torfelder haben `min="0"` und `step="1"`; die eingebaute Formularprüfung des Browsers blockierte das Absenden, bevor die App prüfen konnte | `6eac41a`: Ergebnisformular mit `novalidate`, damit immer die App prüft | TC-08 im Browser-Systemtest: vorher fehlgeschlagen (TL-23), danach bestanden (TL-24); Gegenprobe G-71 |

@@ -1,7 +1,7 @@
 # Traceability-Matrix – MatchDay
 
-**Stand:** 03.12.2026  
-**Status:** **Fachliche Traceability aus v0.1, Phase-2-Architektur und Phase-3-Entwurf; ab 03.12.2026 erste Code- und Unit-Test-Nachweise aus Phase 4 (Abschnitt 8).** Die TC-IDs bleiben Planungskennungen für die vollständigen Tests.  
+**Stand:** 06.12.2026  
+**Status:** **Fachliche Traceability aus v0.1, Phase-2-Architektur und Phase-3-Entwurf; ab 03.12.2026 erste Code- und Unit-Test-Nachweise aus Phase 4 (Abschnitt 8).** Die TC-IDs in §2 und §3 sind die ursprünglichen Planungskennungen; seit 06.12.2026 steht der tatsächliche Teststatus je Testfall in Abschnitt 10.  
 **Ablage:** `docs/traceability.md`
 
 ## 1. Zweck und Leseregel
@@ -163,3 +163,34 @@ Die früheren **NFR-04 bis NFR-07** sind seit dem Professorenfeedback **keine ak
 | REQ-16 ohne Login, REQ-17 offline | `index.html` ohne Anmeldung, keine externen Dateien | – | `localStorage`, keine Netzwerkzugriffe | `projekt-konfiguration.test.js` (keine externen Dateien); Browserablauf TL-19 ohne externe Anfragen |
 
 Die Zuordnung der Komponenten zu Dateien steht zusätzlich in [`architecture/komponenten.md`](architecture/komponenten.md) §2 und in [`design/klassendiagramm.md`](design/klassendiagramm.md) §7.
+
+Seit Phase 5 kommen der Integrationstest `tests/integration/turnier-ablauf.test.js` (Service, Domäne und Speicher zusammen) und der Browser-Systemtest `tests/system/browser-systemtest.mjs` (Bedienung über die Oberfläche) hinzu; die Zuordnung je Testfall steht in Abschnitt 10.
+
+## 10. Teststatus je Testfall (Stand 06.12.2026, Phase 5, Issues #32 bis #35)
+
+**Leseregel:** Die erwarteten Ergebnisse stehen im [Testkonzept](testing/testkonzept.md) §6, die Läufe im [Testprotokoll](testing/testprotokoll.md). „BST“ = automatisierter Browser-Systemtest. Die Spalte U-W nennt nur, was der Projektverantwortliche beim manuellen Gesamtablauf TL-20 (Stand `d81a82f`) **ausdrücklich** gemeldet hat; Unit-Tests liefen dort mit 191 von 191 bestanden. Der Integrationstest `turnier-ablauf.test.js`, der BST und die Korrektur von F-01 sind in U-W noch nicht gelaufen.
+
+| TC | Anforderung | Unit | Integration | System (BST) | U-C (Claude) | U-W (TL-20, manuell) | Status |
+|---|---|---|---|---|---|---|---|
+| TC-01 | REQ-01, D-02 | `turnier-service.test.js` u. a. | `turnier-ablauf.test.js` | TC-01 | bestanden (TL-22, TL-24) | Turnier angelegt | **bestanden** |
+| TC-02 | REQ-02, D-03 | `domaenen-validierung.test.js`, `turnier-service.test.js` | `turnier-ablauf.test.js` | TC-02 | bestanden (TL-22, TL-24) | Duplikat ohne Beachtung der Groß-/Kleinschreibung abgelehnt | **bestanden** |
+| TC-03 | REQ-03 | `domaenen-validierung.test.js`, `turnier-service.test.js` | – | TC-03 | bestanden (TL-24) | – | **bestanden** |
+| TC-04 | REQ-04 | `turnier-service.test.js` | – | TC-04 | bestanden (TL-24) | – | **bestanden** |
+| TC-05 | REQ-05, D-05 | `domaenen-validierung.test.js`, `spielplan-generator.test.js`, `turnier-service.test.js` | – | TC-05 | bestanden (TL-24) | – | **bestanden** |
+| TC-06 | REQ-06, D-04 | `spielplan-generator.test.js` | `turnier-ablauf.test.js` (5 Teams) | TC-06 | bestanden (TL-22, TL-24) | 5 Runden mit 10 Spielen | **bestanden** |
+| TC-07 | REQ-07 | – | – | TC-07 | bestanden (TL-24) | – | **bestanden** |
+| TC-08 | REQ-08, UC-10 | `domaenen-validierung.test.js`, `eingabe.test.js`, `turnier-service.test.js` | – | TC-08 | erst fehlgeschlagen (TL-23, **F-01**), nach Korrektur bestanden (TL-24) | gültige Ergebnisse gespeichert | **bestanden** (nach F-01) |
+| TC-09 | REQ-09 | `fachobjekte.test.js`, `tabellen-rechner.test.js`, `turnier-service.test.js` | `turnier-ablauf.test.js` | TC-09 | bestanden (TL-22, TL-24) | Ergebnisse korrigiert | **bestanden** |
+| TC-10 | REQ-10 | `tabellen-rechner.test.js` | `turnier-ablauf.test.js` | TC-10/11/12 | bestanden (TL-22, TL-24) | Punkte korrekt | **bestanden** |
+| TC-11 | REQ-11 | `tabellen-rechner.test.js` | `turnier-ablauf.test.js` | TC-10/11/12 | bestanden (TL-22, TL-24) | S, U, N, Tore, TD korrekt | **bestanden** |
+| TC-12 | REQ-12, D-01 | `tabellen-rechner.test.js` | `turnier-ablauf.test.js` | TC-10/11/12, TC-12 | bestanden (TL-22, TL-24) | Punktgleichstand über die TD aufgelöst | **bestanden** |
+| TC-13 | REQ-13 | `tabellen-rechner.test.js`, `turnier-service.test.js` | – | TC-13 | bestanden (TL-24) | – | **bestanden** |
+| TC-14 | REQ-14, D-02 | `local-storage-adapter.test.js`, `turnier-service.test.js` | `speicherung.test.js`, `turnier-ablauf.test.js` | TC-14 | bestanden (TL-22, TL-24) | alle 10 Ergebnisse nach F5 vorhanden | **bestanden** |
+| TC-15 | REQ-15 | `domaenen-validierung.test.js`, `turnier-service.test.js` | `turnier-ablauf.test.js` | TC-15 | bestanden (TL-22, TL-24) | – | **bestanden** |
+| TC-16 | REQ-16 | – | – | TC-16 | bestanden (TL-24) | Navigation geprüft | **bestanden** |
+| TC-17 | REQ-17 | `projekt-konfiguration.test.js` | `turnier-ablauf.test.js` (ein Schlüssel, lokal) | TC-17, „Gesamt“ | bestanden (TL-22, TL-24) | – | **bestanden** |
+| TC-18 | NFR-01 | – | – | TC-18 (nur Chromium) | Chromium bei 1366 × 768 bestanden (TL-24) | – | **teilweise:** Edge offen |
+| TC-19 | NFR-02 | `tabellen-rechner.test.js` (Berechnung) | – | TC-19 | bestanden, Maximum 3 ms bei 28 Ergebnissen (TL-24) | – | **bestanden** |
+| TC-20 | NFR-03 | – | – | – | – | – | **offen** (Testperson) |
+
+**Gegenproben:** Service G-47 bis G-59 (TL-21) und Oberfläche G-60 bis G-71 (TL-25); jeder eingebaute Fehler wurde erkannt. Domäne und Speicher: G-01 bis G-46 aus Phase 4.
