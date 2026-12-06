@@ -27,15 +27,7 @@
 
 ### US-01 – Turnier anlegen (EP-01)
 
-**User Story:** Als **Turnierleitung** möchte ich **ein Turnier mit einem Namen anlegen**, damit **ich die Turnierorganisation beginnen kann**.
-
-**Akzeptanzkriterien:**
-- **AK-01-01:** Bei Eingabe eines Turniernamens kann ein Turnier erstellt werden.
-- **AK-01-02:** Nach dem Anlegen ist der Turniername in der Anwendung sichtbar.
-- **AK-01-03:** Eine Eingabe ohne Turniernamen wird nicht als gültiges Turnier übernommen.
-- **AK-01-04:** Ist bereits ein Turnier gespeichert, wird vor dem Ersetzen ausdrücklich gefragt; Abbrechen oder ein Speicherfehler lässt das alte Turnier unverändert (`REQ-01`, D-02).
-
-**Zielbezug:** Z1.1 · **Quelle/Begründung:** Projektkonzept; INT-02 B1
+**Zusammengeführt am 06.12.2026:** User Story, Anforderung und die Akzeptanzkriterien **AK-01-01 bis AK-01-04** stehen jetzt an einer Stelle in [`anforderungen.md` → REQ-01](anforderungen.md#req-01--turnier-anlegen-zusammengeführt-mit-us-01-und-akzeptanzkriterien). Grund: Der Professor hat die doppelte Beschreibung von „Turnier anlegen“ in beiden Dokumenten bemängelt. Kein Inhalt und keine ID ist entfallen.
 
 ### US-02 – Mannschaften verwalten (EP-01)
 
