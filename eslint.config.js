@@ -23,4 +23,11 @@ export default [
       globals: globals.node,
     },
   },
+  {
+    // Browser-Systemtest (#35): läuft in Node.js, die Prüfschritte in page.evaluate im Browser.
+    files: ['tests/system/**/*.mjs'],
+    languageOptions: {
+      globals: { ...globals.node, ...globals.browser },
+    },
+  },
 ];
