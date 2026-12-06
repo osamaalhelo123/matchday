@@ -43,7 +43,8 @@ src/
   storage/                 LocalStorageAdapter (Repository für localStorage)
 tests/
   unit/                    Unit-Tests je Modul (node:test)
-  integration/             Domäne + Speicher zusammen
+  integration/             Mehrere Module zusammen (Service, Domäne, Speicher)
+  system/                  Browser-Systemtest mit Playwright (nicht Teil von npm test)
 ```
 
 ## Anwendung lokal starten
@@ -83,7 +84,7 @@ Alle Daten bleiben nach dem Neuladen der Seite erhalten, solange derselbe Browse
 | Traceability-Matrix | [`docs/traceability.md`](docs/traceability.md) |
 | KI-Nutzung | [`docs/ki-nutzung.md`](docs/ki-nutzung.md) |
 | Versionshistorie | [`CHANGELOG.md`](CHANGELOG.md) |
-| Tests und Testprotokoll | [`tests/`](tests/) und [`docs/testing/testprotokoll.md`](docs/testing/testprotokoll.md) |
+| Tests, Testkonzept und Testprotokoll | [`tests/`](tests/), [`docs/testing/testkonzept.md`](docs/testing/testkonzept.md) und [`docs/testing/testprotokoll.md`](docs/testing/testprotokoll.md) |
 
 ## Entwicklungsstand und Meilensteine
 
