@@ -26,7 +26,7 @@
 - D-05 und #25 am 03.12.2026 von Claude und vom Projektverantwortlichen unter Windows geprüft: jeweils 86 von 86 Tests bestanden; `npm run lint` ohne Fehler (TL-11, TL-12).
 - #26 am 03.12.2026 von Claude und vom Projektverantwortlichen unter Windows geprüft: jeweils 114 von 114 Tests bestanden; `npm run lint` ohne Fehler; manuelle Tabellenausgabe mit Rang `1, 2, 2, 4` wie erwartet (TL-13, TL-14).
 - #27: 157 von 157 Tests bei Claude und beim Projektverantwortlichen unter Windows bestanden, Lint ohne Fehler; Probe mit echtem Browser-Speicher bei beiden erfolgreich (TL-15 bis TL-17).
-- #49 und Oberfläche: 191 von 191 Tests und kompletter Browserablauf in Chromium bei Claude (TL-18, TL-19); Lauf beim Projektverantwortlichen steht noch aus.
+- #49 und Oberfläche: 191 von 191 Tests und kompletter Browserablauf bei Claude (TL-18, TL-19) und beim Projektverantwortlichen unter Windows (TL-20).
 
 ## [v0.2] – 2026-12-02
 
