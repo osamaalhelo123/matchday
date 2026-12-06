@@ -31,7 +31,7 @@
 | TL-14 | 03.12.2026 | U-W | `38d9dc5` (nach `git pull --ff-only origin phase-4-implementierung`) | `npm test`, `npm run lint`; zusätzlich manuelle Tabellenausgabe mit `console.table` in PowerShell (Rot 2:1 gegen Gelb, Blau 1:1 gegen Gruen) | 114 von 114 bestanden, 0 fehlgeschlagen; Lint ohne Fehler. Tabelle wie erwartet: Rot Platz 1 (3 Punkte), Blau und Gruen gemeinsam Platz 2 (je 1 Punkt, Blau alphabetisch zuerst), Gelb Platz 4 (0 Punkte) | #26 |
 | TL-15 | 03.12.2026 | U-C | `7666782` | `npm test`; Gegenproben G-34 bis G-46; Lint ersatzweise mit lokaler ESLint 10.1.0 | 157 von 157 bestanden (davon 3 Integrationstests); jede Gegenprobe erkannt; keine Lint-Befunde | #27 |
 | TL-16 | 03.12.2026 | U-C, zusätzlich Chromium (Playwright, ohne Bildschirm) | `7666782` | `src/` über einen einfachen lokalen Server geladen; Adapter mit dem **echten** `localStorage`: Turnier speichern, Seite neu laden, laden; beschädigtes JSON; frisches Browserprofil | Leeres Profil → `null`; nach Neuladen identisches Turnier; beschädigte Daten → `SpeicherFehler` `DATEN_UNLESBAR`, Rohdaten unverändert; anderes Profil → `null`; keine Seitenfehler | #27 |
-| TL-17 | – | U-W | `7666782` oder neuer | `npm test`, `npm run lint`, Browserprobe in der Konsole | **Ausstehend** | #27 |
+| TL-17 | 03.12.2026 | U-W | `1529c0f` | `npm test`, `npm run lint`; Browserprobe in der Entwicklerkonsole mit dem echten `localStorage` (`npm run dev`) | 157 von 157 bestanden, 0 Fehler; Lint ohne Fehler. Turnier „Freitagscup“ mit Mannschaft „Team Rot“ gespeichert, nach Neuladen wieder geladen, danach Speicher bereinigt | #27 |
 
 ## 3. Gegenproben (absichtlich eingebaute Fehler)
 
