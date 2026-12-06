@@ -1,6 +1,6 @@
 # Nichtfunktionale Anforderungen und Randbedingungen – MatchDay
 
-**Stand:** 24.11.2026 · **Status:** korrigierter Entwurf nach Professorengespräch vom 20.11.2026; vor Übernahme selbst prüfen
+**Stand:** 06.12.2026 · **Status:** korrigiert nach Professorengesprächen vom 20.11.2026 und (Rückmeldung zu NFR-03 und zur Einordnung von Kompatibilität) Anfang Dezember 2026
 
 ## 1. Einordnung nach Rückmeldung von Prof. Petersen
 
@@ -8,13 +8,19 @@ Funktionale Anforderungen beschreiben **Systemverhalten / Funktionen**. Qualitä
 
 ## 2. Messbare Qualitätsanforderungen
 
-| ID | Qualitätsaspekt | Qualitätsanforderung | Späterer Nachweis |
-|---|---|---|---|
-| **NFR-01** | Browser-Kompatibilität | Die Desktop-Oberfläche ist im unterstützten Windows-Testaufbau bei 1366 × 768 px und 100 % Zoom in aktuellen stabilen Versionen von Chrome und Edge ohne verdeckte Pflichtaktionen bedienbar. | Vollständigen Durchlauf mit 4 Teams in beiden Browsern prüfen. |
-| **NFR-02** | Reaktionszeit | Bei 8 Teams und höchstens 28 Ligaspielen werden Ergebnisänderung und aktualisierte Tabelle jeweils spätestens 2 Sekunden nach Bestätigung sichtbar. | Bei 8 Teams fünf Änderungen messen; zusätzlich vollständigen Ligaablauf auf Korrektheit testen. |
-| **NFR-03** | Bedienbarkeit | Nach kurzer Einführung kann eine Turnierleitung einen bekannten Endstand eines vorhandenen Spiels innerhalb von 60 Sekunden eintragen und speichern. | Drei Testeingaben mit Stoppuhr; jede höchstens 60 Sekunden. |
+Einordnung nach den acht Qualitätsmerkmalen der ISO/IEC 25010 (Architekturfolien, Tabellen 6 bis 10).
 
-**Wichtig:** Die 2 Sekunden, 60 Sekunden sowie Browser- und Bildschirmvorgaben sind **Projekt-Testziele**, keine Zusicherung des Professors. Sie gelten vorbehaltlich des Requirements-Reviews.
+| ID | Qualitätsmerkmal (ISO/IEC 25010) | Qualitätsanforderung (messbar) | Messverfahren und Sollwert |
+|---|---|---|---|
+| **NFR-01** | **Portabilität** – Teilmerkmal Anpassbarkeit (Lauffähigkeit in den unterstützten Browserumgebungen) | MatchDay ist unter Windows in **Google Chrome** und **Microsoft Edge** (jeweils die zum Testzeitpunkt aktuelle stabile Version; Versionsnummer wird im Testprotokoll festgehalten) bei einem Browserfenster von **1366 × 768 px** und **100 % Zoom** vollständig bedienbar: Jede Pflichtaktion (Turnier anlegen, Mannschaft hinzufügen/umbenennen/entfernen, Spielplan erstellen, Endstand speichern/korrigieren, Tabelle ansehen) ist ohne horizontales Scrollen erreichbar und auslösbar. | Kompletter Turnierablauf mit 4 Mannschaften in **beiden** Browsern. Sollwert: **alle** Pflichtaktionen erfolgreich, **0** nicht erreichbare Bedienelemente. |
+| **NFR-02** | **Effizienz** – Teilmerkmal Zeitverhalten | Bei 8 Mannschaften und 28 Ligaspielen sind ein gespeicherter oder korrigierter Endstand und die neu berechnete Tabelle **spätestens 2 Sekunden** nach dem Klick auf „Speichern“ sichtbar. | **5** Ergebnisänderungen messen (Stoppuhr bzw. Browser-Entwicklerwerkzeuge), gemessen vom Klick auf „Speichern“ bis zur sichtbaren Aktualisierung von Ergebnis und Tabelle. Sollwert: **5 von 5** Messungen ≤ 2 s. |
+| **NFR-03** | **Usability** – Teilmerkmal Erlernbarkeit/Bedienbarkeit | Eine Testperson, die MatchDay nicht mitentwickelt hat, kann nach einer Einweisung von **höchstens 5 Minuten** den ihr genannten Endstand eines vorhandenen Spiels in **höchstens 60 Sekunden** eintragen und speichern. | **3** Eingaben mit Stoppuhr, gemessen von der Nennung des Endstands bis zur sichtbaren Bestätigung in der App. Sollwert: **3 von 3** Eingaben ≤ 60 s. |
+
+**Warum NFR-01 nicht mehr „Kompatibilität“ heißt:** Kompatibilität bedeutet nach ISO/IEC 25010 (Folien, Tabelle 6 und 7) *Koexistenz* und *Interoperabilität*, also das Zusammenarbeiten mit anderen Systemen. MatchDay tauscht keine Daten mit anderen Systemen aus. NFR-01 beschreibt dagegen, dass die Anwendung in festgelegten Browserumgebungen läuft, und gehört deshalb zur **Portabilität (Anpassbarkeit)**. Inhalt und ID bleiben gleich; nur Einordnung und Messbarkeit wurden präzisiert.
+
+**Unklare Begriffe ersetzt (06.12.2026):** „nach kurzer Einführung“ (NFR-03) → Einweisung von höchstens 5 Minuten; „aktuelle Versionen“ und „ohne verdeckte Pflichtaktionen“ (NFR-01) → festgehaltene Versionsnummer, Liste der Pflichtaktionen, kein horizontales Scrollen; „nach Bestätigung“ (NFR-02) → Messung ab Klick auf „Speichern“.
+
+**Wichtig:** Die 2 Sekunden, 60 Sekunden, 5 Minuten sowie Browser- und Bildschirmvorgaben sind **Projekt-Testziele**, keine Vorgaben des Professors.
 
 ## 3. Funktionale Inhalte, die aus der bisherigen NFR-Tabelle herausgenommen wurden
 

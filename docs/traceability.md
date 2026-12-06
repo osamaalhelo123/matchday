@@ -79,7 +79,7 @@ Die übergeordneten Architekturartefakte sind [Architekturstil](architecture/arc
 
 | Anforderung | Architekturentscheidung(en) | Qualitätsszenario | Geplanter Test aus Abschnitt 3 | Stand |
 |---|---|---|---|---|
-| **NFR-01** Browser-Kompatibilität | ADR-01, ADR-03 | [QS-01](architecture/qualitaetsszenarien.md) | **TC-18**: Chrome / Edge, 4 Teams | Noch nicht ausgeführt |
+| **NFR-01** Portabilität (Chrome/Edge) | ADR-01, ADR-03 | [QS-01](architecture/qualitaetsszenarien.md) | **TC-18**: Chrome / Edge, 4 Teams | Noch nicht ausgeführt |
 | **NFR-02** Reaktionszeit | ADR-01, ADR-02 | [QS-02](architecture/qualitaetsszenarien.md) | **TC-19**: 8 Teams, 5 Änderungen, ≤ 2 s | Noch nicht ausgeführt |
 | **NFR-03** Bedienbarkeit | ADR-01, ADR-03 | [QS-03](architecture/qualitaetsszenarien.md) | **TC-20**: 3 Endstände, je ≤ 60 s | Noch nicht ausgeführt |
 
