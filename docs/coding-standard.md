@@ -31,8 +31,8 @@ src/
   index.html        Startseite
   styles.css        Gestaltung (Farbwerte aus dem UI-Entwurf)
   main.js           Startmodul: verbindet später die Schichten
-  ui/               Oberfläche (ab #28)
-  app/              Anwendungssteuerung / TurnierService (geplant)
+  ui/               Oberfläche: Turnier-, Spielplan-, Tabellenansicht (#28–#30)
+  app/              Anwendungssteuerung / TurnierService (#49)
   domain/           Fachlogik und Validierung (ab #24)
   storage/          Speicheradapter für localStorage (ab #27)
 tests/

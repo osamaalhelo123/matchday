@@ -9,19 +9,24 @@
 - Tabellenrechner (#26): `src/domain/tabellen-rechner.js` berechnet SP, S, U, N, T, GT, TD und PKT aus den gewerteten Spielen, sortiert nach Punkten, Tordifferenz und Toren und vergibt bei vollständigem Gleichstand denselben Rang (1, 1, 3) mit alphabetischer Anzeige (D-01); Unit-Tests.
 - Lokale Datenspeicherung (#27): `src/storage/local-storage-adapter.js` speichert genau ein Turnier unter `matchday.turnier.v1` im Format `{ schemaVersion: 1, turnier }` und lädt es wieder; Strukturprüfung nach `datenmodell.md` §4, `SpeicherFehler` mit verständlichen Meldungen, beschädigte Daten werden nie still überschrieben; Unit-Tests und erster Integrationstest.
 - Entscheidung D-05 (03.12.2026, #49): höchstens 8 Mannschaften; die neunte wird bereits beim Hinzufügen abgelehnt (`pruefePlatzFuerMannschaft`).
+- TurnierService (#49): `src/app/turnier-service.js` koordiniert Domäne und Speicher, Ersetzen nur mit Bestätigung, Teamsperre, Speicherfehler ohne falschen Erfolg, fachliche Prüfung geladener Daten; IDs `turnier-001`, `team-1` …
+- Oberfläche (#28–#30): Turnier und Mannschaften, Spielplan und Ergebnisse, Ligatabelle im Design A (`src/ui/`, `src/main.js`, `src/index.html`, `src/styles.css`).
+- README mit Projektstruktur und Bedienungsanleitung; Code-Traceability in `docs/traceability.md` §9 (#31).
 - Testprotokoll `docs/testing/testprotokoll.md` mit allen tatsächlich ausgeführten Testläufen und Gegenproben.
 
 ### Geändert
+- Rückmeldung Prof. Petersen (06.12.2026): Komponentendiagramm mit TurnierService und getrennten Oberflächen-Komponenten; NFRs messbar formuliert und NFR-01 als Portabilität statt Kompatibilität eingeordnet; „Turnier anlegen“ (US-01, REQ-01, Akzeptanzkriterien) an einer Stelle zusammengeführt; Alternativabläufe der Use Cases mit Schrittbezug.
 - Coding-Standard mit der tatsächlichen Konfiguration abgeglichen und am 03.12.2026 angenommen.
 - README: Startanleitung nach erfolgreichem lokalem Test aktualisiert.
 
 ### Stand und Einschränkungen
-- Noch keine Oberfläche und keine Anwendungssteuerung implementiert; Spielplan, Tabelle und Speicherung existieren bisher nur als Module ohne Bedienung.
+- MVP-Umfang auf dem Arbeitsbranch implementiert; systematische System- und Akzeptanztests (Phase 5) stehen aus.
 - Projektgerüst am 03.12.2026 vom Projektverantwortlichen unter Windows geprüft (`npm install`, `npm run dev`, `npm test`, `npm run lint` erfolgreich).
 - Unit-Tests zu #24 am 03.12.2026 von Claude und vom Projektverantwortlichen unter Windows ausgeführt: jeweils 54 von 54 bestanden; `npm run lint` ohne Fehler (siehe `docs/testing/testprotokoll.md`).
 - D-05 und #25 am 03.12.2026 von Claude und vom Projektverantwortlichen unter Windows geprüft: jeweils 86 von 86 Tests bestanden; `npm run lint` ohne Fehler (TL-11, TL-12).
 - #26 am 03.12.2026 von Claude und vom Projektverantwortlichen unter Windows geprüft: jeweils 114 von 114 Tests bestanden; `npm run lint` ohne Fehler; manuelle Tabellenausgabe mit Rang `1, 2, 2, 4` wie erwartet (TL-13, TL-14).
 - #27: 157 von 157 Tests bei Claude und beim Projektverantwortlichen unter Windows bestanden, Lint ohne Fehler; Probe mit echtem Browser-Speicher bei beiden erfolgreich (TL-15 bis TL-17).
+- #49 und Oberfläche: 191 von 191 Tests und kompletter Browserablauf in Chromium bei Claude (TL-18, TL-19); Lauf beim Projektverantwortlichen steht noch aus.
 
 ## [v0.2] – 2026-12-02
 
