@@ -49,7 +49,9 @@ function serviceMit(...namen) {
 
 describe('Start und Zustand (REQ-14, UC-07)', () => {
   test('ohne gespeichertes Turnier: kein Turnier, leere Tabelle, kein Ladefehler', () => {
-    assert.deepEqual(new TurnierService(repository()).zustandLesen(), { turnier: null, tabelle: [], ladefehler: null });
+    assert.deepEqual(new TurnierService(repository()).zustandLesen(), {
+      turnier: null, tabelle: [], ladefehler: null, regeln: { minTeams: 4, maxTeams: 8 },
+    });
   });
 
   test('ein gespeichertes Turnier wird beim Start geladen', () => {
@@ -83,6 +85,11 @@ describe('Turnier anlegen und ersetzen (REQ-01, D-02, TC-01)', () => {
 
   test('leerer Name wird abgewiesen', () => {
     assert.throws(() => new TurnierService(repository()).turnierAnlegen('   '), fehler(FEHLER_CODE.TURNIERNAME_LEER));
+  });
+
+  test('leerer Name bei vorhandenem Turnier: erst die Namensmeldung, keine Ersetzen-Frage', () => {
+    const { service } = serviceMit('Team Rot');
+    assert.throws(() => service.turnierAnlegen('  '), fehler(FEHLER_CODE.TURNIERNAME_LEER));
   });
 
   test('„Hallencup“ ohne Bestätigung: Meldung, „Freitagscup“ bleibt im Service und im Speicher', () => {

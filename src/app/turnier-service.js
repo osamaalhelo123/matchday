@@ -10,7 +10,7 @@
  * speichern → erst nach erfolgreichem Speichern übernehmen. Schlägt etwas fehl, bleibt der
  * bisherige Zustand unverändert und der Fehler wird an die Oberfläche weitergegeben.
  */
-import { MAX_TEAMS, TURNIER_STATUS } from '../domain/konstanten.js';
+import { MAX_TEAMS, MIN_TEAMS, TURNIER_STATUS } from '../domain/konstanten.js';
 import { FEHLER_CODE, ValidierungsFehler } from '../domain/validierungs-fehler.js';
 import {
   pruefeTeamAenderung,
@@ -28,6 +28,8 @@ import { SPEICHER_FEHLER_CODE, SpeicherFehler } from '../storage/speicher-fehler
  * @property {import('../domain/fachobjekte.js').Turnier|null} turnier Kopie des aktuellen Turniers oder `null`.
  * @property {import('../domain/tabellen-rechner.js').TabellenZeile[]} tabelle Aus den Spielen neu berechnet.
  * @property {{code: string, message: string}|null} ladefehler Fehler beim Laden der gespeicherten Daten.
+ * @property {{minTeams: number, maxTeams: number}} regeln Grenzen für die Anzeige, damit die Oberfläche
+ *   die Fachregel nicht selbst kennen muss.
  */
 
 export class TurnierService {
@@ -62,18 +64,21 @@ export class TurnierService {
       ladefehler: this.#ladefehler
         ? { code: this.#ladefehler.code, message: this.#ladefehler.message }
         : null,
+      regeln: { minTeams: MIN_TEAMS, maxTeams: MAX_TEAMS },
     };
   }
 
   /**
-   * Legt ein neues Turnier an (REQ-01, D-02). Ein vorhandenes Turnier – auch ein beschädigter
-   * gespeicherter Stand – wird nur ersetzt, wenn `ersatzBestaetigt` ausdrücklich `true` ist.
+   * Legt ein neues Turnier an (REQ-01, D-02). Zuerst wird der Name geprüft, danach das Ersetzen:
+   * Ein vorhandenes Turnier – auch ein beschädigter gespeicherter Stand – wird nur ersetzt,
+   * wenn `ersatzBestaetigt` ausdrücklich `true` ist.
    *
    * @param {unknown} name Turniername.
    * @param {boolean} [ersatzBestaetigt=false] Hat die Turnierleitung das Ersetzen bestätigt?
    * @returns {Zustand}
    */
   turnierAnlegen(name, ersatzBestaetigt = false) {
+    const neuesTurnier = erstelleTurnier(naechsteTurnierId(this.#turnier), name);
     const ersetztVorhandenes = this.#turnier !== null || this.#ladefehler !== null;
     if (ersetztVorhandenes && ersatzBestaetigt !== true) {
       throw new ValidierungsFehler(
@@ -81,7 +86,7 @@ export class TurnierService {
         'Es ist bereits ein Turnier gespeichert. Ein neues Turnier ersetzt es – bitte bestätige das Ersetzen.',
       );
     }
-    return this.#uebernehmen(erstelleTurnier(naechsteTurnierId(this.#turnier), name));
+    return this.#uebernehmen(neuesTurnier);
   }
 
   /**

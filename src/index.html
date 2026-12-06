@@ -3,15 +3,67 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MatchDay</title>
+    <title>MatchDay – lokaler Fußball-Turniermanager</title>
     <link rel="stylesheet" href="./styles.css" />
     <script type="module" src="./main.js"></script>
   </head>
   <body>
+    <header class="kopfzeile">
+      <a class="logo" href="#uebersicht" aria-label="MatchDay – zur Übersicht">
+        <svg class="logo-ball" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5" />
+          <path d="M16 9.5l5.2 3.8-2 6.1h-6.4l-2-6.1z" fill="currentColor" />
+          <path d="M16 2v7.5M21.2 13.3l7-2.4M19.2 19.4l4.4 6M12.8 19.4l-4.4 6M10.8 13.3l-7-2.4" stroke="currentColor" stroke-width="2" />
+        </svg>
+        <span>Match<span class="logo-akzent">Day</span></span>
+      </a>
+      <nav class="navigation" aria-label="Bereiche">
+        <a href="#uebersicht">Übersicht</a>
+        <a href="#turnier">Turnier</a>
+        <a href="#spielplan">Spielplan &amp; Ergebnisse</a>
+        <a href="#tabelle">Ligatabelle</a>
+      </nav>
+      <button id="aktion-turnier-erstellen" class="knopf knopf-primaer" type="button">+ Turnier erstellen</button>
+    </header>
+
     <main class="seite">
-      <h1 class="titel">MatchDay</h1>
-      <p>Projektgerüst der lokalen Liga-App. Die Turnierfunktionen folgen in den nächsten Schritten.</p>
-      <p id="modul-status" class="status">JavaScript-Module werden geladen …</p>
+      <section id="uebersicht" class="titelbereich">
+        <h1>Dein lokaler Fußball-Turniermanager</h1>
+        <p id="aktuelles-turnier" class="untertitel">MatchDay wird geladen …</p>
+        <p id="modul-status" class="status">JavaScript-Module werden geladen …</p>
+      </section>
+
+      <div class="raster">
+        <section id="turnier" class="karte" aria-labelledby="turnier-titel">
+          <h2 id="turnier-titel">Turnier</h2>
+          <p class="meldung" data-meldung role="status" aria-live="polite" hidden></p>
+          <div data-inhalt></div>
+        </section>
+
+        <section id="spielplan" class="karte" aria-labelledby="spielplan-titel">
+          <div class="karte-kopf">
+            <h2 id="spielplan-titel">Spielplan &amp; Ergebnisse</h2>
+            <span class="info" data-info></span>
+          </div>
+          <div data-inhalt></div>
+        </section>
+
+        <section id="tabelle" class="karte karte-breit" aria-labelledby="tabelle-titel">
+          <h2 id="tabelle-titel">Ligatabelle</h2>
+          <div data-inhalt></div>
+        </section>
+      </div>
     </main>
+
+    <dialog id="ersatz-dialog" aria-labelledby="ersatz-titel">
+      <form method="dialog">
+        <h2 id="ersatz-titel">Vorhandenes Turnier ersetzen?</h2>
+        <p>Es ist bereits ein Turnier gespeichert. MatchDay speichert immer nur ein Turnier. Wenn du ersetzt, gehen das bisherige Turnier, seine Mannschaften, der Spielplan und alle Ergebnisse verloren.</p>
+        <div class="dialog-knoepfe">
+          <button class="knopf" value="abbrechen">Abbrechen</button>
+          <button class="knopf knopf-gefahr-voll" value="ersetzen">Ersetzen</button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>

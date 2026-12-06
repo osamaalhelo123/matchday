@@ -1,15 +1,19 @@
-/* Farbwerte aus docs/design/ui-entwurf.md §3 (Design A: dunkel mit grünem Akzent).
-   Weitere Gestaltung folgt mit der Oberfläche (#28–#30). */
+/* MatchDay – Gestaltung nach Design A (docs/design/ui-entwurf.md §3–§6):
+   dunkler Hintergrund, dunkle Karten, helle Texte, grüne Akzente (#3BF15B).
+   Keine externen Schriften oder Bilder (offline nutzbar, REQ-17). */
 :root {
   --farbe-hintergrund: #0b1012;
   --farbe-kopfzeile: #0f1718;
   --farbe-karte: #182123;
   --farbe-eingabe: #202b2d;
+  --farbe-rand: #2c3a3c;
   --farbe-primaer: #3bf15b;
   --farbe-primaer-text: #07110a;
   --farbe-text: #f5f7f6;
   --farbe-text-sekundaer: #b8c5c1;
   --farbe-fehler: #f87171;
+  --radius-karte: 14px;
+  --radius-klein: 8px;
   color-scheme: dark;
 }
 
@@ -22,20 +26,524 @@ body {
   background: var(--farbe-hintergrund);
   color: var(--farbe-text);
   font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.45;
 }
 
-.seite {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-}
-
-.titel {
-  margin-top: 0;
+a {
   color: var(--farbe-primaer);
+}
+
+:focus-visible {
+  outline: 3px solid var(--farbe-primaer);
+  outline-offset: 2px;
+}
+
+/* ---------- Kopfzeile ---------- */
+.kopfzeile {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.6rem 1.5rem;
+  background: var(--farbe-kopfzeile);
+  border-bottom: 1px solid var(--farbe-rand);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--farbe-text);
+  font-size: 1.4rem;
+  font-weight: 800;
+  font-style: italic;
+  text-decoration: none;
+}
+
+.logo-ball {
+  width: 30px;
+  height: 30px;
+  color: var(--farbe-primaer);
+}
+
+.logo-akzent {
+  color: var(--farbe-primaer);
+}
+
+.navigation {
+  display: flex;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.navigation a {
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-klein);
+  color: var(--farbe-text-sekundaer);
+  text-decoration: none;
+}
+
+.navigation a:hover {
+  color: var(--farbe-text);
+  background: var(--farbe-eingabe);
+}
+
+/* ---------- Seitenaufbau ---------- */
+.seite {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 2rem;
+}
+
+.titelbereich {
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-karte);
+  border: 1px solid var(--farbe-rand);
+  background:
+    linear-gradient(115deg, transparent 62%, rgb(59 241 91 / 18%) 62%, rgb(59 241 91 / 18%) 70%, transparent 70%),
+    linear-gradient(90deg, #121b1c, #0f2a17);
+}
+
+.titelbereich h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-style: italic;
+}
+
+.untertitel,
+.status {
+  margin: 0.3rem 0 0;
+  color: var(--farbe-text-sekundaer);
+}
+
+.raster {
+  display: grid;
+  grid-template-columns: minmax(320px, 400px) 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.karte {
+  background: var(--farbe-karte);
+  border: 1px solid var(--farbe-rand);
+  border-radius: var(--radius-karte);
+  padding: 1rem 1.25rem 1.25rem;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 35%);
+  scroll-margin-top: 4.5rem;
+  min-width: 0;
+}
+
+.karte-breit {
+  grid-column: 1 / -1;
+}
+
+.karte h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.karte h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+.karte-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.info {
+  color: var(--farbe-text-sekundaer);
+  font-size: 0.85rem;
+}
+
+.hinweis {
+  color: var(--farbe-text-sekundaer);
+  font-size: 0.9rem;
+}
+
+.beschriftung {
+  margin: 0;
+  color: var(--farbe-text-sekundaer);
+  font-size: 0.8rem;
+}
+
+/* ---------- Formulare und Knöpfe ---------- */
+.formular {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+
+label {
+  color: var(--farbe-text-sekundaer);
+  font-size: 0.85rem;
+}
+
+.zeile {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--farbe-rand);
+  border-radius: var(--radius-klein);
+  background: var(--farbe-eingabe);
+  color: var(--farbe-text);
+  font: inherit;
+}
+
+input:disabled {
+  opacity: 0.5;
+}
+
+.knopf {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--farbe-rand);
+  border-radius: var(--radius-klein);
+  background: var(--farbe-eingabe);
+  color: var(--farbe-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.knopf:hover:not(:disabled) {
+  border-color: var(--farbe-primaer);
+}
+
+.knopf:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.knopf-primaer {
+  background: var(--farbe-primaer);
+  border-color: var(--farbe-primaer);
+  color: var(--farbe-primaer-text);
+}
+
+.knopf-umriss {
+  background: transparent;
+  border-color: var(--farbe-primaer);
+  color: var(--farbe-primaer);
+}
+
+.knopf-klein {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+.knopf-gefahr {
+  color: var(--farbe-fehler);
+}
+
+.knopf-gefahr-voll {
+  background: var(--farbe-fehler);
+  border-color: var(--farbe-fehler);
+  color: #1a0505;
+}
+
+.knopf-breit {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.7rem;
+}
+
+/* ---------- Meldungen ---------- */
+.meldung {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-klein);
+  border-left: 4px solid var(--farbe-fehler);
+  background: rgb(248 113 113 / 12%);
+}
+
+.meldung[data-art="fehler"]::before {
+  content: "Fehler: ";
+  font-weight: 700;
+}
+
+.meldung[data-art="erfolg"] {
+  border-left-color: var(--farbe-primaer);
+  background: rgb(59 241 91 / 10%);
+}
+
+.meldung[data-art="erfolg"]::before {
+  content: "✓ ";
+  color: var(--farbe-primaer);
+}
+
+.meldung[data-art="hinweis"] {
+  border-left-color: var(--farbe-text-sekundaer);
+  background: var(--farbe-eingabe);
+}
+
+.meldung-zeile {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+}
+
+.warnung {
+  margin-bottom: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--farbe-fehler);
+  border-radius: var(--radius-klein);
+}
+
+/* ---------- Turnier und Mannschaften ---------- */
+.turnier-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.turnier-name {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.abzeichen {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--farbe-primaer);
+  color: var(--farbe-primaer);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.teamliste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.team {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--radius-klein);
+  background: var(--farbe-eingabe);
+}
+
+.team > form {
+  flex: 1;
+}
+
+.team-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.team-aktionen {
+  display: flex;
+  gap: 0.35rem;
+}
+
+/* ---------- Spielplan und Ergebnisse ---------- */
+.reiter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.reiter-knopf {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--farbe-rand);
+  border-radius: var(--radius-klein);
+  background: var(--farbe-eingabe);
+  color: var(--farbe-text-sekundaer);
+  font: inherit;
+  cursor: pointer;
+}
+
+.reiter-knopf[aria-pressed="true"] {
+  background: var(--farbe-primaer);
+  border-color: var(--farbe-primaer);
+  color: var(--farbe-primaer-text);
+  font-weight: 700;
+}
+
+.spielliste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.spiel {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--farbe-rand);
+  border-radius: var(--radius-klein);
+}
+
+.spiel-formular {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 9.5rem auto;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.mannschaft {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.mannschaft-heim {
+  text-align: right;
+}
+
+.tore {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+}
+
+.torfeld {
+  width: 3.2rem;
+  flex: none;
+  text-align: center;
+  font-weight: 700;
 }
 
 .status {
   color: var(--farbe-text-sekundaer);
+  font-size: 0.85rem;
+}
+
+.status-gewertet {
+  color: var(--farbe-primaer);
+}
+
+/* ---------- Ligatabelle ---------- */
+.tabelle-rahmen {
+  overflow-x: auto;
+}
+
+.ligatabelle {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.ligatabelle th,
+.ligatabelle td {
+  padding: 0.45rem 0.6rem;
+  text-align: center;
+  border-bottom: 1px solid var(--farbe-rand);
+}
+
+.ligatabelle thead th {
+  color: var(--farbe-text-sekundaer);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.ligatabelle tbody th {
+  text-align: left;
+  font-weight: 600;
+}
+
+.ligatabelle abbr {
+  text-decoration: none;
+}
+
+.rang {
+  display: inline-block;
+  min-width: 1.8rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 6px;
+  background: var(--farbe-eingabe);
+  font-weight: 700;
+}
+
+.spitze .rang {
+  background: var(--farbe-primaer);
+  color: var(--farbe-primaer-text);
+}
+
+.punkte {
+  display: inline-block;
+  min-width: 2rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 6px;
+  background: rgb(59 241 91 / 18%);
+  color: var(--farbe-primaer);
+  font-weight: 800;
+}
+
+.unsichtbar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- Dialog ---------- */
+dialog {
+  max-width: 30rem;
+  border: 1px solid var(--farbe-rand);
+  border-radius: var(--radius-karte);
+  background: var(--farbe-karte);
+  color: var(--farbe-text);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+
+.dialog-knoepfe {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* ---------- Schmale Bildschirme (ui-entwurf.md §4) ---------- */
+@media (max-width: 900px) {
+  .raster {
+    grid-template-columns: 1fr;
+  }
+
+  .kopfzeile {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .navigation {
+    order: 3;
+    flex-basis: 100%;
+    overflow-x: auto;
+  }
+
+  .spiel-formular {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .spiel-formular .status,
+  .spiel-formular .knopf {
+    grid-column: span 3;
+  }
 }
