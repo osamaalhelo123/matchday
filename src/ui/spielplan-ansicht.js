@@ -38,7 +38,10 @@ export function erstelleSpielplanAnsicht({ wurzel, service, beiAenderung }) {
     return erzeuge('li', { klasse: 'spiel', attribute: { 'data-spiel-id': spiel.id } }, [
       erzeuge('form', {
         klasse: 'spiel-formular',
-        attribute: { 'aria-label': `Ergebnis ${heimName} gegen ${gastName}` },
+        // novalidate: Die eingebaute Browser-Prüfung (min/step) würde −1 oder 1,5 schon vor dem
+        // Absenden mit einer kurzen Blase blockieren. So prüft immer die App und zeigt die feste
+        // Meldung am Spiel (REQ-08, UC-10, Befund F-01).
+        attribute: { 'aria-label': `Ergebnis ${heimName} gegen ${gastName}`, novalidate: true },
         bei: {
           submit: (ereignis) => {
             ereignis.preventDefault();
