@@ -168,7 +168,7 @@ Seit Phase 5 kommen der Integrationstest `tests/integration/turnier-ablauf.test.
 
 ## 10. Teststatus je Testfall (Stand 07.12.2026, Phase 5, Issues #32 bis #36)
 
-**Leseregel:** Die erwarteten Ergebnisse stehen im [Testkonzept](testing/testkonzept.md) §6, die Läufe im [Testprotokoll](testing/testprotokoll.md). „BST“ = automatisierter Browser-Systemtest. Die Spalte U-W nennt nur, was der Projektverantwortliche beim manuellen Gesamtablauf TL-20 (06.12., Stand `d81a82f`) und bei TL-27 bis TL-29 (07.12.) **ausdrücklich** gemeldet hat. Unit- und Integrationstests liefen in U-W am 07.12. auf dem Stand `30061ff` mit 199 von 199 bestanden, ESLint fehlerfrei (TL-26). Der BST lief nur in U-C. Welche Akzeptanzkriterien damit erfüllt sind, steht in [`testing/akzeptanztests.md`](testing/akzeptanztests.md).
+**Leseregel:** Die erwarteten Ergebnisse stehen im [Testkonzept](testing/testkonzept.md) §6, die Läufe im [Testprotokoll](testing/testprotokoll.md). „BST“ = automatisierter Browser-Systemtest. Die Spalte U-W nennt nur, was der Projektverantwortliche beim manuellen Gesamtablauf TL-20 (06.12., Stand `d81a82f`) und bei TL-27 bis TL-29 sowie TL-32 (07.12.) **ausdrücklich** gemeldet hat. Unit- und Integrationstests liefen in U-W am 07.12. auf dem Stand `30061ff` mit 199 von 199 bestanden, ESLint fehlerfrei (TL-26). Der BST lief nur in U-C. Welche Akzeptanzkriterien damit erfüllt sind, steht in [`testing/akzeptanztests.md`](testing/akzeptanztests.md).
 
 | TC | Anforderung | Unit | Integration | System (BST) | U-C (Claude) | U-W (TL-20, manuell) | Status |
 |---|---|---|---|---|---|---|---|
@@ -189,8 +189,8 @@ Seit Phase 5 kommen der Integrationstest `tests/integration/turnier-ablauf.test.
 | TC-15 | REQ-15 | `domaenen-validierung.test.js`, `turnier-service.test.js` | `turnier-ablauf.test.js` | TC-15 | bestanden (TL-22, TL-24) | – | **bestanden** |
 | TC-16 | REQ-16 | – | – | TC-16 | bestanden (TL-24) | Navigation geprüft | **bestanden** |
 | TC-17 | REQ-17 | `projekt-konfiguration.test.js` | `turnier-ablauf.test.js` (ein Schlüssel, lokal) | TC-17, „Gesamt“ | bestanden (TL-22, TL-24) | – | **bestanden** |
-| TC-18 | NFR-01 | – | – | TC-18 (nur Chromium) | Chromium unter Linux bei 1366 × 768 bestanden (TL-24) | Edge bei 1366 × 768: Navigation, Ergebnisänderung, Tabelle, Neuladen erfolgreich, mit 5 statt 4 Mannschaften (TL-28, Abweichung A-01) | **teilweise:** noch nicht nachgewiesen sind Chrome unter Windows, Umbenennen/Entfernen in Edge und die Edge-Version |
+| TC-18 | NFR-01 | – | – | TC-18 (nur Chromium) | Chromium unter Linux bei 1366 × 768 bestanden (TL-24) | Windows 11, Edge 158.0.4370.61 bei 1366 × 768 mit 5 statt 4 Mannschaften (A-01) und Chrome 158.0.8127.108: Umbenennen/Entfernen, Navigation, Ergebnisse, Tabelle, Neuladen erfolgreich (TL-28, TL-32) | **teilweise:** nicht belegt sind die Fenstergröße 1366 × 768 in Chrome und 100 % Zoom in beiden Browsern |
 | TC-19 | NFR-02 | `tabellen-rechner.test.js` (Berechnung) | – | TC-19 | bestanden, Maximum 3 ms bei 28 Ergebnissen (TL-24) | – | **bestanden** |
-| TC-20 | NFR-03 | – | – | – | – | Testperson ohne MatchDay-Erfahrung: 29 s, 19 s, 16 s (TL-29) | **bestanden** (3 von 3 ≤ 60 s; Dauer der Einweisung nicht protokolliert) |
+| TC-20 | NFR-03 | – | – | – | – | Testperson ohne MatchDay-Erfahrung: 29 s, 19 s, 16 s (TL-29) | **bestanden** (3 von 3 ≤ 60 s); Einweisungsdauer nicht separat gemessen, Vorbedingung ≤ 5 min daher nicht belegt |
 
 **Gegenproben:** Service G-47 bis G-59 (TL-21) und Oberfläche G-60 bis G-71 (TL-25); jeder eingebaute Fehler wurde erkannt. Domäne und Speicher: G-01 bis G-46 aus Phase 4.

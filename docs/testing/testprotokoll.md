@@ -43,11 +43,14 @@
 | TL-26 | 07.12.2026 | U-W | `30061ff` | `npm test`, `npm run lint` | 199 von 199 bestanden; ESLint fehlerfrei | #33, #34, #35 |
 | TL-27 | 07.12.2026 | U-W (Browser nicht angegeben) | `30061ff`¹ | Nachprüfung Befund F-01: Toreingabe `-1` und `1,5` mit „Speichern“ | Beide Eingaben abgelehnt; die Fehlermeldung erscheint direkt am Spiel | #29, #35 |
 | TL-28 | 07.12.2026 | U-W, Microsoft Edge bei 1366 × 768 | `30061ff`¹ | TC-18 (NFR-01) in Edge, Ablauf mit **5** Mannschaften statt der vorgegebenen 4 (Abweichung A-01, §5) | Erfolgreich: Navigation, Ergebnisänderung, Tabelle, Neuladen. Nicht protokolliert: Edge-Version, Zoomstufe, Umbenennen und Entfernen von Mannschaften | #35 |
-| TL-29 | 07.12.2026 | U-W, Testperson ohne vorherige MatchDay-Erfahrung | `30061ff`¹ | TC-20 (NFR-03): drei Ergebniseingaben mit Stoppuhr | 29 s, 19 s, 16 s – **3 von 3** unter dem Grenzwert von 60 s; die Bedienung wurde mit jedem Versuch schneller. Nicht protokolliert: Dauer der Einweisung, Browser | #35 |
+| TL-29 | 07.12.2026 | U-W, Testperson ohne vorherige MatchDay-Erfahrung | `30061ff`¹ | TC-20 (NFR-03): drei Ergebniseingaben mit Stoppuhr | 29 s, 19 s, 16 s – **3 von 3** unter dem Grenzwert von 60 s; die Bedienung wurde mit jedem Versuch schneller. Nicht protokolliert: Dauer der Einweisung, Browser. **Nachtrag 07.12.:** Die Einweisungsdauer wurde nicht separat gemessen | #35 |
 | TL-30 | 07.12.2026 | U-C | `c1c975a` | `npm test` nach Verschärfung des Integrationstests für AK-09-05 (#36); Lint ersatzweise mit lokaler ESLint 10.1.0 | 199 von 199 bestanden; keine Lint-Befunde | #36 |
 | TL-31 | 07.12.2026 | U-C | `c1c975a` | Testabdeckung: `node --test --experimental-test-coverage --test-coverage-include="src/**" "tests/**/*.test.js"` (Node.js 22.23.4) | Von `npm test` erreichte Dateien in `src/` (Domäne, Speicher, Service, `ui/eingabe.js`): Zeilen 98,61 %, Zweige 96,47 %, Funktionen 98,55 %. Nicht erreichte Zeilen nur in Schutzabfragen (Details im Testbericht §5). Die Oberfläche (`src/ui/`, `main.js`) läuft nicht unter Node.js und wird über den Browser-Systemtest geprüft | #37 |
+| TL-32 | 07.12.2026 | U-W, Windows 11; Google Chrome 158.0.8127.108 (64-Bit) und Microsoft Edge 158.0.4370.61 | `6eac41a`² | TC-18 (NFR-01) in Chrome und Edge; Edge bei 1366 × 768 mit 5 Mannschaften (Abweichung A-01) | Gemeldet: in Chrome und Edge erfolgreich getestet; Mannschaft umbenennen und entfernen, Navigation, Ergebnisse, Tabelle und Neuladen funktionieren (ohne Trennung nach Browser). Nicht angegeben: Fenstergröße und Mannschaftsanzahl in Chrome, Zoomstufe in beiden Browsern | #35 |
 
 ¹ Code-Stand abgeleitet: Der Branch `phase-4-implementierung` stand vom 06.12. abends bis zu diesen Prüfungen unverändert auf `30061ff`; der Projektverantwortliche hat den Stand für TL-26 ausdrücklich genannt.
+
+² Anwendungscode-Stand: `src/` ist seit `6eac41a` unverändert (danach nur Tests und Dokumente); welcher spätere Commit ausgecheckt war, ist nicht angegeben.
 
 ## 3. Gegenproben (absichtlich eingebaute Fehler)
 
@@ -144,4 +147,4 @@ Hier stehen Fehler der App, die beim Testen gefunden wurden. Fehler im Testcode 
 
 | Nr. | Testlauf | Vorgabe | Tatsächlich | Bewertung |
 |---|---|---|---|---|
-| A-01 | TL-28 (TC-18, Edge) | NFR-01: kompletter Turnierablauf mit **4** Mannschaften | Ablauf mit **5** Mannschaften | Unkritisch für die Darstellung: Mit 5 Mannschaften gibt es mehr Zeilen, mehr Runden und zusätzlich den Hinweis auf die spielfreie Mannschaft, die Seite ist also eher stärker gefüllt. Die Anzahl ändert nichts an den geprüften Bedienelementen. Bei 8 Mannschaften wurde die Breite in Chromium automatisiert geprüft (TL-24, TC-18) |
+| A-01 | TL-28, TL-32 (TC-18, Edge) | NFR-01: kompletter Turnierablauf mit **4** Mannschaften | Ablauf mit **5** Mannschaften | Unkritisch für die Darstellung: Mit 5 Mannschaften gibt es mehr Zeilen, mehr Runden und zusätzlich den Hinweis auf die spielfreie Mannschaft, die Seite ist also eher stärker gefüllt. Die Anzahl ändert nichts an den geprüften Bedienelementen. Bei 8 Mannschaften wurde die Breite in Chromium automatisiert geprüft (TL-24, TC-18) |

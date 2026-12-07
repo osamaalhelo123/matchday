@@ -93,7 +93,7 @@ Alle Daten bleiben nach dem Neuladen der Seite erhalten, solange derselbe Browse
 | `v0.1` – Anforderungen | Anforderungserhebung, Spezifikation und Review | Dokumentiert |
 | Phase 2 – Architektur | Architekturstil, Komponenten, Verteilung und ADRs | Dokumentiert |
 | `v0.2` – Detailentwurf | Klassendiagramm, Abläufe, Datenmodell, UI und Entwurfsprinzipien | Dokumentiert, einschließlich Phase 2 |
-| `v0.3` – Implementierung | Lauffähige Anwendung mit testbarer Fachlogik | Implementiert auf `phase-4-implementierung` (PR #48); Prüfung und Merge ausstehend |
+| `v0.3` – Implementierung und Tests | Lauffähige Anwendung mit testbarer Fachlogik; Unit-, Integrations-, System- und Akzeptanztests | Abgeschlossen mit PR #48 (Phase 4 und 5); offene Nachweise zu NFR-01/NFR-03 in Issue #35 |
 | `v1.0` – Abschluss | Abnahme, Dokumentation und finale Abgabe | Ausstehend |
 
 Die tatsächlichen Releases und Commits sind unter **Releases** und **History** in GitHub nachvollziehbar.

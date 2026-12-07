@@ -1,6 +1,6 @@
 # Changelog – MatchDay
 
-## [Unreleased]
+## [v0.3] – 2026-12-07
 
 ### Hinzugefügt
 - Technisches Projektgerüst für Phase 4 (#23): `package.json` mit den Skripten `dev`, `test` und `lint`, Vite-Konfiguration für den lokalen Start unter `127.0.0.1:5173`, ESLint-Konfiguration, `.gitignore`, minimale Startseite und ein erster Konfigurationstest; `package-lock.json` nach der ersten Installation.
@@ -30,7 +30,7 @@
 - F-01 (#29, #35, Bug-Issue #50): Bei „−1“ oder „1,5“ im Torfeld blockierte die eingebaute Browser-Prüfung das Absenden, sodass die Meldung der App am Spiel fehlte. Das Ergebnisformular prüft jetzt immer selbst (`novalidate`).
 
 ### Stand und Einschränkungen
-- MVP-Umfang auf dem Arbeitsbranch implementiert. Phase 5: 199 von 199 Tests und Lint bei Claude und unter Windows bestanden (TL-26, TL-30), Browser-Systemtest 19 von 19 (TL-24), TC-20 mit Testperson bestanden (TL-29), TC-18 in Edge geprüft (TL-28). Offen sind die NFR-01-Restpunkte: Chrome unter Windows, Umbenennen/Entfernen in Edge, Browser-Versionen.
+- MVP-Umfang auf dem Arbeitsbranch implementiert. Phase 5: 199 von 199 Tests und Lint bei Claude und unter Windows bestanden (TL-26, TL-30), Browser-Systemtest 19 von 19 (TL-24), TC-20 mit Testperson bestanden (TL-29), TC-18 in Chrome 158 und Edge 158 unter Windows 11 geprüft (TL-28, TL-32). Offene Nachweise: Fenstergröße 1366 × 768 in Chrome, 100 % Zoom, Einweisungsdauer bei TC-20 (Issue #35).
 - Projektgerüst am 03.12.2026 vom Projektverantwortlichen unter Windows geprüft (`npm install`, `npm run dev`, `npm test`, `npm run lint` erfolgreich).
 - Unit-Tests zu #24 am 03.12.2026 von Claude und vom Projektverantwortlichen unter Windows ausgeführt: jeweils 54 von 54 bestanden; `npm run lint` ohne Fehler (siehe `docs/testing/testprotokoll.md`).
 - D-05 und #25 am 03.12.2026 von Claude und vom Projektverantwortlichen unter Windows geprüft: jeweils 86 von 86 Tests bestanden; `npm run lint` ohne Fehler (TL-11, TL-12).

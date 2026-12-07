@@ -100,9 +100,9 @@ Die Beispieldaten in den Prüfschritten sind die Eingaben, mit denen die Tests t
 
 | NFR | Sollwert | Tatsächlich gemessen | Ergebnis |
 |---|---|---|---|
-| NFR-01 Portabilität (TC-18) | Unter Windows in Chrome **und** Edge, 1366 × 768, 100 % Zoom, Version protokolliert: alle Pflichtaktionen (Turnier anlegen; Mannschaft hinzufügen, umbenennen, entfernen; Spielplan; Endstand speichern und korrigieren; Tabelle) ohne horizontales Scrollen, Ablauf mit 4 Mannschaften | **U-C:** Chromium 153 unter Linux bei 1366 × 768: alle Pflichtaktionen im BST (TC-01 bis TC-15), kein horizontales Scrollen mit 8 Mannschaften (TL-24). **U-W:** Edge bei 1366 × 768: Navigation, Ergebnisänderung, Tabelle, Neuladen mit 5 Mannschaften (TL-28, Abweichung A-01) | **teilweise.** Es fehlen: Chrome unter Windows, Umbenennen und Entfernen in Edge, Edge-Version und Zoomstufe im Protokoll |
+| NFR-01 Portabilität (TC-18) | Unter Windows in Chrome **und** Edge, 1366 × 768, 100 % Zoom, Version protokolliert: alle Pflichtaktionen (Turnier anlegen; Mannschaft hinzufügen, umbenennen, entfernen; Spielplan; Endstand speichern und korrigieren; Tabelle) ohne horizontales Scrollen, Ablauf mit 4 Mannschaften | **U-C:** Chromium 153 unter Linux bei 1366 × 768: alle Pflichtaktionen im BST (TC-01 bis TC-15), kein horizontales Scrollen mit 8 Mannschaften (TL-24). **U-W:** Windows 11, Edge 158.0.4370.61 bei 1366 × 768 mit 5 Mannschaften (TL-28, TL-32, Abweichung A-01) und Chrome 158.0.8127.108: Umbenennen und Entfernen, Navigation, Ergebnisse, Tabelle, Neuladen erfolgreich (TL-32) | **teilweise.** Nicht belegt: Fenstergröße 1366 × 768 in Chrome und 100 % Zoom in beiden Browsern |
 | NFR-02 Effizienz (TC-19) | 8 Mannschaften, 28 Spiele: 5 von 5 Messungen ≤ 2 s vom Klick auf „Speichern“ bis zur aktualisierten Anzeige | **U-C:** 28 von 28 Messungen, Median 1 ms, Maximum 3 ms (Messung im Browser vom Klick bis zur neu gezeichneten Tabelle, TL-24) | **erfüllt** |
-| NFR-03 Usability (TC-20) | Testperson, die nicht mitentwickelt hat, nach höchstens 5 Minuten Einweisung: 3 von 3 Eingaben ≤ 60 s | **U-W:** Testperson ohne vorherige MatchDay-Erfahrung: 29 s, 19 s, 16 s (TL-29) | **erfüllt.** Die Dauer der Einweisung ist nicht protokolliert |
+| NFR-03 Usability (TC-20) | Testperson, die nicht mitentwickelt hat, nach höchstens 5 Minuten Einweisung: 3 von 3 Eingaben ≤ 60 s | **U-W:** Testperson ohne vorherige MatchDay-Erfahrung: 29 s, 19 s, 16 s (TL-29) | **erfüllt** (Sollwert 3 von 3). Die Einweisungsdauer wurde nicht separat gemessen; die Vorbedingung „höchstens 5 Minuten“ ist damit nicht belegt |
 
 ## 4. Beispieltests aus den Anforderungen (§7)
 
@@ -119,5 +119,5 @@ Die Beispieldaten in den Prüfschritten sind die Eingaben, mit denen die Tests t
 
 - **Funktional:** 34 von 34 Akzeptanzkriterien erfüllt. Damit sind alle 17 MUSS-Anforderungen REQ-01 bis REQ-17 nachgewiesen. AK-04-02 war erst nach der Korrektur von Befund F-01 vollständig erfüllt (siehe [Testbericht](testbericht.md)).
 - **Qualität:** NFR-02 und NFR-03 erfüllt, NFR-01 teilweise.
-- **Restpunkte für NFR-01:** Ablauf in Google Chrome unter Windows; Umbenennen und Entfernen einer Mannschaft in Edge; Browser-Versionen und 100 % Zoom im Testprotokoll festhalten. Für NFR-03 sollte zusätzlich die Dauer der Einweisung nachgetragen werden, falls sie noch bekannt ist.
-- **Empfehlung:** Die zentralen Anforderungen sind erfüllt. Aus Sicht der Tests spricht nichts gegen die Abnahme der Funktionen. NFR-01 kann erst nach den Restpunkten als vollständig erfüllt gelten.
+- **Offene Nachweise:** NFR-01: Fenstergröße 1366 × 768 in Chrome und 100 % Zoom in beiden Browsern. NFR-03: Die Einweisungsdauer wurde nicht gemessen; ein Nachweis wäre nur mit einem neuen Durchgang und einer weiteren Testperson möglich.
+- **Empfehlung:** Die zentralen Anforderungen sind erfüllt. Aus Sicht der Tests spricht nichts gegen die Abnahme der Funktionen. NFR-01 kann erst nach den offenen Nachweisen als vollständig erfüllt gelten.

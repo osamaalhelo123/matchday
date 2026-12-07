@@ -17,7 +17,7 @@ Dieser Bericht fasst die Phase-5-Tests zusammen. Wie getestet wird, steht im [Te
 | Gegenproben | **71 von 71** absichtlich eingebauten Fehlern erkannt |
 | Befunde | 1 Fehler der App gefunden (F-01, Issue #50), behoben und unter Windows bestätigt; **0 offene Fehler** |
 | Akzeptanzkriterien | **34 von 34** erfüllt, alle 17 MUSS-Anforderungen nachgewiesen |
-| Qualitätsanforderungen | NFR-02 und NFR-03 erfüllt; **NFR-01 teilweise** (Restpunkte in §8) |
+| Qualitätsanforderungen | NFR-02 erfüllt; NFR-03 erfüllt (Einweisungsdauer nicht gemessen); **NFR-01 teilweise** (offene Nachweise in §8) |
 
 ## 2. Testgegenstand und Umfang
 
@@ -30,9 +30,9 @@ Nicht geprüft wurden andere Browser als Chrome/Chromium und Edge (z. B. Firefox
 | Umgebung | Wer | Läufe | Werkzeuge |
 |---|---|---|---|
 | U-C | Claude | 17 | Linux, Node.js 22, Ersatz-ESLint 10.1.0, Playwright 1.63.0 mit Chromium 153 ohne Bildschirm |
-| U-W | Projektverantwortlicher | 14 | Windows, Node.js 26.14.0, npm 11.21.3, Microsoft Edge, Testperson |
+| U-W | Projektverantwortlicher | 15 | Windows 11, Node.js 26.14.0, npm 11.21.3, Google Chrome 158.0.8127.108, Microsoft Edge 158.0.4370.61, Testperson |
 
-Zusammen sind es 31 Testläufe vom 03.12. bis 07.12.2026. Ergebnisse beider Umgebungen werden nie zusammengelegt; jede Aussage nennt ihre Umgebung.
+Zusammen sind es 32 Testläufe vom 03.12. bis 07.12.2026. Ergebnisse beider Umgebungen werden nie zusammengelegt; jede Aussage nennt ihre Umgebung.
 
 ## 4. Ergebnisse je Testebene
 
@@ -42,16 +42,16 @@ Zusammen sind es 31 Testläufe vom 03.12. bis 07.12.2026. Ergebnisse beider Umge
 | Unit-Tests | 188 Tests in 8 Dateien | bestanden (TL-30) | bestanden (TL-26) |
 | Integrationstests | 11 Tests in 2 Dateien: Domäne + Speicher; Service + Domäne + Speicher-Adapter | bestanden (TL-30) | bestanden (TL-26) |
 | Systemtest automatisiert | 19 Testfälle über die Oberfläche (TC-01 bis TC-19, „Gesamt“) | 19 von 19 bestanden nach F-01 (TL-24) | nicht ausgeführt |
-| Systemtest manuell | Gesamtablauf mit 5 Mannschaften; Nachprüfung F-01; Ablauf in Edge | – | bestanden (TL-20, TL-27, TL-28) |
+| Systemtest manuell | Gesamtablauf mit 5 Mannschaften; Nachprüfung F-01; Abläufe in Edge und Chrome | – | bestanden (TL-20, TL-27, TL-28, TL-32) |
 | Akzeptanz / Usability | TC-20 mit Testperson | – | bestanden: 29 s, 19 s, 16 s (TL-29) |
 
 **Messwerte der Qualitätsanforderungen:**
 
 | TC | Sollwert | Gemessen | Bewertung |
 |---|---|---|---|
-| TC-18 (NFR-01) | Chrome **und** Edge unter Windows, 1366 × 768, alle Pflichtaktionen, Version protokolliert | Chromium (Linux): alle Pflichtaktionen, kein horizontales Scrollen bei 8 Mannschaften. Edge (Windows): Navigation, Ergebnisänderung, Tabelle, Neuladen mit 5 Mannschaften | teilweise |
+| TC-18 (NFR-01) | Chrome **und** Edge unter Windows, 1366 × 768, alle Pflichtaktionen, Version protokolliert | Chromium (Linux): alle Pflichtaktionen, kein horizontales Scrollen bei 8 Mannschaften. Windows 11: Edge 158.0.4370.61 bei 1366 × 768 mit 5 Mannschaften und Chrome 158.0.8127.108; Umbenennen, Entfernen, Navigation, Ergebnisse, Tabelle, Neuladen erfolgreich | teilweise: Chrome-Fenstergröße und 100 % Zoom nicht belegt |
 | TC-19 (NFR-02) | 5 von 5 Messungen ≤ 2 s | 28 von 28, Median 1 ms, Maximum 3 ms | erfüllt |
-| TC-20 (NFR-03) | 3 von 3 Eingaben ≤ 60 s | 29 s, 19 s, 16 s; die Testperson wurde mit jedem Versuch schneller | erfüllt |
+| TC-20 (NFR-03) | 3 von 3 Eingaben ≤ 60 s | 29 s, 19 s, 16 s; die Testperson wurde mit jedem Versuch schneller | erfüllt; Einweisungsdauer nicht gemessen |
 
 ## 5. Testabdeckung
 
@@ -100,13 +100,12 @@ Weitere Erkenntnisse, die keine Fehler der App sind:
 ## 8. Abweichungen und Einschränkungen
 
 - **A-01:** TC-18 in Edge wurde mit 5 statt 4 Mannschaften durchgeführt. Für die Darstellung ist das unkritisch, weil die Seite mit 5 Mannschaften eher stärker gefüllt ist (Testprotokoll §5).
-- **Restpunkte für NFR-01 / TC-18:**
-  - Ablauf in **Google Chrome unter Windows**; bisher nur Chromium unter Linux.
-  - **Umbenennen und Entfernen** einer Mannschaft in Edge.
-  - **Edge-Version und Zoomstufe** im Testprotokoll; NFR-01 verlangt die Versionsnummer.
-- **Nicht protokolliert:**
-  - Dauer der Einweisung der Testperson (NFR-03 verlangt höchstens 5 Minuten).
-  - Browser bei TL-20 und TL-27.
+- **Offene Nachweise für NFR-01 / TC-18:**
+  - **Fenstergröße 1366 × 768 in Chrome** (für Chrome nicht angegeben; für Edge belegt).
+  - **100 % Zoom** in beiden Browsern.
+  - Der Ablauf in Chrome unter Windows, Umbenennen und Entfernen sowie die Browser-Versionen sind seit TL-32 belegt.
+- **Offener Nachweis für NFR-03:** Die Einweisungsdauer der Testperson wurde nicht separat gemessen. NFR-03 verlangt höchstens 5 Minuten. Ein Nachweis wäre nur mit einem neuen Durchgang und einer weiteren Testperson möglich.
+- **Nicht protokolliert:** Browser bei TL-20 und TL-27.
 - **Umgebung U-C:** ohne Vite und ohne Paketinstallation. Die App wurde dort über einen einfachen lokalen Server ausgeliefert, ESLint lief als Ersatzinstallation. Unter Windows liefen `npm test` und `npm run lint` mit den echten Projektwerkzeugen (TL-26).
 - **TC-19:** Die Zeit wurde im Browser gemessen, nicht mit der Stoppuhr, und zwar vom Klick bis zur neu gezeichneten Tabelle in Chromium unter Linux. Der Abstand zum Grenzwert ist mit 3 ms gegenüber 2 s sehr groß.
 - **Browser-Systemtest:** lief nur bei Claude; er ist kein Teil von `npm test`.
@@ -115,4 +114,4 @@ Weitere Erkenntnisse, die keine Fehler der App sind:
 
 Die funktionalen Anforderungen sind vollständig und in beiden Umgebungen nachgewiesen. Der einzige gefundene Fehler ist behoben und bestätigt. Die Tests bemerken eingebaute Fehler zuverlässig (71 von 71).
 
-**Empfehlung:** Aus Sicht der Tests spricht nichts gegen das Zusammenführen von PR #48. Phase 5 ist bis auf die NFR-01-Restpunkte abgeschlossen. Diese Punkte sind reine manuelle Prüfungen ohne Codeänderung. Issue #35 bleibt bis dahin offen.
+**Empfehlung:** Aus Sicht der Tests spricht nichts gegen das Zusammenführen von PR #48. Phase 5 ist bis auf die offenen Nachweise in §8 abgeschlossen. Dafür sind nur manuelle Prüfungen nötig, keine Codeänderungen. Issue #35 bleibt bis dahin offen.
