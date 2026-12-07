@@ -1,6 +1,6 @@
 # MatchDay – Testprotokoll der ausgeführten Testläufe
 
-**Stand:** 06.12.2026  
+**Stand:** 07.12.2026  
 **Ablage:** `docs/testing/testprotokoll.md`  
 **Zweck:** Hier stehen **nur tatsächlich ausgeführte** Testläufe mit Datum, Person, Umgebung und Code-Stand. Geplante Testfälle (TC-01 bis TC-20) stehen in der [Traceability-Matrix](../traceability.md). Testebenen, Werkzeuge und erwartete Ergebnisse stehen im [Testkonzept](testkonzept.md) (#32); der Testbericht (#37) folgt.
 
@@ -40,6 +40,12 @@
 | TL-23 | 06.12.2026 | U-C, Chromium (Playwright) bei 1366 × 768 | `8c5d0f5` | Erster Lauf des automatisierten Browser-Systemtests `tests/system/browser-systemtest.mjs` (19 Testfälle mit Assertions) | 18 von 19 bestanden. **TC-08 fehlgeschlagen:** Nach „−1“ erscheint keine Meldung der App → Befund F-01 (§4). Ein Lauf davor mit noch fehlerhaftem Testskript (Ergebnis zu früh gelesen, bevor der Ersetzen-Dialog sein Schließen gemeldet hatte) ist nicht gezählt; das Skript wurde vor dem Commit korrigiert | #35 |
 | TL-24 | 06.12.2026 | U-C, Chromium (Playwright) bei 1366 × 768 | `6eac41a` | Nach Korrektur von F-01: Browser-Systemtest; `npm test`; Lint ersatzweise mit lokaler ESLint 10.1.0 (jetzt einschließlich `tests/system/`) | Browser-Systemtest 19 von 19 bestanden (TC-01 bis TC-19 und „Gesamt“: keine Konsolenfehler, keine externen Anfragen). TC-19: Klick auf „Speichern“ bis aktualisierte Tabelle bei 8 Mannschaften und 28 Ergebnissen Median 1 ms, Maximum 3 ms (Grenze 2 s). `npm test` 199 von 199; keine Lint-Befunde | #35, #29 |
 | TL-25 | 06.12.2026 | U-C, Chromium (Playwright) | `6eac41a` | Gegenproben G-60 bis G-71 an der Oberfläche (§3) mit dem Browser-Systemtest | Jeder der 12 eingebauten Fehler von mindestens einem Testfall erkannt; ohne eingebauten Fehler 19 von 19 bestanden | #35 |
+| TL-26 | 07.12.2026 | U-W | `30061ff` | `npm test`, `npm run lint` | 199 von 199 bestanden; ESLint fehlerfrei | #33, #34, #35 |
+| TL-27 | 07.12.2026 | U-W (Browser nicht angegeben) | `30061ff`¹ | Nachprüfung Befund F-01: Toreingabe `-1` und `1,5` mit „Speichern“ | Beide Eingaben abgelehnt; die Fehlermeldung erscheint direkt am Spiel | #29, #35 |
+| TL-28 | 07.12.2026 | U-W, Microsoft Edge bei 1366 × 768 | `30061ff`¹ | TC-18 (NFR-01) in Edge, Ablauf mit **5** Mannschaften statt der vorgegebenen 4 (Abweichung A-01, §5) | Erfolgreich: Navigation, Ergebnisänderung, Tabelle, Neuladen. Nicht protokolliert: Edge-Version, Zoomstufe, Umbenennen und Entfernen von Mannschaften | #35 |
+| TL-29 | 07.12.2026 | U-W, Testperson ohne vorherige MatchDay-Erfahrung | `30061ff`¹ | TC-20 (NFR-03): drei Ergebniseingaben mit Stoppuhr | 29 s, 19 s, 16 s – **3 von 3** unter dem Grenzwert von 60 s; die Bedienung wurde mit jedem Versuch schneller. Nicht protokolliert: Dauer der Einweisung, Browser | #35 |
+
+¹ Code-Stand abgeleitet: Der Branch `phase-4-implementierung` stand vom 06.12. abends bis zu diesen Prüfungen unverändert auf `30061ff`; der Projektverantwortliche hat den Stand für TL-26 ausdrücklich genannt.
 
 ## 3. Gegenproben (absichtlich eingebaute Fehler)
 
@@ -130,4 +136,10 @@ Hier stehen Fehler der App, die beim Testen gefunden wurden. Fehler im Testcode 
 
 | Nr. | Gefunden | Beschreibung | Ursache | Korrektur | Nachweis |
 |---|---|---|---|---|---|
-| F-01 | 06.12.2026, TL-23 (U-C) | Bei „−1“ oder „1,5“ im Torfeld und Klick auf „Speichern“ erschien nicht die Meldung der App („Bitte gib für beide Mannschaften eine ganze Zahl ab 0 ein.“), sondern nur eine kurze Blase des Browsers. Gespeichert wurde nichts; die feste Meldung am Spiel aus REQ-08 und UC-10 fehlte aber. Zusätzlich geprüft am Stand `8c5d0f5`: Nach „−1“ wurde das Formular gar nicht abgeschickt (0 submit-Ereignisse, Browser meldet „Value must be greater than or equal to 0.“) | Die Torfelder haben `min="0"` und `step="1"`; die eingebaute Formularprüfung des Browsers blockierte das Absenden, bevor die App prüfen konnte | `6eac41a`: Ergebnisformular mit `novalidate`, damit immer die App prüft | TC-08 im Browser-Systemtest: vorher fehlgeschlagen (TL-23), danach bestanden (TL-24); Gegenprobe G-71 |
+| F-01 | 06.12.2026, TL-23 (U-C) | Bei „−1“ oder „1,5“ im Torfeld und Klick auf „Speichern“ erschien nicht die Meldung der App („Bitte gib für beide Mannschaften eine ganze Zahl ab 0 ein.“), sondern nur eine kurze Blase des Browsers. Gespeichert wurde nichts; die feste Meldung am Spiel aus REQ-08 und UC-10 fehlte aber. Zusätzlich geprüft am Stand `8c5d0f5`: Nach „−1“ wurde das Formular gar nicht abgeschickt (0 submit-Ereignisse, Browser meldet „Value must be greater than or equal to 0.“) | Die Torfelder haben `min="0"` und `step="1"`; die eingebaute Formularprüfung des Browsers blockierte das Absenden, bevor die App prüfen konnte | `6eac41a`: Ergebnisformular mit `novalidate`, damit immer die App prüft | TC-08 im Browser-Systemtest: vorher fehlgeschlagen (TL-23), danach bestanden (TL-24); Gegenprobe G-71; vom Projektverantwortlichen unter Windows bestätigt (TL-27) |
+
+## 5. Abweichungen von der Testvorgabe
+
+| Nr. | Testlauf | Vorgabe | Tatsächlich | Bewertung |
+|---|---|---|---|---|
+| A-01 | TL-28 (TC-18, Edge) | NFR-01: kompletter Turnierablauf mit **4** Mannschaften | Ablauf mit **5** Mannschaften | Unkritisch für die Darstellung: Mit 5 Mannschaften gibt es mehr Zeilen, mehr Runden und zusätzlich den Hinweis auf die spielfreie Mannschaft, die Seite ist also eher stärker gefüllt. Die Anzahl ändert nichts an den geprüften Bedienelementen. Bei 8 Mannschaften wurde die Breite in Chromium automatisiert geprüft (TL-24, TC-18) |
