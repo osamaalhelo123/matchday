@@ -8,7 +8,7 @@
 
 | Kürzel | Wer | Umgebung |
 |---|---|---|
-| U-C | Claude (KI) | Linux-Arbeitsumgebung, Node.js 22; ohne Paketinstallation, daher kein `npm install`/`npm run dev` möglich. Für Browserprüfungen ein vorinstalliertes Playwright 1.63.0 mit Chromium (ohne Bildschirm); `src/` wird dann über einen einfachen lokalen Server (`python3 -m http.server`) ausgeliefert |
+| U-C | Claude (KI) | Linux-Arbeitsumgebung, Node.js 22; ohne Paketinstallation, daher kein `npm install`/`npm run dev` möglich. Für Browserprüfungen ein vorinstalliertes Playwright 1.63.0 mit Chromium 153.0.8010.12 (ohne Bildschirm; Version am 07.12. abgefragt, dieselbe Installation wie bei TL-19 bis TL-25); `src/` wird dann über einen einfachen lokalen Server (`python3 -m http.server`) ausgeliefert |
 | U-W | Projektverantwortlicher | Windows-PC, Git 2.56.1, Node.js v26.14.0, npm 11.21.3; Befehle als `npm.cmd …` |
 
 ## 2. Testläufe
@@ -44,6 +44,8 @@
 | TL-27 | 07.12.2026 | U-W (Browser nicht angegeben) | `30061ff`¹ | Nachprüfung Befund F-01: Toreingabe `-1` und `1,5` mit „Speichern“ | Beide Eingaben abgelehnt; die Fehlermeldung erscheint direkt am Spiel | #29, #35 |
 | TL-28 | 07.12.2026 | U-W, Microsoft Edge bei 1366 × 768 | `30061ff`¹ | TC-18 (NFR-01) in Edge, Ablauf mit **5** Mannschaften statt der vorgegebenen 4 (Abweichung A-01, §5) | Erfolgreich: Navigation, Ergebnisänderung, Tabelle, Neuladen. Nicht protokolliert: Edge-Version, Zoomstufe, Umbenennen und Entfernen von Mannschaften | #35 |
 | TL-29 | 07.12.2026 | U-W, Testperson ohne vorherige MatchDay-Erfahrung | `30061ff`¹ | TC-20 (NFR-03): drei Ergebniseingaben mit Stoppuhr | 29 s, 19 s, 16 s – **3 von 3** unter dem Grenzwert von 60 s; die Bedienung wurde mit jedem Versuch schneller. Nicht protokolliert: Dauer der Einweisung, Browser | #35 |
+| TL-30 | 07.12.2026 | U-C | `c1c975a` | `npm test` nach Verschärfung des Integrationstests für AK-09-05 (#36); Lint ersatzweise mit lokaler ESLint 10.1.0 | 199 von 199 bestanden; keine Lint-Befunde | #36 |
+| TL-31 | 07.12.2026 | U-C | `c1c975a` | Testabdeckung: `node --test --experimental-test-coverage --test-coverage-include="src/**" "tests/**/*.test.js"` (Node.js 22.23.4) | Von `npm test` erreichte Dateien in `src/` (Domäne, Speicher, Service, `ui/eingabe.js`): Zeilen 98,61 %, Zweige 96,47 %, Funktionen 98,55 %. Nicht erreichte Zeilen nur in Schutzabfragen (Details im Testbericht §5). Die Oberfläche (`src/ui/`, `main.js`) läuft nicht unter Node.js und wird über den Browser-Systemtest geprüft | #37 |
 
 ¹ Code-Stand abgeleitet: Der Branch `phase-4-implementierung` stand vom 06.12. abends bis zu diesen Prüfungen unverändert auf `30061ff`; der Projektverantwortliche hat den Stand für TL-26 ausdrücklich genannt.
 
