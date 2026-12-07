@@ -16,6 +16,7 @@ Am **01.12.2026** hat der Projektverfasser ausdrücklich festgelegt:
 | D-02 | **Genau ein gespeichertes Turnier** | Ein neues Turnier ersetzt das bisherige erst nach **ausdrücklicher Bestätigung**. Bei Abbruch bleibt das alte unverändert. Speicherung unter einem stabilen lokalen Schlüssel. |
 | D-03 | Mannschaftsnamen bereinigen | Leerzeichen **am Anfang und Ende** entfernen; Groß-/Kleinschreibung für die **Eindeutigkeit ignorieren**. Die vom Nutzer gewünschte Schreibweise bleibt bei der Anzeige erhalten. Nur Leerzeichen und doppelte Namen werden abgewiesen. |
 | D-04 | Spielplan in **Spielrunden** | Die einfache Jeder-gegen-jeden-Liga wird so organisiert, dass eine Mannschaft **innerhalb einer Runde höchstens einmal spielt**. Eine Runde ist **kein Kalendertag**: Alle Runden dürfen an einem Tag stattfinden. Bei ungerader Teamzahl ist in jeder Runde ein Team spielfrei. |
+| D-05 | **Höchstens 8 Mannschaften** (festgelegt am 03.12.2026) | Eine **neunte Mannschaft wird bereits beim Hinzufügen abgelehnt** (Multiplizität `0..8`). Während der Vorbereitung dürfen **weniger als 4** Mannschaften vorhanden sein. Ein Spielplan wird erst mit **4 bis 8** Mannschaften erzeugt; diese Prüfung bleibt als zusätzliche Sicherung bestehen. |
 
 **Die letzte Bestätigung gilt:** Anders als eine zuvor versehentlich gewählte Option wird **nicht** das Speichern mehrerer Turniere umgesetzt.
 
@@ -82,6 +83,7 @@ classDiagram
         +pruefeTurniername(name)
         +bereinigeTeamname(name) String
         +pruefeTeamname(name, mannschaften, ausnahmeTeamId)
+        +pruefePlatzFuerMannschaft(mannschaften)
         +pruefeTeamanzahl(mannschaften)
         +pruefeEndstand(heimTore, gastTore)
         +pruefeTeamAenderung(turnier)
@@ -122,7 +124,7 @@ classDiagram
 | Baustein | Verantwortung | Bezug |
 |---|---|---|
 | `Turnier` | Enthält Teams und Spiele eines Turniers; Status `vorbereitung` oder `spielplan_erstellt` | REQ-01–07, REQ-15 |
-| `Mannschaft` / `DomaenenValidierung` | Anzeigename erhalten, Rand-Leerzeichen entfernen, Doppelname unabhängig von Groß-/Kleinschreibung verhindern | REQ-02–04 (präzisieren) |
+| `Mannschaft` / `DomaenenValidierung` | Anzeigename erhalten, Rand-Leerzeichen entfernen, Doppelname unabhängig von Groß-/Kleinschreibung verhindern; höchstens 8 Mannschaften (D-05) | REQ-02–04 (präzisieren) |
 | `SpielplanGenerator` | 4–8 Teams; jede Paarung genau einmal; Runden nach Rotationsprinzip; bei ungerader Zahl eine Freirunde je Team | REQ-05–07 (Runden ergänzen) |
 | `Spiel` | Eine Paarung, ihre Rundennummer und einen optionalen Endstand | REQ-07–09 |
 | `TabellenRechner` | Nur gewertete Spiele zählen, 3/1/0, S/U/N/T/GT/TD/PKT, Rang nach Punkten/TD/Toren; gleichauf `1,1,3`; innerhalb Gleichstand alphabetisch anzeigen | REQ-10–13 (REQ-12 präzisieren) |
@@ -149,6 +151,8 @@ Der Generator darf die Paarungen nicht einfach nach erstem Team bündeln, weil e
 
 Das sind **geplante Tests**, noch keine bestandenen Tests.
 
+**Nachtrag 03.12.2026:** Die Beispiele 1, 3, 4 und 5 sind inzwischen als Unit-Tests der Domäne umgesetzt und bestanden (#24, #25, #26; siehe `traceability.md` §8 und `testing/testprotokoll.md`). Beispiel 2 (Turnier ersetzen) folgt mit #49.
+
 ## 5. Erforderliche Abgleiche mit bestehenden Dokumenten
 
 Die vier neuen Detailentscheidungen sind vom Projektverfasser bestätigt, aber ihre Formulierungen stehen **noch nicht überall** in den älteren Dateien. Vor `v0.2` müssen wir konsistent nachziehen:
@@ -166,3 +170,19 @@ Die vier neuen Detailentscheidungen sind vom Projektverfasser bestätigt, aber i
 - `docs/design/entwurfsprinzipien.md` – Verantwortlichkeiten, Entkopplung, KISS und Testbarkeit
 
 **Stand:** Entwurf fachlich an die vier bestätigten Detailentscheidungen angepasst. Die praktische Umsetzung, konkrete Startanleitung und Tests erfolgen erst später.
+
+## 7. Umsetzung im Code (Phase 4, Nachtrag 03.12.2026)
+
+Gemäß ADR-03 und dem JavaScript-Hinweis in `entwurfsprinzipien.md` §4 werden die UML-Klassen als **ES-Module** umgesetzt. Der Entwurf oben bleibt unverändert; diese Tabelle zeigt nur, wo die Elemente im Code stehen.
+
+| UML-Element | Umsetzung | Issue |
+|---|---|---|
+| `Turnier`, `Mannschaft`, `Spiel` | Einfache Datenobjekte im JSON-Format aus `datenmodell.md` §3, erzeugt über `erstelleTurnier`, `erstelleMannschaft` und `erstelleSpiel` in `src/domain/fachobjekte.js`. Dazu `setzeEndstand` (Endstand eintragen oder korrigieren) und `istGewertet`. | #24 |
+| `DomaenenValidierung` | Modul `src/domain/domaenen-validierung.js` mit den sieben Funktionen aus dem Diagramm (`pruefePlatzFuerMannschaft` seit D-05). Ungültige Eingaben lösen einen `ValidierungsFehler` (Code und deutsche Meldung, `src/domain/validierungs-fehler.js`) aus. | #24 |
+| Grenzwerte und Statuswerte | `MIN_TEAMS`, `MAX_TEAMS`, `TURNIER_STATUS` in `src/domain/konstanten.js` | #24 |
+| `SpielplanGenerator` | Modul `src/domain/spielplan-generator.js`: `generieren(mannschaften)` nach dem Kreisverfahren mit Freilos bei ungerader Anzahl; dazu `pruefeSpielplan` als Selbstprüfung „Paarungen korrekt?“ aus `ablauf-spielplan.md`. | #25 |
+| `TabellenRechner`, `TabellenZeile` | Modul `src/domain/tabellen-rechner.js`: `berechnen(mannschaften, spiele)` liefert `TabellenZeile`-Objekte mit genau den Feldern aus dem Diagramm, sortiert und mit Wettbewerbsrang. Punktwerte `PUNKTE_SIEG`, `PUNKTE_UNENTSCHIEDEN`, `PUNKTE_NIEDERLAGE` in `konstanten.js`. | #26 |
+| `TurnierRepository`, `LocalStorageAdapter` | Vertrag in `src/storage/turnier-repository.js` (JSDoc und `pruefeRepositoryVertrag`); Klasse `LocalStorageAdapter` in `src/storage/local-storage-adapter.js` mit `laden()` und `speichern(turnier)`. Dazu `SpeicherFehler` und die Strukturprüfung `findeStrukturfehler` (siehe `datenmodell.md` §8). | #27 |
+| `TurnierService` | Klasse `TurnierService` in `src/app/turnier-service.js` mit den sieben Methoden aus dem Diagramm. `zustandLesen()` liefert `{ turnier, tabelle, ladefehler, regeln }`. IDs `turnier-001`, `team-1`, `team-2`, … (Entscheidung 06.12.2026). | #49 |
+
+**Warum Datenobjekte statt JavaScript-Klassen?** Sie lassen sich ohne Umwandlung als JSON speichern und laden. Die Funktionen verändern übergebene Objekte nicht, sondern liefern neue. So bleibt der alte Zustand erhalten, wenn ein Speichern fehlschlägt (`datenmodell.md` §5).

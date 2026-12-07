@@ -13,7 +13,7 @@ Aus **NFR-01 bis NFR-03** werden prüfbare Qualitätsszenarien abgeleitet. Danac
 ```mermaid
 flowchart TD
   A[MatchDay – Qualität]
-  A --> B[Kompatibilität]
+  A --> B[Portabilität]
   A --> C[Reaktionszeit]
   A --> D[Bedienbarkeit]
   B --> B1[QS-01: Chrome/Edge auf Windows]
@@ -25,9 +25,9 @@ flowchart TD
 
 | Szenario | Quelle | Auslöser / Umgebung | Erwartete Reaktion | Messung und Sollwert | Risiko / Taktik |
 |---|---|---|---|---|---|
-| **QS-01** | **NFR-01** | Turnierleitung nutzt die lokale Anwendung unter Windows bei **1366 × 768 px, 100 % Zoom** in Chrome bzw. Edge und führt einen kompletten Turnierablauf mit 4 Teams durch. | Alle erforderlichen Bedienelemente bleiben sichtbar und nutzbar. | Vollständiger Durchlauf in **beiden** Browsern ohne verdeckte Pflichtaktionen. | Standard-HTML und CSS, keine browserexklusiven APIs, manuelle Browsertests. |
-| **QS-02** | **NFR-02** | In einer Liga mit **8 Teams / maximal 28 Spielen** wird ein Endstand gespeichert oder korrigiert. | Ergebnis und neu berechnete Ligatabelle erscheinen zeitnah. | **Fünf Ergebnisänderungen**, jeweils Sichtbarkeit innerhalb von **2 Sekunden** nach Bestätigung. Zusätzlich Gesamtspielplan korrekt berechnen. | Kleine Datenmenge; reine Berechnungsfunktionen; lokale Verarbeitung, keine externen Requests. |
-| **QS-03** | **NFR-03** | Eine Turnierleitung erhält nach kurzer Einführung ein vorhandenes Spiel und einen bekannten Endstand. | Endstand wird in wenigen verständlichen Schritten erfasst und gespeichert. | **Drei Eingaben**, jede innerhalb von **60 Sekunden**. | Klare Formularbeschriftung, wenige Schritte, verständliche Validierung. |
+| **QS-01** | **NFR-01** | Turnierleitung nutzt die lokale Anwendung unter Windows bei **1366 × 768 px, 100 % Zoom** in Chrome bzw. Edge und führt einen kompletten Turnierablauf mit 4 Teams durch. | Alle Pflichtaktionen sind ohne horizontales Scrollen erreichbar und auslösbar. | Vollständiger Durchlauf in **beiden** Browsern (Versionsnummern im Testprotokoll); Sollwert **0** nicht erreichbare Pflichtaktionen. | Standard-HTML und CSS, keine browserexklusiven APIs, manuelle Browsertests. |
+| **QS-02** | **NFR-02** | In einer Liga mit **8 Teams / maximal 28 Spielen** wird ein Endstand gespeichert oder korrigiert. | Ergebnis und neu berechnete Ligatabelle werden angezeigt. | **Fünf Ergebnisänderungen**, jeweils Sichtbarkeit **≤ 2 Sekunden** nach dem Klick auf „Speichern“ (5 von 5). Zusätzlich Gesamtspielplan korrekt berechnen. | Kleine Datenmenge; reine Berechnungsfunktionen; lokale Verarbeitung, keine externen Requests. |
+| **QS-03** | **NFR-03** | Eine Testperson, die MatchDay nicht mitentwickelt hat, erhält nach einer Einweisung von **höchstens 5 Minuten** ein vorhandenes Spiel und einen genannten Endstand. | Endstand wird eingetragen und gespeichert; die App bestätigt sichtbar. | **Drei Eingaben**, jede **≤ 60 Sekunden** ab Nennung des Endstands (3 von 3). | Beschriftete Eingabefelder direkt beim Spiel, ein Speichern-Knopf je Spiel, verständliche Validierungsmeldung. |
 
 ## 3. Funktionale Randfälle – getrennt von den Qualitätsszenarien
 

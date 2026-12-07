@@ -1,7 +1,7 @@
 # MatchDay – Coding-Standard (Phase 3)
 
-**Stand:** 02.12.2026  
-**Status:** Vorschlag zur Freigabe vor Implementierungsbeginn  
+**Stand:** 03.12.2026  
+**Status:** **Angenommen** am 03.12.2026 durch den Projektverantwortlichen, nach Abgleich mit der tatsächlichen Projektkonfiguration (Abschnitt 6). Entwurf vom 02.12.2026.  
 **Gilt für:** MatchDay, MVP mit einer lokalen Jeder-gegen-jeden-Liga (4–8 Mannschaften).  
 **Bezug:** [Architekturstil](architecture/architekturstil.md), [Komponenten](architecture/komponenten.md), [Klassendiagramm](design/klassendiagramm.md), [Datenmodell](design/datenmodell.md), [UI-Entwurf](design/ui-entwurf.md).
 
@@ -9,7 +9,7 @@
 
 - **HTML5** für Struktur, **CSS3** für Gestaltung, **JavaScript** mit nativen ES-Modulen (`import`/`export`) für Verhalten.
 - Kein Frontend-Framework (kein React, Angular oder Vue) im MVP. Ein **lokales Entwicklungswerkzeug** wie Vite ist *kein* Frontend-Framework und darf ausschließlich zum Starten statischer Dateien dienen.
-- Node.js (aktuelle LTS-Version) für lokale Entwicklungswerkzeuge und automatisierte Tests; **kein externer Server** für Turnierdaten oder Berechnungen.
+- Node.js (aktuelle LTS-Version, laut `package.json` mindestens 22.13) für lokale Entwicklungswerkzeuge und automatisierte Tests; **kein externer Server** für Turnierdaten oder Berechnungen.
 - Fachlogik, UI und Speicherung bleiben getrennt. Speicherung nur über den vereinbarten Repository-Vertrag; `localStorage` nicht direkt aus UI oder Domänenmodulen verwenden.
 - Umfang: **ein gespeichertes Turnier**, 4–8 Teams, einmal jeder gegen jeden, Spielrunden, Ergebnisbearbeitung und Tabelle. Keine Anmeldung, keine Synchronisation, kein K.-o.-Modus.
 
@@ -24,23 +24,27 @@
 | CSS-Klassen | `kebab-case` | `.spielplan-karte` |
 | Tests | `*.test.js` | `tabellen-rechner.test.js` |
 
-**Geplante Struktur (noch nicht angelegt bzw. implementiert):**
+**Projektstruktur (Stand 03.12.2026):**
 
 ```text
 src/
-  index.html
-  styles.css
-  ui/
-  app/
-  domain/
-  storage/
+  index.html        Startseite
+  styles.css        Gestaltung (Farbwerte aus dem UI-Entwurf)
+  main.js           Startmodul: verbindet später die Schichten
+  ui/               Oberfläche: Turnier-, Spielplan-, Tabellenansicht (#28–#30)
+  app/              Anwendungssteuerung / TurnierService (#49)
+  domain/           Fachlogik und Validierung (ab #24)
+  storage/          Speicheradapter für localStorage (ab #27)
 tests/
-  unit/
-  integration/
-package.json
+  unit/             Unit-Tests (*.test.js)
+  integration/      Integrationstests (erster ab #27, weitere in Phase 5)
+package.json        Skripte und Entwicklungswerkzeuge
+package-lock.json   genaue installierte Paketversionen
+vite.config.js      lokaler Entwicklungsserver
+eslint.config.js    statische Codeprüfung
 ```
 
-Die genaue Dateiaufteilung darf Claude in Phase 4 vorschlagen. Änderungen müssen mit Klassendiagramm und Komponentenbeschreibung abgestimmt werden.
+Gegenüber dem Entwurf vom 02.12. neu: `src/main.js` als Startmodul, damit die Schichten an genau einer Stelle verbunden werden und `app/` nur die Anwendungssteuerung enthält. Weitere Änderungen der Dateiaufteilung werden mit Klassendiagramm und Komponentenbeschreibung abgestimmt.
 
 ## 3. Funktionen, Dokumentation und Fehler
 
@@ -65,12 +69,21 @@ Die genaue Dateiaufteilung darf Claude in Phase 4 vorschlagen. Änderungen müss
 
 - Fachlogik unabhängig vom Browser-DOM testen. **Node.js-Bordmittel `node:test` / `node --test`** reichen zunächst für Unit-Tests aus.
 - Tests zu Spielpaarungen, Rundeneinteilung, Tabellenrang, Eingabeprüfung und gespeichertem Zustand; besonders Grenzfälle 4 und 8 Teams sowie ungerade 5 Teams.
-- ESLint als **einfaches Entwicklungswerkzeug** mit aktueller `eslint.config.js`; Regeln vor Implementierung gemeinsam festlegen, keine unnötigen Plugins.
+- ESLint als **einfaches Entwicklungswerkzeug** mit `eslint.config.js` (Flat Config). **Festgelegt am 03.12.2026:** die empfohlenen Standardregeln (`js.configs.recommended`), keine zusätzlichen Plugins. Weitere Regeln nur nach gemeinsamer Festlegung.
 - Browserchecks für Chrome und Edge sowie Desktop-/Mobilbreite gemäß den gültigen NFRs.
-- Jedes Testergebnis muss tatsächlich ausgeführt und dokumentiert werden; **derzeit sind keine Tests erfolgt**.
+- Jedes Testergebnis muss tatsächlich ausgeführt und dokumentiert werden. Ausgeführte Läufe stehen in [startweg.md §6](design/startweg.md#6-umsetzungsstand-in-phase-4-nachtrag-03122026) und später in `docs/testing/`.
 
-## 6. Offene technische Festlegungen
+## 6. Technische Festlegungen und Abgleich (Stand 03.12.2026)
 
-Die Installation und die konkreten Skripte (`npm run dev`, `npm test`, `npm run lint`) erfolgen **erst in Phase 4 mit Claude**. Dieser Standard beschreibt die gewünschte Arbeitsweise und behauptet weder vorhandene Programme noch erfolgreiche Start- oder Testergebnisse.
+| Festlegung im Standard | Tatsächliche Konfiguration | Abgleich |
+|---|---|---|
+| ES-Module, kein Framework | `"type": "module"` in `package.json`; keine Framework-Pakete | Erfüllt |
+| Vite nur als lokales Werkzeug | `vite.config.js`: Ordner `src/`, `127.0.0.1:5173`, `strictPort` | Erfüllt |
+| Tests mit `node:test`, Dateien `*.test.js` | `npm test` = `node --test "tests/**/*.test.js"` | Erfüllt |
+| ESLint ohne unnötige Plugins | `npm run lint` = `eslint .`; nur `@eslint/js` und `globals` | Erfüllt |
+| Keine externen Schriften, CDNs, Bilder | `src/index.html` lädt nur lokale Dateien (per Test geprüft) | Erfüllt |
+| Keine Zugangsdaten im Repository | `.gitignore` schließt `node_modules/` und Build-Ausgaben aus; keine Schlüssel im Code | Erfüllt |
+
+Die Befehle `npm install`, `npm run dev`, `npm test` und `npm run lint` wurden am 03.12.2026 vom Projektverantwortlichen unter Windows erfolgreich ausgeführt (Details: startweg.md §6.1).
 
 **KI-Nutzung:** Technische Vorschläge von Claude und ChatGPT sowie eigene Prüfung/Änderungen in `docs/ki-nutzung.md` fortlaufend dokumentieren.

@@ -4,7 +4,7 @@
 
 ## Kontext
 
-Die Wahl der Programmiersprache ist nach dem Professorengespräch frei. MatchDay braucht eine einfache lokale Browseroberfläche, nicht einen skalierbaren Online-Service. **NFR-01** betrifft Chrome und Edge, **NFR-03** eine kurze Ergebniseingabe, **REQ-17** Offline-Nutzung.
+Die Wahl der Programmiersprache ist nach dem Professorengespräch frei. MatchDay braucht eine einfache lokale Browseroberfläche, nicht einen skalierbaren Online-Service. **NFR-01** betrifft Chrome und Edge, **NFR-03** die Ergebniseingabe in höchstens 60 Sekunden, **REQ-17** Offline-Nutzung.
 
 ## Alternativen
 

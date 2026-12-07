@@ -31,7 +31,7 @@ Gewünschter Zustand: Eine Turnierleitung benötigt für die Planung weniger man
 | Z3.2 | Nachvollziehbare Rangfolge ohne willkürlichen Sieger | Reihenfolge nach Punkten, Tordifferenz, Toren; bei völliger Gleichheit gleicher Platz. | REQ-12, REQ-13 |
 | **Z4** | **Verlässliche Nutzung des Turniers auf einem Gerät** | Daten bleiben nach Neuladen erhalten; Kernfunktionen sind nach lokalem Start offline nutzbar. | REQ-14, REQ-16, REQ-17; NFR-01 bis NFR-03 |
 | Z4.1 | Erhalt eines konsistenten Turnierstands | Turnier, Paarungen und Endstände bleiben im selben Browser erhalten, solange der lokale Speicher nicht gelöscht wird. | REQ-14 |
-| Z4.2 | Bedienung ohne unnötige Hürden | Nach kurzer Einführung ist ein Endstand in höchstens 60 Sekunden eintragbar (Testziel). | NFR-03 |
+| Z4.2 | Bedienung ohne unnötige Hürden | Nach einer Einweisung von höchstens 5 Minuten ist ein Endstand in höchstens 60 Sekunden eintragbar (Testziel, NFR-03). | NFR-03 |
 
 ## 4. Zielbaum
 

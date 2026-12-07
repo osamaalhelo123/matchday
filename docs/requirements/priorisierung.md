@@ -80,9 +80,9 @@ Für das Liga-MVP verbleiben **drei aktive, messbare Qualitätsanforderungen** (
 
 | ID | Qualitätsziel | Priorität | Begründung |
 |---|---|---|---|
-| NFR-01 | Desktop-Kompatibilität Chrome/Edge auf Windows | **MUSS (vorläufig)** | Nachvollziehbare unterstützte Mindestumgebung. |
+| NFR-01 | Portabilität: Chrome/Edge auf Windows, 1366 × 768 px | **MUSS (vorläufig)** | Nachvollziehbare unterstützte Mindestumgebung. |
 | NFR-02 | Ergebnisänderung und Tabellenaktualisierung ≤ 2 s | **MUSS (vorläufig)** | Reaktionszeit ist ein überprüfbares Qualitätsmerkmal. |
-| NFR-03 | Endstand nach Einführung ≤ 60 s erfassbar | **MUSS (vorläufig)** | Bedienbarkeit ist ein überprüfbares Qualitätsmerkmal. |
+| NFR-03 | Endstand nach ≤ 5 Min. Einweisung in ≤ 60 s erfassbar | **MUSS (vorläufig)** | Bedienbarkeit ist ein überprüfbares Qualitätsmerkmal. |
 
 Alte **NFR-04 bis NFR-07** waren überwiegend funktionales Verhalten bzw. technische Rahmenbedingungen. Sie wurden in `nichtfunktional.md` sauber auf bestehende `REQ-` oder `RB-` umverteilt. Besonders: **RB-04 (Teamsperre) entspricht REQ-15** und bleibt nicht als eigene Randbedingung stehen. Die Umstellung beruht auf dem Feedback des Professors vom 20.11.2026 sowie fachlicher Präzisierung; keine Umsetzungs- oder Testergebnisse werden vorweggenommen.
 

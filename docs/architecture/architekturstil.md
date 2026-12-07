@@ -9,12 +9,12 @@ MatchDay ist ein **kleines Liga-MVP für eine Turnierleitung auf einem Gerät**,
 
 ## 2. Gewählter Stil – modularer Monolith mit Schichten
 
-**Vorgeschlagene Entscheidung:** Ein einziges lokal laufendes Browserprogramm, intern nach Verantwortlichkeiten getrennt. Es besteht aus **Darstellung (UI)**, **Anwendungssteuerung**, **Domänenlogik** und **Speicheradapter**. Die Domänenlogik hängt nicht von HTML oder `localStorage` ab. Mehrere JavaScript-Dateien/Module, **kein Monolith in einer einzigen Datei**.
+**Entscheidung (angenommen, siehe ADR-01):** Ein einziges lokal laufendes Browserprogramm, intern nach Verantwortlichkeiten getrennt. Es besteht aus **Darstellung (UI)**, **Anwendungssteuerung**, **Domänenlogik** und **Speicheradapter**. Die Domänenlogik hängt nicht von HTML oder `localStorage` ab. Mehrere JavaScript-Dateien/Module, **kein Monolith in einer einzigen Datei**.
 
 ```mermaid
 flowchart TD
   UI[Darstellung / UI – HTML, CSS, JS]
-  APP[Anwendungssteuerung – Turnierabläufe]
+  APP[Anwendungssteuerung – TurnierService]
   DOM[Domänenlogik – Spielplan, Endstände, Ligatabelle]
   REPO[Persistenzschnittstelle – TurnierRepository]
   STORE[Browser localStorage]
@@ -41,7 +41,7 @@ flowchart TD
 | Ebene | Verantwortung | Verwendet | Soll nichts wissen über |
 |---|---|---|---|
 | UI | Formulare, Buttons, Nachrichten, Spielplan-/Tabellenansicht | Anwendungssteuerung | Berechnungsdetails und `localStorage`-Schlüssel |
-| Anwendungssteuerung | Befehle koordinieren, Teamsperre durchsetzen, Ergebnisse übernehmen | Domänenlogik; Repository-Vertrag | Konkrete DOM-Elemente |
+| Anwendungssteuerung (TurnierService) | Befehle koordinieren, Teamsperre durchsetzen, Ergebnisse übernehmen | Domänenlogik; Repository-Vertrag | Konkrete DOM-Elemente |
 | Domänenlogik | Spielplangenerator; Tor-/Punkteberechnung; Rangfolge; Validierung | Reine Datenobjekte | Browser-APIs, Persistenz, HTML |
 | Persistenz | Turnierzustand serialisieren, speichern und wieder laden | Browser `localStorage` | HTML-Darstellung und Sportregeln |
 
@@ -57,4 +57,4 @@ flowchart TD
 **ADRs:** [ADR-01](adr/ADR-01-schichtenarchitektur.md), [ADR-02](adr/ADR-02-lokale-speicherung.md), [ADR-03](adr/ADR-03-javascript-ohne-framework.md).  
 **Komponenten:** [`komponenten.md`](komponenten.md) · **Verteilung:** [`verteilung.md`](verteilung.md) · **ADR ↔ NFR:** [`adr-nfr-mapping.md`](adr-nfr-mapping.md).
 
-**Status:** Architekturempfehlung, die vor der Programmierung von Projektverfasser und Claude auf Umsetzbarkeit geprüft wird. Es ist noch kein Code implementiert.
+**Status:** Angenommen (ADR-01). Seit Phase 4 umgesetzt; Komponenten und Dateien siehe [komponenten.md](komponenten.md) (Stand 06.12.2026).

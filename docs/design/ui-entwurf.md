@@ -141,3 +141,17 @@ Sortierung: zuerst **Punkte**, dann **Tordifferenz**, dann **erzielte Tore** (je
 Claude soll die hier festgelegten funktionalen UI-Zustände und das **dunkelgrün-schwarze Design** als technische Vorlage verwenden. Die referenzierte Grafik ist eine **Designinspiration**; Priorität haben der korrekte Liga-Ablauf, lokale Datenspeicherung, Ergebnisvalidierung und die Ligatabelle. Trikotsymbole, Stadionbanner, animierte Effekte, Anstoßzeiten und andere zusätzliche Features dürfen den MVP **nicht vergrößern**. Für die Umsetzung sind **HTML, CSS und JavaScript ohne verpflichtendes Framework** vorgesehen; der konkrete Startweg und Coding-Standard werden noch festgelegt.
 
 **Noch kein Quellcode, keine implementierte Oberfläche und keine bestandenen UI-Tests.**
+
+## 9. Umsetzung (Nachtrag 06.12.2026, Issues #28–#30)
+
+| Entwurf | Umsetzung | Datei |
+|---|---|---|
+| Kopfzeile mit Logo, Navigation, „Turnier erstellen“ | Schriftzug mit Ball-Symbol (eingebettetes SVG, offline). Navigation als Sprungmarken: Übersicht, Turnier, Spielplan & Ergebnisse, Ligatabelle | `src/index.html` |
+| Übersicht | Titelbereich mit Name des aktuellen Turniers; ohne Stadionbild (laut §2.2 optional) | `src/index.html` |
+| Turnier vorbereiten (§2.3) | Wie beschrieben, inklusive Dialog „Vorhandenes Turnier ersetzen?“, Hinweis 4 bis 8 und Sperrhinweis | `src/ui/turnier-ansicht.js` |
+| Spielplan (§2.4) und Ergebnisse (§2.5) | **In einer Karte zusammengefasst:** Reiter je Runde, Endstand direkt beim Spiel eintragen bzw. korrigieren, Meldung am Spiel. Grund: kürzerer Weg für die Ergebniseingabe (NFR-03). | `src/ui/spielplan-ansicht.js` |
+| Ligatabelle (§2.6) | Spalten wie REQ-13, Rang 1 grün hervorgehoben, Punkte als grünes Feld | `src/ui/tabellen-ansicht.js` |
+| Farben und Gestaltung (§3), responsiv (§4) | Alle Farbwerte aus §3; ab 900 px Breite einspaltig | `src/styles.css` |
+
+Im Browser geprüft (Chromium bei 1366 × 768, Testprotokoll TL-19): Der komplette Ablauf ist ohne horizontales Scrollen bedienbar. Edge, die Mobilansicht und die Messungen zu NFR-01 bis NFR-03 folgen in Phase 5.
+

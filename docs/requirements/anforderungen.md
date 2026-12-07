@@ -14,6 +14,8 @@
 - **K.-o.-Modus:** allenfalls **optionale spätere Erweiterung** nach erfolgreichem Abschluss und Test des MVP; **nicht** als Pflicht, Zusage oder Akzeptanzkriterium für Release v1.0 behandeln.
 - **Präzisierung:** `REQ-xx` bezeichnet eine funktionale Anforderung. `US-xx` und `AK-xx-xx` stammen aus [user-stories.md](user-stories.md); Ziel-IDs `Zx` aus [ziele.md](ziele.md). Konkrete **Qualitätsanforderungen und Randbedingungen** stehen im Dokument `nichtfunktional.md`, die endgültige MoSCoW-Begründung in `priorisierung.md`.
 - **Phase 3, 01.12.2026:** Die Entscheidungen `D-01` (Wettbewerbsrang `1, 1, 3` und alphabetische Anzeige bei vollständigem Gleichstand), `D-02` (genau ein gespeichertes Turnier; Ersetzen nur nach ausdrücklicher Bestätigung), `D-03` (Trimmen von Teamnamen; case-insensitive Eindeutigkeit) und `D-04` (Jeder-gegen-jeden in Spielrunden, ohne Kalenderbezug) sind verbindlich. Sie präzisieren vorhandene REQ-IDs, es werden keine neuen Funktionen außerhalb des MVP hinzugefügt.
+- **Phase 4, 03.12.2026:** Die Entscheidung `D-05` (höchstens 8 Mannschaften: eine neunte Mannschaft wird bereits beim Hinzufügen abgelehnt; während der Vorbereitung sind weniger als 4 Mannschaften erlaubt) ist verbindlich. Sie präzisiert `REQ-02` und `REQ-05` und fügt keine neue Funktion hinzu.
+- **06.12.2026 (Rückmeldung Prof. Petersen):** User Story US-01 und ihre Akzeptanzkriterien AK-01-01 bis AK-01-04 wurden in `REQ-01` zusammengeführt, damit „Turnier anlegen“ nur an einer Stelle beschrieben ist. Alle IDs bleiben erhalten.
 - **Reifegrad:** Bestätigte Kernfunktionen sind fachlich gewollt. Die Entscheidungen `OFF-01` (4–8 Teams) und `OFF-04` (Teamsperre nach Spielplanerstellung) wurden am 18.11.2026 vom Projektverfasser bestätigt. `OFF-03` (vollständiger Gleichstand) wurde ebenfalls am 18.11.2026 bestätigt: Bei identischen Punkten, identischer Tordifferenz und identischen erzielten Toren wird derselbe Tabellenplatz vergeben.
 
 ## 2. Übersicht und Zuordnung
@@ -31,13 +33,21 @@
 
 ### Vorbereitung
 
-#### REQ-01 – Turnier anlegen
+#### REQ-01 – Turnier anlegen (zusammengeführt mit US-01 und Akzeptanzkriterien)
+
+*Seit 06.12.2026 stehen User Story, Anforderung und Akzeptanzkriterien zu „Turnier anlegen“ nur noch hier (Rückmeldung Prof. Petersen: Dopplung zwischen `user-stories.md` und `anforderungen.md`). IDs bleiben unverändert.*
+
+**User Story US-01 (Epic EP-01):** Als **Turnierleitung** möchte ich **ein Turnier mit einem Namen anlegen**, damit **ich die Turnierorganisation beginnen kann**.
 
 **Anforderung (MUSS):** Das System muss der Turnierleitung ermöglichen, ein Liga-Turnier mit einem nicht leeren Namen anzulegen. Da nur ein Turnier gespeichert werden darf, muss das System vor dem Ersetzen eines vorhandenen Turniers ausdrücklich um Bestätigung bitten. Bei Abbruch oder fehlgeschlagener Speicherung bleibt das bisherige Turnier erhalten.
 
-**Prüfbeispiel / spätere Testgrundlage:** „Freitagscup“ lässt sich anlegen; nur Leerzeichen sind ungültig. Beim Anlegen von „Hallencup“ bei vorhandenem „Freitagscup“ zeigt die App „Ersetzen?“; Abbrechen lässt „Freitagscup“ unverändert, bestätigtes und erfolgreiches Speichern ersetzt es.
+**Akzeptanzkriterien (zugleich Testgrundlage für TC-01):**
+- **AK-01-01:** Bei Eingabe eines Turniernamens kann ein Turnier erstellt werden; z. B. lässt sich „Freitagscup“ anlegen.
+- **AK-01-02:** Nach dem Anlegen ist der Turniername in der Anwendung sichtbar.
+- **AK-01-03:** Eine Eingabe ohne Turniernamen oder nur aus Leerzeichen wird nicht als gültiges Turnier übernommen; das System zeigt eine verständliche Meldung.
+- **AK-01-04:** Ist bereits ein Turnier gespeichert, wird vor dem Ersetzen ausdrücklich gefragt (D-02). Beispiel: Beim Anlegen von „Hallencup“ bei vorhandenem „Freitagscup“ fragt die App nach; Abbrechen oder ein Speicherfehler lässt „Freitagscup“ unverändert, bestätigtes und erfolgreiches Speichern ersetzt es.
 
-**Verknüpfung:** US-01 / AK-01-01 bis AK-01-03  
+**Zielbezug:** Z1.1 · **Use Case:** UC-01  
 **Quelle:** Projektkonzept; INT-02 B1  
 **Status:** Bestätigter MVP-Umfang; `D-02` (01.12.2026) ergänzt
 
@@ -45,11 +55,11 @@
 
 **Anforderung (MUSS):** Das System muss der Turnierleitung ermöglichen, vor der Spielplanerstellung Mannschaften hinzuzufügen. Das System entfernt Leerzeichen am Anfang und Ende; danach darf der Name nicht leer sein. Doppelte Namen werden beim Vergleich ohne Unterscheidung der Groß-/Kleinschreibung abgewiesen. Die gewählte Groß-/Kleinschreibung bleibt für die Anzeige erhalten.
 
-**Prüfbeispiel / spätere Testgrundlage:** `  Team Rot  ` wird als `Team Rot` angezeigt; `team rot` wird anschließend als doppelter Name abgewiesen. Nur Leerzeichen werden ebenfalls abgelehnt.
+**Prüfbeispiel / spätere Testgrundlage:** `  Team Rot  ` wird als `Team Rot` angezeigt; `team rot` wird anschließend als doppelter Name abgewiesen. Nur Leerzeichen werden ebenfalls abgelehnt. Sind bereits 8 Mannschaften erfasst, wird eine neunte abgelehnt (D-05).
 
 **Verknüpfung:** US-02 / AK-02-01  
 **Quelle:** Projektkonzept; INT-02 B1/D7  
-**Status:** `D-03` am 01.12.2026 bestätigt (nicht mehr nur Umsetzungsvorschlag)
+**Status:** `D-03` am 01.12.2026 bestätigt (nicht mehr nur Umsetzungsvorschlag); `D-05` am 03.12.2026 ergänzt
 
 #### REQ-03 – Mannschaft umbenennen
 
@@ -79,7 +89,7 @@
 
 **Verknüpfung:** US-03 / AK-03-01, AK-03-02  
 **Quelle:** INT-01/02/03 D1; Projektumfang  
-**Status:** **OFF-01 bestätigt am 18.11.2026**: zulässig sind 4 bis 8 Mannschaften
+**Status:** **OFF-01 bestätigt am 18.11.2026**: zulässig sind 4 bis 8 Mannschaften. **D-05 (03.12.2026):** Mehr als 8 Mannschaften werden schon beim Hinzufügen verhindert; die Prüfung bei der Spielplanerstellung bleibt als zusätzliche Sicherung.
 
 
 ### Spielplan
@@ -238,7 +248,7 @@
 | OFF-04 | Teamänderungen nach Spielplanerstellung? | **Sperren**: Teams nur vor der Spielplanerstellung hinzufügen, entfernen und umbenennen (REQ-15). | **Bestätigt am 18.11.2026** |
 | OFF-05 | Welche Browser/Geräte werden getestet? | Desktop-Browser als Mindestumfang; Smartphone-Ansicht nach verfügbarer Zeit prüfen. Konkrete messbare NFR in `nichtfunktional.md`. | **Später in NFR** |
 
-**Hinweis:** OFF-01, OFF-03 und OFF-04 sind vom Projektverfasser am 18.11.2026 bestätigt. Die Detaillierungen D-01 bis D-04 wurden am 01.12.2026 verbindlich festgelegt. Die Browser-/Geräteanforderung OFF-05 wird später in `nichtfunktional.md` konkretisiert. Das Dokument bleibt bis zum Requirements-Review ein fachlicher Entwurf.
+**Hinweis:** OFF-01, OFF-03 und OFF-04 sind vom Projektverfasser am 18.11.2026 bestätigt. Die Detaillierungen D-01 bis D-04 wurden am 01.12.2026 verbindlich festgelegt, D-05 am 03.12.2026. Die Browser-/Geräteanforderung OFF-05 wird später in `nichtfunktional.md` konkretisiert. Das Dokument bleibt bis zum Requirements-Review ein fachlicher Entwurf.
 
 ## 6. Spätere Erweiterungen (keine MVP-Anforderungen)
 

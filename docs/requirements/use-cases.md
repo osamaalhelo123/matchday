@@ -1,7 +1,7 @@
 # Use Cases und UML-Use-Case-Diagramm – MatchDay
 
 **Modul:** Software Engineering · Hochschule Flensburg · WS 2026/27  
-**Überarbeitung:** 27.11.2026 · **Status:** korrigierter Entwurf nach Professorengespräch vom 20.11.2026  
+**Überarbeitung:** 27.11.2026, 06.12.2026 · **Status:** korrigiert nach Professorengesprächen vom 20.11.2026 und Anfang Dezember 2026 (jeder Alternativablauf nennt jetzt den Schritt des Hauptszenarios, an dem er abzweigt)  
 **Ablage:** `docs/requirements/use-cases.md`  
 **Grundlagen:** [Anforderungen](anforderungen.md) · [User Stories](user-stories.md) · [Stakeholder](stakeholder.md) · [Ziele](ziele.md) · [Interviewauswertung](erhebung/interview-gesamtauswertung-fuer-claude.md) · Requirements-Vorlesungsfolien (Abbildung 8: Use-Case-Diagramm; Tabelle 5: Beziehungstypen).
 
@@ -104,8 +104,9 @@ Use Cases beschreiben **fachliche Nutzerziele und Interaktionen**, nicht die Imp
 3. Die Turnierleitung gibt einen Namen ein und bestätigt.
 4. Das System prüft den Namen und zeigt das neue Turnier an.
 
-**Alternativen / Fehlerfälle:**
-- A1: Der Name fehlt oder besteht nur aus Leerzeichen → Das System erklärt den Fehler; es wird kein Turnier angelegt.
+**Alternativen / Fehlerfälle** (jeweils mit dem Schritt des Hauptszenarios, an dem sie abzweigen, und wohin der Ablauf danach geht):
+- **A1 (zu Schritt 4):** Der Name fehlt oder besteht nur aus Leerzeichen → Das System erklärt den Fehler; es wird kein Turnier angelegt. Weiter mit Schritt 3.
+- **A2 (zu Schritt 3):** Es ist bereits ein Turnier gespeichert → Das System fragt vor dem Ersetzen ausdrücklich nach (REQ-01, D-02). Bei Abbruch endet der Ablauf und das bisherige Turnier bleibt unverändert; bei Bestätigung weiter mit Schritt 4.
 
 **Nachbedingungen:**
 - Ein Turnier mit gültigem Namen ist angelegt und sichtbar.
@@ -131,9 +132,10 @@ Use Cases beschreiben **fachliche Nutzerziele und Interaktionen**, nicht die Imp
 3. Das System prüft bei Eingaben auf einen nicht leeren, im Turnier eindeutigen Namen.
 4. Das System aktualisiert die Mannschaftsliste.
 
-**Alternativen / Fehlerfälle:**
-- A1: Leerer oder doppelter Name → Hinweis und keine Übernahme.
-- A2: Ein Spielplan existiert bereits → Teamänderungen sind gesperrt; das System erläutert den Grund.
+**Alternativen / Fehlerfälle** (jeweils mit dem Schritt des Hauptszenarios, an dem sie abzweigen, und wohin der Ablauf danach geht):
+- **A1 (zu Schritt 3):** Leerer oder doppelter Name (ohne Beachtung der Groß-/Kleinschreibung, D-03) → Hinweis und keine Übernahme. Weiter mit Schritt 2.
+- **A2 (zu Schritt 2):** Ein Spielplan existiert bereits → Hinzufügen, Umbenennen und Entfernen sind gesperrt; das System erläutert den Grund (REQ-15). Der Ablauf endet.
+- **A3 (zu Schritt 3):** Beim Hinzufügen sind bereits 8 Mannschaften erfasst → die neunte wird mit Hinweis abgelehnt (D-05). Der Ablauf endet.
 
 **Nachbedingungen:**
 - Hinzufügen, Umbenennen oder Entfernen ist vor Spielplanerstellung gespeichert und sichtbar.
@@ -160,9 +162,10 @@ Use Cases beschreiben **fachliche Nutzerziele und Interaktionen**, nicht die Imp
 4. Das System erzeugt für n Teams genau n × (n − 1) / 2 verschiedene Begegnungen.
 5. Das System zeigt den Spielplan und sperrt anschließende Teamänderungen.
 
-**Alternativen / Fehlerfälle:**
-- A1: Weniger als 4 oder mehr als 8 Mannschaften → verständlicher Hinweis; kein Spielplan wird erzeugt.
-- A2: Ungerade Mannschaftszahl (z. B. 5) → alle unterschiedlichen Paarungen entstehen trotzdem; keine zweite Runde.
+**Alternativen / Fehlerfälle** (jeweils mit dem Schritt des Hauptszenarios, an dem sie abzweigen, und wohin der Ablauf danach geht):
+- **A1 (zu Schritt 3):** Weniger als 4 oder mehr als 8 Mannschaften → verständlicher Hinweis; kein Spielplan wird erzeugt. Der Ablauf endet.
+- **A2 (zu Schritt 4):** Ungerade Mannschaftszahl (z. B. 5) → alle unterschiedlichen Paarungen entstehen trotzdem; in jeder Spielrunde ist genau eine Mannschaft spielfrei (D-04); keine Rückrunde. Weiter mit Schritt 5.
+- **A3 (zu Schritt 2):** Es gibt bereits einen Spielplan → kein neuer Spielplan; das System nennt den Grund. Der Ablauf endet.
 
 **Nachbedingungen:**
 - Jede unterschiedliche Paarung liegt genau einmal als noch nicht gewertetes Spiel vor.
@@ -190,9 +193,10 @@ Use Cases beschreiben **fachliche Nutzerziele und Interaktionen**, nicht die Imp
 4. Das System prüft beide Zahlen (nichtnegative ganze Zahlen).
 5. Das System übernimmt den gültigen Endstand und aktualisiert die Tabelle (gemeinsame Abläufe UC-08 und UC-09).
 
-**Alternativen / Fehlerfälle:**
-- A1: Leere, negative oder nicht ganzzahlige Toreingabe → Eingabe ablehnen, bisheriger Datenstand unverändert.
-- A2: 0:0 → gültiges Unentschieden; beide Teams erhalten je einen Punkt.
+**Alternativen / Fehlerfälle** (jeweils mit dem Schritt des Hauptszenarios, an dem sie abzweigen, und wohin der Ablauf danach geht):
+- **A1 (zu Schritt 4):** Leere, negative oder nicht ganzzahlige Toreingabe → Eingabe ablehnen, bisheriger Datenstand unverändert (UC-10). Weiter mit Schritt 3.
+- **A2 (zu Schritt 4):** 0:0 → gültiges Unentschieden; beide Teams erhalten je einen Punkt. Weiter mit Schritt 5.
+- **A3 (zu Schritt 5):** Das Speichern im Browser schlägt fehl → verständliche Meldung; der zuletzt gespeicherte Stand bleibt erhalten, kein Erfolg wird angezeigt. Der Ablauf endet.
 
 **Nachbedingungen:**
 - Das gültige Ergebnis ist gespeichert und sichtbar.
@@ -219,9 +223,9 @@ Use Cases beschreiben **fachliche Nutzerziele und Interaktionen**, nicht die Imp
 4. Das System prüft die neuen Werte.
 5. Das System ersetzt den bisherigen Endstand und berechnet Tabelle/Statistiken neu (gemeinsame Abläufe UC-08 und UC-09).
 
-**Alternativen / Fehlerfälle:**
-- A1: Ungültige Eingabe → altes Ergebnis behalten und Fehler anzeigen.
-- A2: 2:1 wird in 1:1 geändert → vorherige drei Siegpunkte werden entfernt; beide Teams erhalten je einen Punkt.
+**Alternativen / Fehlerfälle** (jeweils mit dem Schritt des Hauptszenarios, an dem sie abzweigen, und wohin der Ablauf danach geht):
+- **A1 (zu Schritt 4):** Ungültige Eingabe → altes Ergebnis behalten und Fehler anzeigen (UC-10). Weiter mit Schritt 3.
+- **A2 (zu Schritt 5):** 2:1 wird in 1:1 geändert → vorherige drei Siegpunkte werden entfernt; beide Teams erhalten je einen Punkt. Der Ablauf endet regulär.
 
 **Nachbedingungen:**
 - Der neue Endstand ersetzt den alten.
@@ -249,10 +253,10 @@ Use Cases beschreiben **fachliche Nutzerziele und Interaktionen**, nicht die Imp
 3. Das System zeigt die Tabelle mit Platz, Team, SP, S, U, N, T, GT, TD und PKT.
 4. Das System sortiert absteigend nach Punkten, Tordifferenz und erzielten Toren.
 
-**Alternativen / Fehlerfälle:**
-- A1: Ein Spiel hat noch kein Ergebnis → es wird als ungewertet dargestellt.
-- A2: Identische Punkte, TD und Tore → beide Teams erhalten denselben Tabellenplatz; kein künstlich bestimmter Sieger.
-- A3: Eine Person sieht die Anzeige auf dem Gerät der Turnierleitung → kein eigenes Login und kein öffentliches Live-Portal erforderlich.
+**Alternativen / Fehlerfälle** (jeweils mit dem Schritt des Hauptszenarios, an dem sie abzweigen, und wohin der Ablauf danach geht):
+- **A1 (zu Schritt 2):** Ein Spiel hat noch kein Ergebnis → es wird als ungewertet dargestellt. Weiter mit Schritt 3.
+- **A2 (zu Schritt 4):** Identische Punkte, TD und Tore → beide Teams erhalten denselben Tabellenplatz (z. B. 1, 1, 3) und werden innerhalb der Gruppe alphabetisch angezeigt; kein künstlich bestimmter Sieger (D-01).
+- **A3 (zu Schritt 1):** Eine Person sieht die Anzeige auf dem Gerät der Turnierleitung → kein eigenes Login und kein öffentliches Live-Portal erforderlich. Weiter mit Schritt 2.
 
 **Nachbedingungen:**
 - Die aktuellen Begegnungen, gespeicherten Endstände und die nach Regelwerk sortierte Tabelle werden angezeigt; Daten ändern sich dabei nicht.
@@ -278,9 +282,10 @@ Use Cases beschreiben **fachliche Nutzerziele und Interaktionen**, nicht die Imp
 3. Das System stellt Turniername, Teams, Spielplan und Ergebnisse wieder her.
 4. Das System stellt daraus die aktuelle Tabelle dar.
 
-**Alternativen / Fehlerfälle:**
-- A1: Keine gespeicherten Turnierdaten vorhanden → die Anwendung bietet eine neue Turnieranlage an; keine Daten werden erfunden.
-- A2: Anderer Browser/anderes Gerät → identischer Datenstand ist nicht zugesagt.
+**Alternativen / Fehlerfälle** (jeweils mit dem Schritt des Hauptszenarios, an dem sie abzweigen, und wohin der Ablauf danach geht):
+- **A1 (zu Schritt 2):** Keine gespeicherten Turnierdaten vorhanden → die Anwendung bietet eine neue Turnieranlage an (weiter mit UC-01); keine Daten werden erfunden.
+- **A2 (zu Schritt 1):** Anderer Browser/anderes Gerät → identischer Datenstand ist nicht zugesagt. Der Ablauf endet.
+- **A3 (zu Schritt 2):** Die gespeicherten Daten sind beschädigt oder haben ein unbekanntes Format → verständliche Meldung; die Daten werden nicht still überschrieben. Ein neues Turnier ersetzt sie nur nach ausdrücklicher Bestätigung (UC-01, A2).
 
 **Nachbedingungen:**
 - Turniername, Teamliste, Spielplan und Endstände sind wieder sichtbar; die Tabelle passt zu den gespeicherten Ergebnissen.

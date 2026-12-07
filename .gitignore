@@ -1,0 +1,9 @@
+# Von npm installierte Pakete – werden mit "npm install" lokal erzeugt
+node_modules/
+
+# Mögliche Build-Ausgabe und Vite-Zwischenspeicher
+dist/
+.vite/
+
+# Protokolldateien von npm
+npm-debug.log*
