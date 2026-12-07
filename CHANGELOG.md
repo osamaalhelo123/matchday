@@ -17,6 +17,8 @@
 - Integrationstest `tests/integration/turnier-ablauf.test.js`: TurnierService, Domäne und Speicher-Adapter zusammen, inkl. Neuladen, Speicherfehler und beschädigter Daten (#34).
 - Automatisierter Browser-Systemtest `tests/system/browser-systemtest.mjs` für TC-01 bis TC-19 mit Playwright (nicht Teil von `npm test`) (#35).
 - Gegenproben am TurnierService (G-47 bis G-59, #33) und an der Oberfläche (G-60 bis G-71, #35); Teststatus je Testfall in `docs/traceability.md` §10.
+- Akzeptanztests `docs/testing/akzeptanztests.md`: alle 34 Akzeptanzkriterien und NFR-01 bis NFR-03 mit Prüfschritt, erwartetem Ergebnis, Testfall und Nachweis (#36).
+- Testbericht `docs/testing/testbericht.md` mit Ergebnissen je Testebene, Testabdeckung, Gegenproben, Befund F-01 und Abweichungen; Bug-Issue #50 für F-01 (#37).
 
 ### Geändert
 - Rückmeldung Prof. Petersen (06.12.2026): Komponentendiagramm mit TurnierService und getrennten Oberflächen-Komponenten; NFRs messbar formuliert und NFR-01 als Portabilität statt Kompatibilität eingeordnet; „Turnier anlegen“ (US-01, REQ-01, Akzeptanzkriterien) an einer Stelle zusammengeführt; Alternativabläufe der Use Cases mit Schrittbezug.
@@ -25,10 +27,10 @@
 - ESLint-Konfiguration: Node- und Browser-Globals für den Browser-Systemtest `tests/system/*.mjs` (#35).
 
 ### Behoben
-- F-01 (#29, #35): Bei „−1“ oder „1,5“ im Torfeld blockierte die eingebaute Browser-Prüfung das Absenden, sodass die Meldung der App am Spiel fehlte. Das Ergebnisformular prüft jetzt immer selbst (`novalidate`).
+- F-01 (#29, #35, Bug-Issue #50): Bei „−1“ oder „1,5“ im Torfeld blockierte die eingebaute Browser-Prüfung das Absenden, sodass die Meldung der App am Spiel fehlte. Das Ergebnisformular prüft jetzt immer selbst (`novalidate`).
 
 ### Stand und Einschränkungen
-- MVP-Umfang auf dem Arbeitsbranch implementiert. Phase 5: Unit-, Integrations- und Browser-Systemtests bei Claude bestanden (TL-21 bis TL-25); offen sind der Lauf auf dem neuen Stand unter Windows, TC-18 in Edge und der Akzeptanztest TC-20.
+- MVP-Umfang auf dem Arbeitsbranch implementiert. Phase 5: 199 von 199 Tests und Lint bei Claude und unter Windows bestanden (TL-26, TL-30), Browser-Systemtest 19 von 19 (TL-24), TC-20 mit Testperson bestanden (TL-29), TC-18 in Edge geprüft (TL-28). Offen sind die NFR-01-Restpunkte: Chrome unter Windows, Umbenennen/Entfernen in Edge, Browser-Versionen.
 - Projektgerüst am 03.12.2026 vom Projektverantwortlichen unter Windows geprüft (`npm install`, `npm run dev`, `npm test`, `npm run lint` erfolgreich).
 - Unit-Tests zu #24 am 03.12.2026 von Claude und vom Projektverantwortlichen unter Windows ausgeführt: jeweils 54 von 54 bestanden; `npm run lint` ohne Fehler (siehe `docs/testing/testprotokoll.md`).
 - D-05 und #25 am 03.12.2026 von Claude und vom Projektverantwortlichen unter Windows geprüft: jeweils 86 von 86 Tests bestanden; `npm run lint` ohne Fehler (TL-11, TL-12).
