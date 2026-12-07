@@ -123,11 +123,13 @@ describe('Gesamtablauf über Service und Speicher (TC-01 bis TC-15)', () => {
     assert.equal(daten.turnier.status, 'spielplan_erstellt');
   });
 
-  test('Ersetzen mit Bestätigung: turnier-002 ohne Mannschaften, auch nach dem Neuladen (D-02, TC-01)', () => {
+  test('Ersetzen: ohne Bestätigung bleibt alles samt Spielrunden und Ergebnis, mit Bestätigung turnier-002 (D-02, TC-01, AK-09-05)', () => {
     const speicher = speicherAttrappe();
     const service = turnierMitSpielplan(speicher);
+    const vorher = service.ergebnisSetzen(service.zustandLesen().turnier.spiele[0].id, 2, 1);
     assert.throws(() => service.turnierAnlegen('Hallencup'), fehler(FEHLER_CODE.ERSATZ_NICHT_BESTAETIGT));
-    assert.equal(neuLaden(speicher).zustandLesen().turnier.name, 'Freitagscup');
+    assert.deepEqual(service.zustandLesen(), vorher);
+    assert.deepEqual(neuLaden(speicher).zustandLesen(), vorher);
 
     service.turnierAnlegen('Hallencup', true);
     const geladen = neuLaden(speicher).zustandLesen().turnier;
