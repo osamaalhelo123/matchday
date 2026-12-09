@@ -1,4 +1,4 @@
-// Prüft das Projektgerüst (#23) gegen die Vorgaben aus docs/design/startweg.md §4.
+// Prüft das Projektgerüst (#23) gegen die Vorgaben aus docs/design/07_startweg.md §4.
 // Diese Tests brauchen keine installierten npm-Pakete und laufen mit "npm test".
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

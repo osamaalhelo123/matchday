@@ -1,5 +1,5 @@
 /**
- * LocalStorageAdapter (Klassendiagramm; ADR-02; datenmodell.md §3 bis §5; REQ-14, REQ-17).
+ * LocalStorageAdapter (Klassendiagramm; ADR-02; 02_datenmodell.md §3 bis §5; REQ-14, REQ-17).
  *
  * Speichert genau ein Turnier als JSON im Browser-Speicher unter einem festen Schlüssel (D-02)
  * und liest es beim nächsten Start wieder ein. Erfüllt den Vertrag `TurnierRepository`.
@@ -16,10 +16,10 @@
 import { SPEICHER_FEHLER_CODE, SpeicherFehler } from './speicher-fehler.js';
 import { findeStrukturfehler } from './turnier-struktur.js';
 
-/** Fester Schlüssel im Browser-Speicher (datenmodell.md §3). */
+/** Fester Schlüssel im Browser-Speicher (02_datenmodell.md §3). */
 export const SPEICHER_SCHLUESSEL = 'matchday.turnier.v1';
 
-/** Version des gespeicherten Formats (datenmodell.md §4). */
+/** Version des gespeicherten Formats (02_datenmodell.md §4). */
 export const SCHEMA_VERSION = 1;
 
 const HINWEIS_UNVERAENDERT = 'Die gespeicherten Daten wurden nicht verändert.';

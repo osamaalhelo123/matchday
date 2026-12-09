@@ -2,15 +2,15 @@
 
 **Stand:** 09.12.2026  
 **Status:** **Abgeschlossen (Phase 7, Issue #42).** Jede aktive Anforderung ist von ihrer Quelle über Architektur, Entwurf und Code bis zum ausgeführten Test verfolgbar.  
-**Ablage:** `docs/traceability.md`
+**Ablage:** `docs/03_traceability.md`
 
 ## 1. Zweck und Leseregeln
 
 Die Matrix verbindet **Ziel → User Story → Anforderung → Use Case → Architektur (ADR, Komponente) → Entwurf → Code → Testfall → Ergebnis**.
 
 - **IDs:** Ziele `Z…`, Stories `US-xx` mit Akzeptanzkriterien `AK-xx-yy`, Anforderungen `REQ-01` bis `REQ-17` und `NFR-01` bis `NFR-03`, Use Cases `UC-xx`, Architekturentscheidungen `ADR-01` bis `ADR-03`, Detailentscheidungen `D-01` bis `D-05`, Testfälle `TC-01` bis `TC-20`, Änderungsanforderung `CR-01`. IDs werden nie neu vergeben.
-- **Quellen:** [Anforderungen](requirements/anforderungen.md), [User Stories](requirements/user-stories.md), [Use Cases](requirements/use-cases.md), [Qualitätsanforderungen](requirements/nichtfunktional.md); Interviewbezüge stehen in den Anforderungen und der [Priorisierung](requirements/priorisierung.md). Die Interviews `INT-01` bis `INT-03` bleiben unverändert.
-- **Ergebnisse:** Jeder Testlauf steht mit Datum, Umgebung und Commit im [Testprotokoll](testing/testprotokoll.md). **U-C** = Claude, **U-W** = Projektverantwortlicher unter Windows. „BST“ = automatisierter Browser-Systemtest `tests/system/browser-systemtest.mjs`.
+- **Quellen:** [Anforderungen](requirements/05_anforderungen.md), [User Stories](requirements/04_user-stories.md), [Use Cases](requirements/06_use-cases.md), [Qualitätsanforderungen](requirements/07_nichtfunktional.md); Interviewbezüge stehen in den Anforderungen und der [Priorisierung](requirements/09_priorisierung.md). Die Interviews `INT-01` bis `INT-03` bleiben unverändert.
+- **Ergebnisse:** Jeder Testlauf steht mit Datum, Umgebung und Commit im [Testprotokoll](testing/02_testprotokoll.md). **U-C** = Claude, **U-W** = Projektverantwortlicher unter Windows. „BST“ = automatisierter Browser-Systemtest `tests/system/browser-systemtest.mjs`.
 - **Frühere Fassungen** dieser Matrix mit dem schrittweisen Planungs- und Umsetzungsstand liegen in der Git-Historie (Tags `v0.1` bis `v0.3`).
 
 ## 2. Anforderung → Quelle und Testfall
@@ -40,24 +40,24 @@ Die Matrix verbindet **Ziel → User Story → Anforderung → Use Case → Arch
 
 ## 3. Anforderung → Architektur und Detailentwurf
 
-Architekturentscheidungen: [ADR-01](architecture/adr/ADR-01-schichtenarchitektur.md) Schichtenarchitektur, [ADR-02](architecture/adr/ADR-02-lokale-speicherung.md) lokale Speicherung hinter einer Repository-Schnittstelle, [ADR-03](architecture/adr/ADR-03-javascript-ohne-framework.md) JavaScript ohne Framework. Komponenten: [Komponenten und Schnittstellen](architecture/komponenten.md) mit Komponentendiagramm.
+Architekturentscheidungen: [ADR-01](architecture/adr/ADR-01-schichtenarchitektur.md) Schichtenarchitektur, [ADR-02](architecture/adr/ADR-02-lokale-speicherung.md) lokale Speicherung hinter einer Repository-Schnittstelle, [ADR-03](architecture/adr/ADR-03-javascript-ohne-framework.md) JavaScript ohne Framework. Komponenten: [Komponenten und Schnittstellen](architecture/02_komponenten.md) mit Komponentendiagramm.
 
 | Anforderung | ADR | Komponente(n) | Entwurf |
 |---|---|---|---|
-| REQ-01; D-02 | ADR-01, ADR-03 | TurnierAnsicht, TurnierService, Fachobjekte & Validierung | [Klassendiagramm](design/klassendiagramm.md), [Datenmodell](design/datenmodell.md) §5, [UI-Entwurf](design/ui-entwurf.md) §2.3 (Ersetzen-Dialog) |
-| REQ-02 bis REQ-04; D-03, D-05 | ADR-01 | TurnierAnsicht, TurnierService, Fachobjekte & Validierung | [Klassendiagramm](design/klassendiagramm.md) §3, [UI-Entwurf](design/ui-entwurf.md) §2.3 |
-| REQ-05, REQ-06; D-04 | ADR-01 | SpielplanGenerator, Fachobjekte & Validierung | [Spielplan-Ablauf](design/ablauf-spielplan.md), [Datenmodell](design/datenmodell.md) (`runde`) |
-| REQ-07 | ADR-01, ADR-03 | SpielplanAnsicht | [UI-Entwurf](design/ui-entwurf.md) §2.4 |
-| REQ-08, REQ-09 | ADR-01, ADR-02 | SpielplanAnsicht, TurnierService, Fachobjekte & Validierung, LocalStorageAdapter | [Ergebnis-Ablauf](design/ablauf-ergebnis-eintragen.md), [UI-Entwurf](design/ui-entwurf.md) §2.5 |
-| REQ-10 bis REQ-13; D-01 | ADR-01 | TabellenRechner, TabellenAnsicht | [Klassendiagramm](design/klassendiagramm.md), [Datenmodell](design/datenmodell.md) (Tabelle wird nicht gespeichert), [UI-Entwurf](design/ui-entwurf.md) §2.6 |
-| REQ-14; D-02 | ADR-02 | LocalStorageAdapter (ITurnierRepository) | [Datenmodell](design/datenmodell.md) §3 bis §5 |
-| REQ-15 | ADR-01 | TurnierService, Fachobjekte & Validierung, TurnierAnsicht | [Klassendiagramm](design/klassendiagramm.md) (Status), [UI-Entwurf](design/ui-entwurf.md) §2.3 |
-| REQ-16, REQ-17 | ADR-02, ADR-03 | Startmodul, Browser-API `localStorage` | [Startweg](design/startweg.md), [Verteilung](architecture/verteilung.md) |
-| NFR-01 bis NFR-03 | ADR-01, ADR-02, ADR-03 | alle | [Qualitätsszenarien](architecture/qualitaetsszenarien.md) QS-01 bis QS-03, [ADR↔NFR-Zuordnung](architecture/adr-nfr-mapping.md), [Entwurfsprinzipien](design/entwurfsprinzipien.md) |
+| REQ-01; D-02 | ADR-01, ADR-03 | TurnierAnsicht, TurnierService, Fachobjekte & Validierung | [Klassendiagramm](design/01_klassendiagramm.md), [Datenmodell](design/02_datenmodell.md) §5, [UI-Entwurf](design/06_ui-entwurf.md) §2.3 (Ersetzen-Dialog) |
+| REQ-02 bis REQ-04; D-03, D-05 | ADR-01 | TurnierAnsicht, TurnierService, Fachobjekte & Validierung | [Klassendiagramm](design/01_klassendiagramm.md) §3, [UI-Entwurf](design/06_ui-entwurf.md) §2.3 |
+| REQ-05, REQ-06; D-04 | ADR-01 | SpielplanGenerator, Fachobjekte & Validierung | [Spielplan-Ablauf](design/03_ablauf-spielplan.md), [Datenmodell](design/02_datenmodell.md) (`runde`) |
+| REQ-07 | ADR-01, ADR-03 | SpielplanAnsicht | [UI-Entwurf](design/06_ui-entwurf.md) §2.4 |
+| REQ-08, REQ-09 | ADR-01, ADR-02 | SpielplanAnsicht, TurnierService, Fachobjekte & Validierung, LocalStorageAdapter | [Ergebnis-Ablauf](design/04_ablauf-ergebnis-eintragen.md), [UI-Entwurf](design/06_ui-entwurf.md) §2.5 |
+| REQ-10 bis REQ-13; D-01 | ADR-01 | TabellenRechner, TabellenAnsicht | [Klassendiagramm](design/01_klassendiagramm.md), [Datenmodell](design/02_datenmodell.md) (Tabelle wird nicht gespeichert), [UI-Entwurf](design/06_ui-entwurf.md) §2.6 |
+| REQ-14; D-02 | ADR-02 | LocalStorageAdapter (ITurnierRepository) | [Datenmodell](design/02_datenmodell.md) §3 bis §5 |
+| REQ-15 | ADR-01 | TurnierService, Fachobjekte & Validierung, TurnierAnsicht | [Klassendiagramm](design/01_klassendiagramm.md) (Status), [UI-Entwurf](design/06_ui-entwurf.md) §2.3 |
+| REQ-16, REQ-17 | ADR-02, ADR-03 | Startmodul, Browser-API `localStorage` | [Startweg](design/07_startweg.md), [Verteilung](architecture/03_verteilung.md) |
+| NFR-01 bis NFR-03 | ADR-01, ADR-02, ADR-03 | alle | [Qualitätsszenarien](architecture/04_qualitaetsszenarien.md) QS-01 bis QS-03, [ADR↔NFR-Zuordnung](architecture/05_adr-nfr-mapping.md), [Entwurfsprinzipien](design/05_entwurfsprinzipien.md) |
 
 ## 4. Anforderung → Code → automatisierte Tests
 
-Pfade relativ zu `src/` bzw. `tests/`. Die Zuordnung der Komponenten zu Dateien steht auch in [Komponenten](architecture/komponenten.md) §2 und im [Klassendiagramm](design/klassendiagramm.md) §7.
+Pfade relativ zu `src/` bzw. `tests/`. Die Zuordnung der Komponenten zu Dateien steht auch in [Komponenten](architecture/02_komponenten.md) §2 und im [Klassendiagramm](design/01_klassendiagramm.md) §7.
 
 | Anforderung | Oberfläche (`ui/`) | Anwendungssteuerung (`app/turnier-service.js`) | Domäne / Speicher | Unit | Integration | System (BST) |
 |---|---|---|---|---|---|---|
@@ -89,13 +89,13 @@ Pfade relativ zu `src/` bzw. `tests/`. Die Zuordnung der Komponenten zu Dateien 
 
 | Änderungsdokument | Entscheidung | Betroffene REQ | Use Cases | Entwurf / Code | Testfälle | Stand |
 |---|---|---|---|---|---|---|
-| [CR-01](change-request.md) | 4–8 Teams, einfache Liga, Sperre nach Spielplan | REQ-05, REQ-06, REQ-15 | UC-02, UC-03, UC-11 | Spielplan-Ablauf, Klassendiagramm (Status); `konstanten.js`, `domaenen-validierung.js`, `spielplan-generator.js`, `turnier-service.js`, `turnier-ansicht.js` | TC-05, TC-06, TC-15 (TC-CR01-01 bis -06) | **umgesetzt und geprüft** |
+| [CR-01](02_change-request.md) | 4–8 Teams, einfache Liga, Sperre nach Spielplan | REQ-05, REQ-06, REQ-15 | UC-02, UC-03, UC-11 | Spielplan-Ablauf, Klassendiagramm (Status); `konstanten.js`, `domaenen-validierung.js`, `spielplan-generator.js`, `turnier-service.js`, `turnier-ansicht.js` | TC-05, TC-06, TC-15 (TC-CR01-01 bis -06) | **umgesetzt und geprüft** |
 
 Laut Mitteilung von Prof. Petersen vom 01.12.2026 wird keine zusätzliche externe Änderungsanforderung gestellt. CR-01 dokumentiert die eigene Umfangsentscheidung vom 18.11.2026.
 
 ## 7. Teststatus je Testfall
 
-Erwartete Ergebnisse: [Testkonzept](testing/testkonzept.md) §6. Abgleich mit allen Akzeptanzkriterien: [Akzeptanztests](testing/akzeptanztests.md). Zusammenfassung: [Testbericht](testing/testbericht.md).
+Erwartete Ergebnisse: [Testkonzept](testing/01_testkonzept.md) §6. Abgleich mit allen Akzeptanzkriterien: [Akzeptanztests](testing/03_akzeptanztests.md). Zusammenfassung: [Testbericht](testing/04_testbericht.md).
 
 Unit- und Integrationstests (199) liefen in U-C und U-W bestanden (TL-26, TL-30), ESLint fehlerfrei. Der BST lief in U-C (TL-24). Die Spalte U-W nennt nur, was der Projektverantwortliche **ausdrücklich** gemeldet hat.
 
@@ -125,7 +125,7 @@ Unit- und Integrationstests (199) liefen in U-C und U-W bestanden (TL-26, TL-30)
 ## 8. Vollständigkeitsprüfung (09.12.2026)
 
 - Alle **17 REQ** und **3 NFR** haben Ziel, Use Case, Architektur- und Entwurfsbezug, Code und mindestens einen ausgeführten Testfall (§2 bis §4, §7).
-- Alle **34 Akzeptanzkriterien** sind mit ausgeführten Tests belegt ([Akzeptanztests](testing/akzeptanztests.md)).
+- Alle **34 Akzeptanzkriterien** sind mit ausgeführten Tests belegt ([Akzeptanztests](testing/03_akzeptanztests.md)).
 - **Gegenproben:** 71 von 71 absichtlich eingebauten Fehlern wurden erkannt (G-01 bis G-71, Testprotokoll §3).
 - **Befunde:** F-01 als Issue #50 erfasst, behoben und bestätigt; keine offenen Fehler.
 - **Verweise:** Alle relativen Links im Repository wurden am 09.12.2026 automatisch geprüft (Abschlusskontrolle).

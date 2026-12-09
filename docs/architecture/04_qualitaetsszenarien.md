@@ -2,7 +2,7 @@
 
 **Stand:** 30.11.2026  
 **Status:** Architekturentwurf – Prüfkriterien sind Ziele, keine gemessenen Testergebnisse  
-**Quellen:** [`../requirements/nichtfunktional.md`](../requirements/nichtfunktional.md), [`../requirements/anforderungen.md`](../requirements/anforderungen.md), Architekturfolien Prof. Petersen (ISO/IEC 25010, ADD und ATAM).
+**Quellen:** [`../requirements/07_nichtfunktional.md`](../requirements/07_nichtfunktional.md), [`../requirements/05_anforderungen.md`](../requirements/05_anforderungen.md), Architekturfolien Prof. Petersen (ISO/IEC 25010, ADD und ATAM).
 
 ## 1. Zweck und Vorgehen
 

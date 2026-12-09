@@ -2,8 +2,8 @@
 
 **Modul:** Software Engineering · Hochschule Flensburg · WS 2026/27  
 **Überarbeitung:** 27.11.2026, 06.12.2026 · **Status:** korrigiert nach Professorengesprächen vom 20.11.2026 und Anfang Dezember 2026 (jeder Alternativablauf nennt jetzt den Schritt des Hauptszenarios, an dem er abzweigt)  
-**Ablage:** `docs/requirements/use-cases.md`  
-**Grundlagen:** [Anforderungen](anforderungen.md) · [User Stories](user-stories.md) · [Stakeholder](stakeholder.md) · [Ziele](ziele.md) · [Interviewauswertung](erhebung/interview-gesamtauswertung-fuer-claude.md) · Requirements-Vorlesungsfolien (Abbildung 8: Use-Case-Diagramm; Tabelle 5: Beziehungstypen).
+**Ablage:** `docs/requirements/06_use-cases.md`  
+**Grundlagen:** [Anforderungen](05_anforderungen.md) · [User Stories](04_user-stories.md) · [Stakeholder](02_stakeholder.md) · [Ziele](03_ziele.md) · [Interviewauswertung](erhebung/interview-gesamtauswertung-fuer-claude.md) · Requirements-Vorlesungsfolien (Abbildung 8: Use-Case-Diagramm; Tabelle 5: Beziehungstypen).
 
 ## 1. Ziel und Umfang
 
@@ -26,7 +26,7 @@ Use Cases beschreiben **fachliche Nutzerziele und Interaktionen**, nicht die Imp
 
 ![MatchDay UML-Use-Case-Diagramm mit Generalisierung, include und extend](use-case-diagramm.png)
 
-**Hinweis zur GitHub-Anzeige:** Die Bilddatei `use-case-diagramm.png` muss im **selben Ordner** wie `use-cases.md` liegen. Das Diagramm ist als UML-Grafik mit Akteur, Systemgrenze, Anwendungsfall-Ovalen sowie Beziehungspfeilen gezeichnet, nicht als bloßer Flowchart.
+**Hinweis zur GitHub-Anzeige:** Die Bilddatei `use-case-diagramm.png` muss im **selben Ordner** wie `06_use-cases.md` liegen. Das Diagramm ist als UML-Grafik mit Akteur, Systemgrenze, Anwendungsfall-Ovalen sowie Beziehungspfeilen gezeichnet, nicht als bloßer Flowchart.
 
 ### 3.1 So sind die Beziehungen zu lesen
 
@@ -300,7 +300,7 @@ Use Cases beschreiben **fachliche Nutzerziele und Interaktionen**, nicht die Imp
 - **UML vs. spätere Technik:** Die Use Cases sind Anforderungssicht. Ob die Anwendung JavaScript-Funktionen, Module oder Klassen verwendet, entscheiden Architektur und Design. UML-Use-Case-Pfeile sind keine Funktionsaufrufe im Programmcode.
 - **Fehlerfälle:** Beim Misserfolg von UC-08 wird UC-10 ausgelöst; UC-09 darf dann keine Punkte verändern.
 - **Daten:** Nur ein Gerät / derselbe lokale Browser; keine Cloud-Synchronisierung. REQ-17 betrifft die Offline-Nutzbarkeit nach lokalem Start.
-- **Ausblick:** In Phase 3 können UC-03 und UC-04/05 als zwei Aktivitäts-/Sequenzdiagramme vertieft werden. Testfälle bekommen später TC-IDs und werden in `docs/traceability.md` verbunden.
+- **Ausblick:** In Phase 3 können UC-03 und UC-04/05 als zwei Aktivitäts-/Sequenzdiagramme vertieft werden. Testfälle bekommen später TC-IDs und werden in `docs/03_traceability.md` verbunden.
 - **Fachliche Prüfung:** Professorenfeedback vom 20.11.2026 und Requirements-Folien zur Assoziation, Generalisierung, `«include»` und `«extend»` wurden berücksichtigt. Die konkrete Zuordnung der Fälle ist ein fachlicher **Entwurf**, der vor dem Tag v0.1 vom Projektverfasser geprüft werden muss.
 
 **KI-Nutzung:** ChatGPT hat die UML-Beziehungen und die Darstellungsdatei aus den bestehenden sieben UC-Beschreibungen und den Anforderungen neu strukturiert. Keine Implementierung oder Tests durchgeführt. Der Projektverfasser prüft und übernimmt die Ergebnisse selbst.

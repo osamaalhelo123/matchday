@@ -2,7 +2,7 @@
 
 **Projekt:** MatchDay · Software Engineering · WS 2026/27  
 **Stand:** 20.11.2026 · **Status:** Phase 1 – Entwurf zur Prüfung  
-**Ablage:** `docs/requirements/glossar.md`
+**Ablage:** `docs/requirements/08_glossar.md`
 
 ## Zweck
 
@@ -73,9 +73,9 @@ Dieses Glossar legt zentrale Begriffe eindeutig fest, damit Interviews, Anforder
 
 ## Quellen und Geltung
 
-- [Detaillierte Anforderungen](anforderungen.md): vor allem REQ-01 bis REQ-16 und die bestätigten Entscheidungen vom 18.11.2026.
-- [User Stories](user-stories.md), [Use Cases](use-cases.md), [Nichtfunktionale Anforderungen](nichtfunktional.md).
-- [Interviewauswertung](erhebung/interview-gesamtauswertung-fuer-claude.md) (INT-01 bis INT-03) und [Stakeholder](stakeholder.md).
+- [Detaillierte Anforderungen](05_anforderungen.md): vor allem REQ-01 bis REQ-16 und die bestätigten Entscheidungen vom 18.11.2026.
+- [User Stories](04_user-stories.md), [Use Cases](06_use-cases.md), [Nichtfunktionale Anforderungen](07_nichtfunktional.md).
+- [Interviewauswertung](erhebung/interview-gesamtauswertung-fuer-claude.md) (INT-01 bis INT-03) und [Stakeholder](02_stakeholder.md).
 - Offizielle Projektaufgabe, WS 2026/27, insbesondere Anforderungen an nachvollziehbare Dokumentation und eindeutige IDs.
 
 **Hinweis:** Fachliche Definitionen sind Vereinheitlichungen für das Projekt, keine wörtlichen Interviewzitate. Bei späteren Änderungen werden Glossar, Anforderungen und Tests konsistent aktualisiert.

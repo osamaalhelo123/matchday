@@ -5,7 +5,7 @@ MatchDay – Software Engineering Projekt, Hochschule Flensburg, WS 2026/27
 
 MatchDay ist eine lokal nutzbare Webanwendung zur Organisation kleiner Hobby-Fußballligen. Eine Turnierleitung soll Mannschaften verwalten, einen Spielplan erstellen, Ergebnisse eintragen oder korrigieren und eine automatisch berechnete Ligatabelle anzeigen können.
 
-> **Projektstand (06.12.2026):** Anforderungen, Architektur und Detailentwurf sind dokumentiert (Meilenstein `v0.2`). Auf dem Branch `phase-4-implementierung` ist der MVP-Umfang implementiert: Fachlogik, Speicherung, TurnierService und Oberfläche. Die Prüfung des Gesamtablaufs auf dem Windows-PC des Projektverantwortlichen und die systematischen Tests (Phase 5) stehen noch aus; siehe [Testprotokoll](docs/testing/testprotokoll.md).
+> **Projektstand (06.12.2026):** Anforderungen, Architektur und Detailentwurf sind dokumentiert (Meilenstein `v0.2`). Auf dem Branch `phase-4-implementierung` ist der MVP-Umfang implementiert: Fachlogik, Speicherung, TurnierService und Oberfläche. Die Prüfung des Gesamtablaufs auf dem Windows-PC des Projektverantwortlichen und die systematischen Tests (Phase 5) stehen noch aus; siehe [Testprotokoll](docs/testing/02_testprotokoll.md).
 
 ## Funktionsumfang (MVP)
 
@@ -29,7 +29,7 @@ MatchDay ist eine lokal nutzbare Webanwendung zur Organisation kleiner Hobby-Fu�
 | Lokaler Entwicklungsserver | Vite (als Entwicklungswerkzeug, **kein** Frontend-Framework) |
 | Qualitätssicherung | Automatisierte Unit-Tests, ergänzend Integrations-, System- und Akzeptanztests |
 
-Die Architekturentscheidungen sind als [ADR-01 bis ADR-03](docs/architecture/adr/) dokumentiert, die Komponenten im [Komponentendiagramm](docs/architecture/komponenten.md).
+Die Architekturentscheidungen sind als [ADR-01 bis ADR-03](docs/architecture/adr/) dokumentiert, die Komponenten im [Komponentendiagramm](docs/architecture/02_komponenten.md).
 
 ### Projektstruktur
 
@@ -60,7 +60,7 @@ npm run lint     # Code mit ESLint prüfen
 
 Der Server wird im Terminal mit `Strg + C` beendet. Ist Port 5173 bereits belegt, bricht Vite mit einer Fehlermeldung ab, statt auf einen anderen Port zu wechseln – sonst wären die im Browser gespeicherten Daten unter der neuen Adresse nicht sichtbar. Unter Windows-PowerShell können die Befehle bei Bedarf als `npm.cmd install` usw. aufgerufen werden.
 
-**Geprüft am 03.12.2026** auf dem Branch `phase-4-implementierung` (Windows, Node.js v26.14.0, npm 11.21.3): Installation, Start, Tests und Lint erfolgreich (damals mit dem Projektgerüst). Details stehen im [lokalen Startweg](docs/design/startweg.md#6-umsetzungsstand-in-phase-4-nachtrag-03122026) und im [Testprotokoll](docs/testing/testprotokoll.md).
+**Geprüft am 03.12.2026** auf dem Branch `phase-4-implementierung` (Windows, Node.js v26.14.0, npm 11.21.3): Installation, Start, Tests und Lint erfolgreich (damals mit dem Projektgerüst). Details stehen im [lokalen Startweg](docs/design/07_startweg.md#6-umsetzungsstand-in-phase-4-nachtrag-03122026) und im [Testprotokoll](docs/testing/02_testprotokoll.md).
 
 ## Bedienung
 
@@ -80,11 +80,11 @@ Alle Daten bleiben nach dem Neuladen der Seite erhalten, solange derselbe Browse
 | Architektur, Diagramme und ADRs | [`docs/architecture/`](docs/architecture/) |
 | Klassendiagramm, Abläufe, Datenmodell und UI-Entwurf | [`docs/design/`](docs/design/) |
 | UI-Referenz (Schwarz-Grün-Design) | [`docs/design/ui-referenz.png`](docs/design/ui-referenz.png) |
-| Coding-Standard | [`docs/coding-standard.md`](docs/coding-standard.md) |
-| Traceability-Matrix | [`docs/traceability.md`](docs/traceability.md) |
-| KI-Nutzung | [`docs/ki-nutzung.md`](docs/ki-nutzung.md) |
+| Coding-Standard | [`docs/01_coding-standard.md`](docs/01_coding-standard.md) |
+| Traceability-Matrix | [`docs/03_traceability.md`](docs/03_traceability.md) |
+| KI-Nutzung | [`docs/05_ki-nutzung.md`](docs/05_ki-nutzung.md) |
 | Versionshistorie | [`CHANGELOG.md`](CHANGELOG.md) |
-| Tests und Testdokumentation | [`tests/`](tests/); [Testkonzept](docs/testing/testkonzept.md), [Testprotokoll](docs/testing/testprotokoll.md), [Akzeptanztests](docs/testing/akzeptanztests.md), [Testbericht](docs/testing/testbericht.md) |
+| Tests und Testdokumentation | [`tests/`](tests/); [Testkonzept](docs/testing/01_testkonzept.md), [Testprotokoll](docs/testing/02_testprotokoll.md), [Akzeptanztests](docs/testing/03_akzeptanztests.md), [Testbericht](docs/testing/04_testbericht.md) |
 
 ## Entwicklungsstand und Meilensteine
 
@@ -104,4 +104,4 @@ Turnierdaten werden im `localStorage` des verwendeten Browsers gespeichert (Schl
 
 ## KI-Unterstützung
 
-ChatGPT und Claude unterstützen bei Planung, Dokumentation bzw. Implementierung. Art und Umfang der Unterstützung sowie eigene Entscheidungen, Überprüfungen und Änderungen werden in [`docs/ki-nutzung.md`](docs/ki-nutzung.md) dokumentiert. Automatisierte Tests werden erst dann als bestanden bezeichnet, wenn sie tatsächlich ausgeführt wurden.
+ChatGPT und Claude unterstützen bei Planung, Dokumentation bzw. Implementierung. Art und Umfang der Unterstützung sowie eigene Entscheidungen, Überprüfungen und Änderungen werden in [`docs/05_ki-nutzung.md`](docs/05_ki-nutzung.md) dokumentiert. Automatisierte Tests werden erst dann als bestanden bezeichnet, wenn sie tatsächlich ausgeführt wurden.

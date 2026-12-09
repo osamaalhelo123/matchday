@@ -1,4 +1,4 @@
-/* MatchDay – Gestaltung nach Design A (docs/design/ui-entwurf.md §3–§6):
+/* MatchDay – Gestaltung nach Design A (docs/design/06_ui-entwurf.md §3–§6):
    dunkler Hintergrund, dunkle Karten, helle Texte, grüne Akzente (#3BF15B).
    Keine externen Schriften oder Bilder (offline nutzbar, REQ-17). */
 :root {
@@ -521,7 +521,7 @@ dialog::backdrop {
   gap: 0.5rem;
 }
 
-/* ---------- Schmale Bildschirme (ui-entwurf.md §4) ---------- */
+/* ---------- Schmale Bildschirme (06_ui-entwurf.md §4) ---------- */
 @media (max-width: 900px) {
   .raster {
     grid-template-columns: 1fr;

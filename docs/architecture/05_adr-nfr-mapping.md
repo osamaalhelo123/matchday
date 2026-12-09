@@ -1,7 +1,7 @@
 # MatchDay – Zuordnung Architekturentscheidungen zu Qualitätsanforderungen
 
 **Stand:** 30.11.2026 · **Status:** Architekturentwurf  
-**Quelle:** [`qualitaetsszenarien.md`](qualitaetsszenarien.md), [`../requirements/nichtfunktional.md`](../requirements/nichtfunktional.md).
+**Quelle:** [`04_qualitaetsszenarien.md`](04_qualitaetsszenarien.md), [`../requirements/07_nichtfunktional.md`](../requirements/07_nichtfunktional.md).
 
 ## 1. ADR ↔ aktive NFR
 
@@ -19,10 +19,10 @@
 | **REQ-08–13** Ergebnisse / Tabelle | ADR-01 | Validierung und TabellenRechner getrennt von DOM. |
 | **REQ-14** Datenerhalt | ADR-02 | Lokaler Browser-Speicher über Repository-Vertrag. |
 | **REQ-15** Teamsperre | ADR-01 | Zentrale Geschäftsregel in Anwendungssteuerung. |
-| **REQ-16/17** Kein Login / offline | ADR-03 und [`verteilung.md`](verteilung.md) | Browser-App ohne externe Laufzeit-Dienste. |
+| **REQ-16/17** Kein Login / offline | ADR-03 und [`03_verteilung.md`](03_verteilung.md) | Browser-App ohne externe Laufzeit-Dienste. |
 
 ## 3. Offene Nachweise
 
 - Die Zuordnung belegt eine **Architekturbegründung**, noch keine reale Erfüllung. Die tatsächlichen Tests erfolgen erst nach der Implementierung.
-- In `docs/traceability.md` nach Freigabe der Architektur die **ADR-IDs als neue Spalte/Verweise** ergänzen; bestehende REQ-/NFR-IDs unverändert lassen.
+- In `docs/03_traceability.md` nach Freigabe der Architektur die **ADR-IDs als neue Spalte/Verweise** ergänzen; bestehende REQ-/NFR-IDs unverändert lassen.
 - Keine Verweise auf gelöschte `NFR-04` bis `NFR-07`: Sie sind nach Professorenfeedback **keine aktiven NFRs** mehr.

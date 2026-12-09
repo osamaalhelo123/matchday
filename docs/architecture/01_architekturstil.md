@@ -1,7 +1,7 @@
 # MatchDay – Architekturstil und Alternativen
 
 **Stand:** 30.11.2026 · **Status:** angenommener Architekturentwurf für Phase 2  
-**Quellen:** [`qualitaetsszenarien.md`](qualitaetsszenarien.md), [`../requirements/anforderungen.md`](../requirements/anforderungen.md), [`../requirements/nichtfunktional.md`](../requirements/nichtfunktional.md), Softwarearchitektur-Folien (Schichten, Komponentendiagramm, ADR).
+**Quellen:** [`04_qualitaetsszenarien.md`](04_qualitaetsszenarien.md), [`../requirements/05_anforderungen.md`](../requirements/05_anforderungen.md), [`../requirements/07_nichtfunktional.md`](../requirements/07_nichtfunktional.md), Softwarearchitektur-Folien (Schichten, Komponentendiagramm, ADR).
 
 ## 1. Kontext
 
@@ -55,6 +55,6 @@ flowchart TD
 ## 6. Architekturnachweis
 
 **ADRs:** [ADR-01](adr/ADR-01-schichtenarchitektur.md), [ADR-02](adr/ADR-02-lokale-speicherung.md), [ADR-03](adr/ADR-03-javascript-ohne-framework.md).  
-**Komponenten:** [`komponenten.md`](komponenten.md) · **Verteilung:** [`verteilung.md`](verteilung.md) · **ADR ↔ NFR:** [`adr-nfr-mapping.md`](adr-nfr-mapping.md).
+**Komponenten:** [`02_komponenten.md`](02_komponenten.md) · **Verteilung:** [`03_verteilung.md`](03_verteilung.md) · **ADR ↔ NFR:** [`05_adr-nfr-mapping.md`](05_adr-nfr-mapping.md).
 
-**Status:** Angenommen (ADR-01). Seit Phase 4 umgesetzt; Komponenten und Dateien siehe [komponenten.md](komponenten.md) (Stand 06.12.2026).
+**Status:** Angenommen (ADR-01). Seit Phase 4 umgesetzt; Komponenten und Dateien siehe [02_komponenten.md](02_komponenten.md) (Stand 06.12.2026).

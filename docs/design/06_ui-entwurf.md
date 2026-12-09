@@ -3,8 +3,8 @@
 **Projekt:** MatchDay · Software Engineering · Phase 3 – Detailentwurf (LZ3)  
 **Stand:** 01.12.2026  
 **Status:** Gestaltungsrichtung A (dunkles Sport-Design mit grünen Akzenten) vom Projektverfasser ausgewählt; noch keine implementierte oder getestete Oberfläche  
-**Ablage:** `docs/design/ui-entwurf.md`  
-**Grundlage:** `docs/requirements/anforderungen.md`, `docs/design/klassendiagramm.md`, `docs/design/datenmodell.md`, `docs/architecture/architekturstil.md`, ADR-01 bis ADR-03
+**Ablage:** `docs/design/06_ui-entwurf.md`  
+**Grundlage:** `docs/requirements/05_anforderungen.md`, `docs/design/01_klassendiagramm.md`, `docs/design/02_datenmodell.md`, `docs/architecture/01_architekturstil.md`, ADR-01 bis ADR-03
 
 ## 1. Gestaltungsentscheidung und Bildreferenz
 
@@ -134,7 +134,7 @@ Sortierung: zuerst **Punkte**, dann **Tordifferenz**, dann **erzielte Tore** (je
 | Ligatabelle / Gleichstandsregel | REQ-10–13, Detailregel D-01 |
 | Lokale Anzeige ohne Konto | REQ-16–17, ADR-02, ADR-03 |
 
-**Offene Konsistenzarbeit vor `v0.2`:** Die vier Detailentscheidungen aus `klassendiagramm.md` müssen, soweit nötig, in `anforderungen.md`, `user-stories.md` und `traceability.md` nachgeführt werden. Die Interviewwerte bleiben unverändert.
+**Offene Konsistenzarbeit vor `v0.2`:** Die vier Detailentscheidungen aus `01_klassendiagramm.md` müssen, soweit nötig, in `05_anforderungen.md`, `04_user-stories.md` und `03_traceability.md` nachgeführt werden. Die Interviewwerte bleiben unverändert.
 
 ## 8. Übergabe an Claude für Phase 4
 

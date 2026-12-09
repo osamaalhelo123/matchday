@@ -2,8 +2,8 @@
 
 **Stand:** 02.12.2026  
 **Status:** Entwurf, noch nicht installiert oder getestet  
-**Ablage:** `docs/design/startweg.md`  
-**Bezug:** [ADR-03](../architecture/adr/ADR-03-javascript-ohne-framework.md), [Verteilung](../architecture/verteilung.md), [Coding-Standard](../coding-standard.md).
+**Ablage:** `docs/design/07_startweg.md`  
+**Bezug:** [ADR-03](../architecture/adr/ADR-03-javascript-ohne-framework.md), [Verteilung](../architecture/03_verteilung.md), [Coding-Standard](../01_coding-standard.md).
 
 ## 1. Ziel
 

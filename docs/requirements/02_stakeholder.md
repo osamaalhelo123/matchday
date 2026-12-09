@@ -1,7 +1,7 @@
 # Stakeholder, Nutzerrollen und Kontextfacetten – MatchDay
 
 **Modul:** Software Engineering · Hochschule Flensburg · WS 2026/27  
-**Dokument:** `docs/requirements/stakeholder.md`  
+**Dokument:** `docs/requirements/02_stakeholder.md`  
 **Stand:** 17.11.2026 · Entwurf zur Prüfung durch den Projektverfasser  
 **Status:** Anforderungserhebung; noch keine abschließende Freigabe von Funktionen oder Systemgrenzen
 
@@ -58,7 +58,7 @@ Dieses Dokument beschreibt, **wer betroffen ist (Stakeholder)**, **wer welche Au
 
 ## 6. Offene Entscheidungen aus Phase 1 und ihre Klärung
 
-Die Spalte „Warum offen?“ zeigt den Stand der Erhebung. Die Entscheidungen fielen am 18.11.2026 und wurden in Phase 3 präzisiert (siehe [Anforderungen](anforderungen.md) §5 und [CR-01](../change-request.md)).
+Die Spalte „Warum offen?“ zeigt den Stand der Erhebung. Die Entscheidungen fielen am 18.11.2026 und wurden in Phase 3 präzisiert (siehe [Anforderungen](05_anforderungen.md) §5 und [CR-01](../02_change-request.md)).
 
 | ID | Thema | Warum offen? (Stand Erhebung) | Entscheidung |
 |---|---|---|---|
@@ -75,4 +75,4 @@ Die Spalte „Warum offen?“ zeigt den Stand der Erhebung. Die Entscheidungen f
 
 **Interviewquellen im Repository:** [INT-01](erhebung/interview-01.md), [INT-02](erhebung/interview-02.md), [INT-03](erhebung/interview-03.md); [Gesamtauswertung](erhebung/interview-gesamtauswertung-fuer-claude.md).
 
-**Nächster Schritt:** Der Projektverfasser überprüft dieses KI-unterstützt erstellte Dokument und entscheidet später im Rahmen der funktionalen/nichtfunktionalen Anforderungen, welche offenen Punkte in den MVP aufgenommen werden. Nach Prüfung wird die Datei im Repository als `docs/requirements/stakeholder.md` gespeichert und in `docs/ki-nutzung.md` dokumentiert.
+**Nächster Schritt:** Der Projektverfasser überprüft dieses KI-unterstützt erstellte Dokument und entscheidet später im Rahmen der funktionalen/nichtfunktionalen Anforderungen, welche offenen Punkte in den MVP aufgenommen werden. Nach Prüfung wird die Datei im Repository als `docs/requirements/02_stakeholder.md` gespeichert und in `docs/05_ki-nutzung.md` dokumentiert.

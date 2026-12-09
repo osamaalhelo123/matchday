@@ -2,8 +2,8 @@
 
 **Projekt:** MatchDay · Software Engineering · Phase 3 (LZ3)  
 **Stand:** 01.12.2026, Nachtrag 03.12.2026 · **Status:** Detailentwurf; Speicherformat seit 03.12.2026 implementiert und getestet (Abschnitt 8)  
-**Ablage:** `docs/design/datenmodell.md`  
-**Grundlage:** [Klassendiagramm](klassendiagramm.md), [Spielplan-Ablauf](ablauf-spielplan.md), [Ergebniseingabe](ablauf-ergebnis-eintragen.md), [funktionale Anforderungen](../requirements/anforderungen.md), [ADR-02](../architecture/adr/ADR-02-lokale-speicherung.md)
+**Ablage:** `docs/design/02_datenmodell.md`  
+**Grundlage:** [Klassendiagramm](01_klassendiagramm.md), [Spielplan-Ablauf](03_ablauf-spielplan.md), [Ergebniseingabe](04_ablauf-ergebnis-eintragen.md), [funktionale Anforderungen](../requirements/05_anforderungen.md), [ADR-02](../architecture/adr/ADR-02-lokale-speicherung.md)
 
 ## 1. Zweck und verbindliche Entscheidungen
 

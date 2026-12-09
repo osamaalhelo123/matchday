@@ -1,5 +1,5 @@
 // Unit-Tests für src/domain/domaenen-validierung.js (Issue #24).
-// TC-Nummern verweisen auf die geplanten Testfälle in docs/traceability.md.
+// TC-Nummern verweisen auf die geplanten Testfälle in docs/03_traceability.md.
 // Hier wird jeweils der Anteil der Domänenlogik geprüft; Oberfläche und Speichern folgen später.
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';

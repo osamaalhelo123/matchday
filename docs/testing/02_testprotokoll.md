@@ -1,8 +1,8 @@
 # MatchDay – Testprotokoll der ausgeführten Testläufe
 
 **Stand:** 09.12.2026  
-**Ablage:** `docs/testing/testprotokoll.md`  
-**Zweck:** Hier stehen **nur tatsächlich ausgeführte** Testläufe mit Datum, Person, Umgebung und Code-Stand. Geplante Testfälle (TC-01 bis TC-20) stehen in der [Traceability-Matrix](../traceability.md). Testebenen, Werkzeuge und erwartete Ergebnisse stehen im [Testkonzept](testkonzept.md) (#32); der Testbericht (#37) folgt.
+**Ablage:** `docs/testing/02_testprotokoll.md`  
+**Zweck:** Hier stehen **nur tatsächlich ausgeführte** Testläufe mit Datum, Person, Umgebung und Code-Stand. Geplante Testfälle (TC-01 bis TC-20) stehen in der [Traceability-Matrix](../03_traceability.md). Testebenen, Werkzeuge und erwartete Ergebnisse stehen im [Testkonzept](01_testkonzept.md) (#32); der Testbericht (#37) folgt.
 
 ## 1. Testumgebungen
 
@@ -75,7 +75,7 @@ Eine Gegenprobe zeigt, dass die Tests einen Fehler wirklich bemerken. Dazu baut 
 | G-14 | `domaenen-validierung.js` | Schon ab 4 Mannschaften keine weitere erlaubt | 2 |
 | G-15 | `spielplan-generator.js` | Auch die feste erste Position rotiert mit (ungültiger Spielplan) | 23 |
 | G-16 | `spielplan-generator.js` | Wie G-15 und zusätzlich Selbstprüfung `pruefeSpielplan` entfernt | 10 |
-| G-17 | `spielplan-generator.js` | Rotation in Gegenrichtung (gültig, aber anders als das Beispiel in `datenmodell.md` §3) | 1 |
+| G-17 | `spielplan-generator.js` | Rotation in Gegenrichtung (gültig, aber anders als das Beispiel in `02_datenmodell.md` §3) | 1 |
 | G-18 | `spielplan-generator.js` | Freilos wird nicht übersprungen | 8 |
 | G-19 | `spielplan-generator.js` | Letzte Runde fehlt | 23 |
 | G-20 | `spielplan-generator.js` | `pruefeSpielplan` erkennt doppelte Paarungen nicht | 1 |

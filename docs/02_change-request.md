@@ -31,23 +31,23 @@ Am **18.11.2026** wurden für den ersten lauffähigen Stand folgende Regeln ents
 
 | Artefakt | Betroffenheit und notwendige Anpassung | Stand am 28.11.2026 | Umsetzung (Stand 09.12.2026) |
 |---|---|---|---|
-| `docs/requirements/vision.md` | Liga-MVP und bewusste Abgrenzung erkennbar halten | Bereits im bisherigen Text angelegt; beim Review prüfen | Liga-MVP und Abgrenzung in der Vision enthalten |
-| `docs/requirements/ziele.md` | Ziele mit 4–8 Teams, stabilen Teamzuordnungen und Liga-Fokus verknüpfen | Nach Professorenfeedback überarbeitet; Konsistenz prüfen | Ziele Z1.1/Z1.2 mit 4–8 Teams und Teamsperre verknüpft |
-| `docs/requirements/user-stories.md` | US-02/US-03 und Akzeptanzkriterien mit Teamsperre und 4–8 Teams abgleichen; frühere OFF-01/OFF-04 nicht mehr als offen darstellen | **Noch abzugleichen** | Abgeglichen: OFF-01/OFF-04 als bestätigt geführt; AK-02-04 (Sperre) und AK-03-04 (3/9 Teams) |
-| `docs/requirements/anforderungen.md` | `REQ-05`: 4–8 Teams; `REQ-06`: genau eine Paarung pro Teampaar; `REQ-15`: Teamsperre nach Spielplanerstellung | Fachlich eingetragen; finale Konsistenzprüfung offen | REQ-05, REQ-06, REQ-15 verbindlich; ergänzt um D-05 (neunte Mannschaft schon beim Hinzufügen abgelehnt, 03.12.2026) |
-| `docs/requirements/use-cases.md` | UC-02 und UC-03 müssen Teamänderungen/Sperre und Prüfung der Teamanzahl korrekt abbilden | Nach Professorenfeedback überarbeitet; prüfen | UC-02, UC-03, UC-11 bilden Sperre und Teamanzahl ab |
-| `docs/requirements/priorisierung.md` | Priorität von `REQ-05`, `REQ-06`, `REQ-15` und Nicht-MVP-Abgrenzung überprüfen; die Interviewzahlen **nicht** verändern | **Noch abzugleichen** | REQ-05, REQ-06, REQ-15 als MUSS; Interviewzahlen unverändert |
-| `docs/traceability.md` | `CR-01` → `REQ-05/06/15` → Use Cases → spätere Code-Module → Tests verknüpfen | **Datei/Zuordnung noch offen** | CR-01 → REQ → Entwurf → Code → Test in der Traceability-Matrix |
+| `docs/requirements/01_vision.md` | Liga-MVP und bewusste Abgrenzung erkennbar halten | Bereits im bisherigen Text angelegt; beim Review prüfen | Liga-MVP und Abgrenzung in der Vision enthalten |
+| `docs/requirements/03_ziele.md` | Ziele mit 4–8 Teams, stabilen Teamzuordnungen und Liga-Fokus verknüpfen | Nach Professorenfeedback überarbeitet; Konsistenz prüfen | Ziele Z1.1/Z1.2 mit 4–8 Teams und Teamsperre verknüpft |
+| `docs/requirements/04_user-stories.md` | US-02/US-03 und Akzeptanzkriterien mit Teamsperre und 4–8 Teams abgleichen; frühere OFF-01/OFF-04 nicht mehr als offen darstellen | **Noch abzugleichen** | Abgeglichen: OFF-01/OFF-04 als bestätigt geführt; AK-02-04 (Sperre) und AK-03-04 (3/9 Teams) |
+| `docs/requirements/05_anforderungen.md` | `REQ-05`: 4–8 Teams; `REQ-06`: genau eine Paarung pro Teampaar; `REQ-15`: Teamsperre nach Spielplanerstellung | Fachlich eingetragen; finale Konsistenzprüfung offen | REQ-05, REQ-06, REQ-15 verbindlich; ergänzt um D-05 (neunte Mannschaft schon beim Hinzufügen abgelehnt, 03.12.2026) |
+| `docs/requirements/06_use-cases.md` | UC-02 und UC-03 müssen Teamänderungen/Sperre und Prüfung der Teamanzahl korrekt abbilden | Nach Professorenfeedback überarbeitet; prüfen | UC-02, UC-03, UC-11 bilden Sperre und Teamanzahl ab |
+| `docs/requirements/09_priorisierung.md` | Priorität von `REQ-05`, `REQ-06`, `REQ-15` und Nicht-MVP-Abgrenzung überprüfen; die Interviewzahlen **nicht** verändern | **Noch abzugleichen** | REQ-05, REQ-06, REQ-15 als MUSS; Interviewzahlen unverändert |
+| `docs/03_traceability.md` | `CR-01` → `REQ-05/06/15` → Use Cases → spätere Code-Module → Tests verknüpfen | **Datei/Zuordnung noch offen** | CR-01 → REQ → Entwurf → Code → Test in der Traceability-Matrix |
 | `docs/architecture/`, `docs/design/` | Eine Ligaplanung vorsehen; Datenmodell und Schnittstellen müssen die Sperre nach Spielplanerstellung berücksichtigen | **Noch zu erstellen** | Komponenten SpielplanGenerator und Domänenvalidierung; Status `vorbereitung`/`spielplan_erstellt` im Klassendiagramm und Datenmodell; Spielplan-Ablauf |
 | `src/` | Beim Programmieren zulässige Teamanzahl prüfen, Teams nach Spielplanerstellung sperren und Liga-Paarungen erzeugen | **Noch nicht implementiert** | `src/domain/konstanten.js` (`MIN_TEAMS` 4, `MAX_TEAMS` 8), `domaenen-validierung.js` (`pruefeTeamanzahl`, `pruefePlatzFuerMannschaft`, `pruefeTeamAenderung`), `spielplan-generator.js`, `src/app/turnier-service.js`, `src/ui/turnier-ansicht.js` (Knopf gesperrt, Hinweis nach Spielplan) |
 | `tests/`, `docs/testing/` | Tests für gültige/ungültige Teamzahlen, Teamsperre, Paarungsanzahl und vorhandene Ergebnisse ableiten | **Noch nicht durchgeführt** | Unit-, Integrations- und Browser-Systemtests TC-05, TC-06, TC-15 bestanden (siehe §4) |
-| `CHANGELOG.md`, `docs/ki-nutzung.md` | Änderung und KI-Unterstützung nachvollziehbar dokumentieren | Nach Umsetzung ergänzen | In CHANGELOG (v0.3, Phase 6) und KI-Nutzung dokumentiert |
+| `CHANGELOG.md`, `docs/05_ki-nutzung.md` | Änderung und KI-Unterstützung nachvollziehbar dokumentieren | Nach Umsetzung ergänzen | In CHANGELOG (v0.3, Phase 6) und KI-Nutzung dokumentiert |
 
 **Keine Änderung nötig:** Die drei Interviewprotokolle und die bereits vom Professor positiv bewertete 100-Dollar-Auswertung bleiben unverändert. Der neue Umfang wird **aus den Interviews abgeleitet**, nicht nachträglich in Interviewantworten hineingeschrieben.
 
 ## 4. Prüffälle und Ergebnisse
 
-Die am 28.11.2026 geplanten Prüffälle wurden in Phase 4 und 5 in die Testfälle TC-05, TC-06 und TC-15 übernommen und dort tatsächlich ausgeführt (Läufe im [Testprotokoll](testing/testprotokoll.md)).
+Die am 28.11.2026 geplanten Prüffälle wurden in Phase 4 und 5 in die Testfälle TC-05, TC-06 und TC-15 übernommen und dort tatsächlich ausgeführt (Läufe im [Testprotokoll](testing/02_testprotokoll.md)).
 
 | Prüffall | Erwartetes Ergebnis | Testfall und automatisierte Tests | Ergebnis |
 |---|---|---|---|
@@ -79,9 +79,9 @@ Die schriftliche Projektaufgabe erwähnt eine am **13.11.2026** ausgegebene Änd
 
 ## 7. Quellen und Transparenz
 
-- [Produktvision](requirements/vision.md) und [frühere User Stories](requirements/user-stories.md): frühe Produktabgrenzung bzw. ehemals offene Punkte OFF-01 und OFF-04.
-- [Funktionale Anforderungen](requirements/anforderungen.md): verbindliche Regeln in REQ-05/06/15.
-- [Use Cases](requirements/use-cases.md) und [Zielbaum](requirements/ziele.md): fachliche Folgeartefakte.
+- [Produktvision](requirements/01_vision.md) und [frühere User Stories](requirements/04_user-stories.md): frühe Produktabgrenzung bzw. ehemals offene Punkte OFF-01 und OFF-04.
+- [Funktionale Anforderungen](requirements/05_anforderungen.md): verbindliche Regeln in REQ-05/06/15.
+- [Use Cases](requirements/06_use-cases.md) und [Zielbaum](requirements/03_ziele.md): fachliche Folgeartefakte.
 - Gesprächsentscheidungen des Projektverfassers vom 18.11.2026; Projektaufgabe Software Engineering WS 2026/27, Abschnitt zur Evolution/Änderungsanforderung.
 
 **KI-Nutzung:** ChatGPT unterstützte beim Formulieren der rückblickenden Änderungsdokumentation und der Impact-Analyse. Die fachliche Entscheidung stammt vom Projektverfasser. Vor dem Commit prüft der Projektverfasser die korrekte historische Darstellung. **Keine Implementierung, keine Tests und keine Releases wurden dadurch ausgeführt.**

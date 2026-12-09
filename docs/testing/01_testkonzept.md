@@ -2,9 +2,9 @@
 
 **Stand:** 06.12.2026  
 **Issue:** #32 (Phase 5 – Tests)  
-**Ablage:** `docs/testing/testkonzept.md`
+**Ablage:** `docs/testing/01_testkonzept.md`
 
-Dieses Dokument legt fest, **wie** MatchDay getestet wird: Testebenen, Werkzeuge, Strategie, Testfälle mit erwarteten Ergebnissen und Abschlusskriterien. **Was tatsächlich ausgeführt wurde** (Datum, Umgebung, Commit, Ergebnis), steht nur im [Testprotokoll](testprotokoll.md). Welche Anforderung von welchem Testfall geprüft wird, steht in der [Traceability-Matrix](../traceability.md) §2, §3 und §10.
+Dieses Dokument legt fest, **wie** MatchDay getestet wird: Testebenen, Werkzeuge, Strategie, Testfälle mit erwarteten Ergebnissen und Abschlusskriterien. **Was tatsächlich ausgeführt wurde** (Datum, Umgebung, Commit, Ergebnis), steht nur im [Testprotokoll](02_testprotokoll.md). Welche Anforderung von welchem Testfall geprüft wird, steht in der [Traceability-Matrix](../03_traceability.md) §2, §3 und §10.
 
 ## 1. Testgegenstand und Ziel
 

@@ -1,5 +1,5 @@
 /**
- * SpielplanGenerator (Klassendiagramm; REQ-05 bis REQ-07; D-04; Ablauf in ablauf-spielplan.md).
+ * SpielplanGenerator (Klassendiagramm; REQ-05 bis REQ-07; D-04; Ablauf in 03_ablauf-spielplan.md).
  *
  * Erzeugt eine einfache Jeder-gegen-jeden-Runde: Jede Paarung kommt genau einmal vor und
  * die Spiele sind auf organisatorische Spielrunden verteilt (keine Kalendertage).
@@ -11,7 +11,7 @@
  *    Wer gegen das Freilos „spielt“, ist in dieser Runde spielfrei; daraus entsteht kein Spiel.
  * 3. Danach bleibt die 1. Mannschaft stehen, alle anderen rücken im Kreis eine Position weiter.
  * Bei n Teams (gerade) entstehen n − 1 Runden, bei ungerader Anzahl n Runden.
- * Für 4 Teams ergibt das genau das Beispiel aus datenmodell.md §3.
+ * Für 4 Teams ergibt das genau das Beispiel aus 02_datenmodell.md §3.
  */
 import { pruefeTeamanzahl } from './domaenen-validierung.js';
 import { erstelleSpiel } from './fachobjekte.js';
@@ -60,7 +60,7 @@ export function generieren(mannschaften) {
 }
 
 /**
- * Prüft, ob ein Spielplan zu den Mannschaften passt (Schritt „Paarungen korrekt?“ in ablauf-spielplan.md).
+ * Prüft, ob ein Spielplan zu den Mannschaften passt (Schritt „Paarungen korrekt?“ in 03_ablauf-spielplan.md).
  * Geprüft wird: richtige Anzahl Spiele und Runden, nur bekannte Mannschaften, keine Mannschaft gegen sich
  * selbst, jede Paarung genau einmal, je Runde gleich viele Spiele und keine Mannschaft doppelt in einer Runde.
  *

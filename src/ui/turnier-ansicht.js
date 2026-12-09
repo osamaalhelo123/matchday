@@ -1,5 +1,5 @@
 /**
- * TurnierAnsicht (Komponentendiagramm, Präsentation; Issue #28; ui-entwurf.md §2.3).
+ * TurnierAnsicht (Komponentendiagramm, Präsentation; Issue #28; 06_ui-entwurf.md §2.3).
  *
  * Formulare für Turnier und Mannschaften. Ruft am TurnierService auf:
  * turnierAnlegen, teamHinzufuegen, teamUmbenennen, teamEntfernen, spielplanErzeugen.

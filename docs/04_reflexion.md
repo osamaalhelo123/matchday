@@ -48,6 +48,6 @@ MatchDay sollte eine kleine Web-App für lokale Hobby-Fußballturniere werden. A
 
 ## 6. Einsatz von KI
 
-ChatGPT half vor allem bei Struktur und Formulierung der Anforderungs- und Entwurfsdokumente und bei der GitHub-Bedienung; Claude bei Projektplanung, Programmcode, Tests und Abschlussdokumentation. Die fachlichen Entscheidungen, die Interviews und alle Windows-Tests stammen von mir. Details stehen in der [KI-Nutzung](ki-nutzung.md).
+ChatGPT half vor allem bei Struktur und Formulierung der Anforderungs- und Entwurfsdokumente und bei der GitHub-Bedienung; Claude bei Projektplanung, Programmcode, Tests und Abschlussdokumentation. Die fachlichen Entscheidungen, die Interviews und alle Windows-Tests stammen von mir. Details stehen in der [KI-Nutzung](05_ki-nutzung.md).
 
 ✎ *Wie bewerte ich die KI-Unterstützung? Wo musste ich Ergebnisse korrigieren? Was habe ich selbst gelernt? Kann ich jedes Artefakt erklären?*

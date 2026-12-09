@@ -1,5 +1,5 @@
 /**
- * Strukturprüfung für gespeicherte Turnierdaten (datenmodell.md §4, Schema-Version 1).
+ * Strukturprüfung für gespeicherte Turnierdaten (02_datenmodell.md §4, Schema-Version 1).
  *
  * Geprüft wird nur, ob die Daten die vereinbarte Form haben: richtige Felder und Datentypen,
  * gültige Verweise und Anzahlen. So landen keine kaputten Daten im Speicher, und beschädigte

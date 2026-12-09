@@ -1,5 +1,5 @@
 // Vite dient in MatchDay nur als lokaler Entwicklungsserver für die statischen Dateien in src/
-// (ADR-03, docs/design/startweg.md §4). Es gibt keinen Server, der Turniere speichert oder berechnet.
+// (ADR-03, docs/design/07_startweg.md §4). Es gibt keinen Server, der Turniere speichert oder berechnet.
 //
 // Warum eine feste Adresse? Der Browser trennt localStorage nach Origin (Protokoll + Host + Port).
 // Würde Vite bei belegtem Port still auf 5174 ausweichen, wäre das gespeicherte Turnier scheinbar weg.

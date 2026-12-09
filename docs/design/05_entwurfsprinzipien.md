@@ -2,9 +2,9 @@
 
 **Projekt:** MatchDay · Software Engineering · Phase 3 (LZ3)  
 **Stand:** 01.12.2026 · **Status:** Detailentwurf, noch nicht implementiert oder getestet  
-**Ablage:** `docs/design/entwurfsprinzipien.md`
+**Ablage:** `docs/design/05_entwurfsprinzipien.md`
 
-**Grundlagen:** [Klassendiagramm](klassendiagramm.md), [Datenmodell](datenmodell.md), [Spielplan-Ablauf](ablauf-spielplan.md), [Ablauf Ergebniseingabe](ablauf-ergebnis-eintragen.md), [Komponenten und Schnittstellen](../architecture/komponenten.md), [ADR-01](../architecture/adr/ADR-01-schichtenarchitektur.md), [ADR-02](../architecture/adr/ADR-02-lokale-speicherung.md), [ADR-03](../architecture/adr/ADR-03-javascript-ohne-framework.md).
+**Grundlagen:** [Klassendiagramm](01_klassendiagramm.md), [Datenmodell](02_datenmodell.md), [Spielplan-Ablauf](03_ablauf-spielplan.md), [Ablauf Ergebniseingabe](04_ablauf-ergebnis-eintragen.md), [Komponenten und Schnittstellen](../architecture/02_komponenten.md), [ADR-01](../architecture/adr/ADR-01-schichtenarchitektur.md), [ADR-02](../architecture/adr/ADR-02-lokale-speicherung.md), [ADR-03](../architecture/adr/ADR-03-javascript-ohne-framework.md).
 
 ## 1. Ziel und Entwurfsrahmen
 
@@ -25,7 +25,7 @@ Der Entwurf soll **einfach, nachvollziehbar und testbar** sein. Entwurfsprinzipi
 | `TabellenRechner` | Aus gewerteten Spielen Tabellenzeilen und Plätze berechnen | Browser-Speicher lesen |
 | `LocalStorageAdapter` | Ein Turnier im Browser speichern und laden | Spielregeln festlegen |
 
-**Anwendung:** Beim Eintragen eines Ergebnisses sendet die UI die Eingabe an `TurnierService`. Der Service nutzt Validierung und Repository; nach erfolgreichem Speichern wird über `TabellenRechner` die Tabelle neu berechnet. Der Ablauf ist im [Sequenzdiagramm](ablauf-ergebnis-eintragen.md) dokumentiert.
+**Anwendung:** Beim Eintragen eines Ergebnisses sendet die UI die Eingabe an `TurnierService`. Der Service nutzt Validierung und Repository; nach erfolgreichem Speichern wird über `TabellenRechner` die Tabelle neu berechnet. Der Ablauf ist im [Sequenzdiagramm](04_ablauf-ergebnis-eintragen.md) dokumentiert.
 
 **Nutzen:** Fehler sind leichter zu finden und einzelne Module lassen sich unabhängig prüfen. **Nachteil:** Für ein kleines Projekt entstehen mehrere Dateien und Aufrufe; deshalb keine weiteren Schichten ohne erkennbaren Bedarf ergänzen.
 
@@ -37,7 +37,7 @@ Der Entwurf soll **einfach, nachvollziehbar und testbar** sein. Entwurfsprinzipi
 - `SpielplanGenerator` erhält eine geordnete Teamliste und liefert Spiele mit `runde` zurück; er muss keine Oberfläche kennen.
 - Die UI verwendet die öffentlichen Operationen von `TurnierService`, statt direkt den Turnierzustand an mehreren Stellen zu verändern.
 
-**Entwurfsentscheidung:** Fachliche Regeln bleiben unabhängig von der Darstellung. Das erleichtert später die geplanten Unit-Tests (vor allem REQ-05/06 und REQ-10–13). Die Modulgrenzen sind im [Klassendiagramm](klassendiagramm.md) sichtbar.
+**Entwurfsentscheidung:** Fachliche Regeln bleiben unabhängig von der Darstellung. Das erleichtert später die geplanten Unit-Tests (vor allem REQ-05/06 und REQ-10–13). Die Modulgrenzen sind im [Klassendiagramm](01_klassendiagramm.md) sichtbar.
 
 ## 4. Repository-Muster und Dependency Inversion (DIP)
 
@@ -59,7 +59,7 @@ classDiagram
     TurnierRepository <|.. LocalStorageAdapter : implementiert
 ```
 
-**Konkrete Anwendung:** Der Service nutzt nur `laden()` und `speichern(turnier)`; wie der Adapter Daten als JSON serialisiert, einen Schlüssel verwendet und Speicherfehler behandelt, bleibt im Adapter. Vorgesehen sind `schemaVersion: 1` und der Schlüssel `matchday.turnier.v1` (siehe [Datenmodell](datenmodell.md)).
+**Konkrete Anwendung:** Der Service nutzt nur `laden()` und `speichern(turnier)`; wie der Adapter Daten als JSON serialisiert, einen Schlüssel verwendet und Speicherfehler behandelt, bleibt im Adapter. Vorgesehen sind `schemaVersion: 1` und der Schlüssel `matchday.turnier.v1` (siehe [Datenmodell](02_datenmodell.md)).
 
 **Vorteile:** Speichervorgänge können mit einem Test-Dummy simuliert werden; die Fachlogik ist nicht an eine Browser-API gebunden. **Nachteil:** Ein zusätzlicher Vertrag erhöht den Entwurfsaufwand. Es wird trotzdem **kein zweites Speichersystem** implementiert, solange es nicht benötigt wird.
 
@@ -105,7 +105,7 @@ classDiagram
 | Neues Turnier ohne Bestätigung | `TurnierService` / Repository | Bisheriges Turnier bleibt erhalten |
 | Speicherfehler | `LocalStorageAdapter` / Service | Fehlermeldung; kein fälschlicher Erfolg oder stilles Überschreiben |
 
-**Entwurfsstrategie:** Zuerst gültige Eingaben prüfen, dann den neuen Zustand vorbereiten, dann speichern und erst bei Erfolg den sichtbaren Zustand als gespeichert behandeln. Der Ablauf ist in [Ergebniseingabe](ablauf-ergebnis-eintragen.md) und [Spielplanerstellung](ablauf-spielplan.md) beschrieben.
+**Entwurfsstrategie:** Zuerst gültige Eingaben prüfen, dann den neuen Zustand vorbereiten, dann speichern und erst bei Erfolg den sichtbaren Zustand als gespeichert behandeln. Der Ablauf ist in [Ergebniseingabe](04_ablauf-ergebnis-eintragen.md) und [Spielplanerstellung](03_ablauf-spielplan.md) beschrieben.
 
 ## 8. Bezug zu Anforderungen und ADRs
 
@@ -118,12 +118,12 @@ classDiagram
 | KISS / YAGNI | Liga-MVP 4–8 Teams; lokale Nutzung | ADR-01 bis ADR-03, RB-01/02/05 |
 | Trennbare Tests | Spielplan, Ergebnisse, Tabelle, Speicherung; NFR-02 | ADR-01 und ADR-02 |
 
-Diese Beziehungen sind **Entwurfszuordnungen**. Nach der Implementierung werden tatsächliche Code- und Testverweise in [`docs/traceability.md`](../traceability.md) ergänzt. Die ältere Anforderungsdokumentation muss vor `v0.2` noch an die vier am 01.12. bestätigten Detailregeln angeglichen werden.
+Diese Beziehungen sind **Entwurfszuordnungen**. Nach der Implementierung werden tatsächliche Code- und Testverweise in [`docs/03_traceability.md`](../03_traceability.md) ergänzt. Die ältere Anforderungsdokumentation muss vor `v0.2` noch an die vier am 01.12. bestätigten Detailregeln angeglichen werden.
 
 ## 9. Eigener Beitrag, Status und nächste Schritte
 
-Die vier verbindlichen Detailregeln (geteilter Rang, nur ein gespeichertes Turnier, Eindeutigkeit der Mannschaftsnamen, Spielrunden statt Kalendertage) wurden vom Projektverfasser festgelegt. Diese Entwurfsdatei wurde mit Unterstützung von ChatGPT aus den bisherigen Projektartefakten formuliert; der Projektverfasser prüft und übernimmt sie auf GitHub. Die KI-Nutzung ist entsprechend in `docs/ki-nutzung.md` zu ergänzen.
+Die vier verbindlichen Detailregeln (geteilter Rang, nur ein gespeichertes Turnier, Eindeutigkeit der Mannschaftsnamen, Spielrunden statt Kalendertage) wurden vom Projektverfasser festgelegt. Diese Entwurfsdatei wurde mit Unterstützung von ChatGPT aus den bisherigen Projektartefakten formuliert; der Projektverfasser prüft und übernimmt sie auf GitHub. Die KI-Nutzung ist entsprechend in `docs/05_ki-nutzung.md` zu ergänzen.
 
 **Status:** Dokumentierter Entwurf. Es wurde für diesen Schritt **kein Programmcode erstellt oder getestet**. Die Umsetzung erfolgt später mit Claude, wie für das Projekt vereinbart.
 
-**Als Nächstes:** `ui-entwurf.md` gemeinsam gestalten; lokalen Startweg und Coding-Standard festlegen; Anforderungen und Traceability abgleichen; CHANGELOG und Tag `v0.2` erst nach Abschlussprüfung aktualisieren.
+**Als Nächstes:** `06_ui-entwurf.md` gemeinsam gestalten; lokalen Startweg und Coding-Standard festlegen; Anforderungen und Traceability abgleichen; CHANGELOG und Tag `v0.2` erst nach Abschlussprüfung aktualisieren.

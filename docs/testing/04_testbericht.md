@@ -2,10 +2,10 @@
 
 **Stand:** 09.12.2026  
 **Issue:** #37 (Phase 5 – Tests)  
-**Ablage:** `docs/testing/testbericht.md`  
+**Ablage:** `docs/testing/04_testbericht.md`  
 **Geprüfter Code-Stand:** Branch `phase-4-implementierung`, zuletzt `c1c975a` (U-C) bzw. `30061ff` (U-W). Zwischen beiden Ständen wurde nur ein Integrationstest verschärft; der Anwendungscode ist gleich.
 
-Dieser Bericht fasst die Phase-5-Tests zusammen. Wie getestet wird, steht im [Testkonzept](testkonzept.md). Jeder einzelne Lauf steht im [Testprotokoll](testprotokoll.md). Der Abgleich mit den Akzeptanzkriterien steht in [`akzeptanztests.md`](akzeptanztests.md), der Status je Testfall in der [Traceability](../traceability.md) §10.
+Dieser Bericht fasst die Phase-5-Tests zusammen. Wie getestet wird, steht im [Testkonzept](01_testkonzept.md). Jeder einzelne Lauf steht im [Testprotokoll](02_testprotokoll.md). Der Abgleich mit den Akzeptanzkriterien steht in [`03_akzeptanztests.md`](03_akzeptanztests.md), der Status je Testfall in der [Traceability](../03_traceability.md) §10.
 
 ## 1. Ergebnis auf einen Blick
 
@@ -55,7 +55,7 @@ Zusammen sind es 32 Testläufe vom 03.12. bis 07.12.2026 und eine ergänzende An
 
 ## 5. Testabdeckung
 
-**Anforderungen:** Jede Anforderung REQ-01 bis REQ-17 und NFR-01 bis NFR-03 hat mindestens einen Testfall. Jedes der 34 Akzeptanzkriterien ist mit einem ausgeführten Test belegt (`akzeptanztests.md` §2). Beim Abgleich fiel auf, dass AK-09-05 im Integrationstest nur teilweise geprüft war. Der Test wurde verschärft (`c1c975a`, TL-30).
+**Anforderungen:** Jede Anforderung REQ-01 bis REQ-17 und NFR-01 bis NFR-03 hat mindestens einen Testfall. Jedes der 34 Akzeptanzkriterien ist mit einem ausgeführten Test belegt (`03_akzeptanztests.md` §2). Beim Abgleich fiel auf, dass AK-09-05 im Integrationstest nur teilweise geprüft war. Der Test wurde verschärft (`c1c975a`, TL-30).
 
 **Code** (TL-31, Werkzeug von Node.js, nur Dateien, die `npm test` erreicht):
 

@@ -2,7 +2,7 @@
 
 **Projekt:** MatchDay · Software Engineering · Phase 3 (LZ3)  
 **Stand:** 01.12.2026 · **Status:** Überarbeiteter Entwurf – vier Detailregeln vom Projektverfasser bestätigt  
-**Ablage:** `docs/design/klassendiagramm.md`
+**Ablage:** `docs/design/01_klassendiagramm.md`
 
 ## 1. Grundlage und verbindliche Detailentscheidungen
 
@@ -117,7 +117,7 @@ classDiagram
 
 **UML-Leseregeln:** `*--` Komposition, `-->` Assoziation / Referenz, `..>` Abhängigkeit und `<|..` Realisierung der Repository-Schnittstelle. `TurnierService` ist die **Anwendungssteuerung**, `DomaenenValidierung` ist die im Komponentendiagramm vorgesehene Validierung. Die Oberfläche (UI) wird dort gesondert dargestellt.
 
-**Wichtig zum Modell:** `Spiel.runde` ist eine **Rundennummer**, kein Datum. Wir brauchen deshalb **keine eigene Spieltag- oder Kalenderklasse**. `heimTore` und `gastTore` sind bei ungewerteten Spielen fachlich `null`; sie werden erst mit einem gültigen Endstand als ganze Zahlen gespeichert. Die konkrete JSON-Darstellung wird in `datenmodell.md` beschrieben. `TabellenZeile` wird aus Ergebnissen berechnet und muss nicht dauerhaft gespeichert werden.
+**Wichtig zum Modell:** `Spiel.runde` ist eine **Rundennummer**, kein Datum. Wir brauchen deshalb **keine eigene Spieltag- oder Kalenderklasse**. `heimTore` und `gastTore` sind bei ungewerteten Spielen fachlich `null`; sie werden erst mit einem gültigen Endstand als ganze Zahlen gespeichert. Die konkrete JSON-Darstellung wird in `02_datenmodell.md` beschrieben. `TabellenZeile` wird aus Ergebnissen berechnet und muss nicht dauerhaft gespeichert werden.
 
 ## 3. Verantwortlichkeiten und bestätigte Regeln
 
@@ -151,38 +151,38 @@ Der Generator darf die Paarungen nicht einfach nach erstem Team bündeln, weil e
 
 Das sind **geplante Tests**, noch keine bestandenen Tests.
 
-**Nachtrag 03.12.2026:** Die Beispiele 1, 3, 4 und 5 sind inzwischen als Unit-Tests der Domäne umgesetzt und bestanden (#24, #25, #26; siehe `traceability.md` §8 und `testing/testprotokoll.md`). Beispiel 2 (Turnier ersetzen) folgt mit #49.
+**Nachtrag 03.12.2026:** Die Beispiele 1, 3, 4 und 5 sind inzwischen als Unit-Tests der Domäne umgesetzt und bestanden (#24, #25, #26; siehe `03_traceability.md` §8 und `testing/02_testprotokoll.md`). Beispiel 2 (Turnier ersetzen) folgt mit #49.
 
 ## 5. Erforderliche Abgleiche mit bestehenden Dokumenten
 
 Die vier neuen Detailentscheidungen sind vom Projektverfasser bestätigt, aber ihre Formulierungen stehen **noch nicht überall** in den älteren Dateien. Vor `v0.2` müssen wir konsistent nachziehen:
 
-- `docs/requirements/anforderungen.md`: **REQ-12** von „darf alphabetisch“ auf **„muss innerhalb vollständig gleicher Ränge alphabetisch anzeigen“** konkretisieren; Rangfolge `1,1,3` aufnehmen. **REQ-02/03** um Namensbereinigung und case-insensitive Eindeutigkeit ergänzen; **REQ-06/07** Rundeneinteilung ergänzen (keine Kalendertage); **REQ-01/14** Bestätigung vor Ersetzen des einzigen gespeicherten Turniers festhalten.
-- `docs/requirements/user-stories.md` und `docs/requirements/priorisierung.md`: Akzeptanzkriterien und Begründungen bei Bedarf synchronisieren, **ohne Interviewwerte zu verändern**.
-- `docs/traceability.md`: Verweise auf dieses Klassendiagramm sowie die neuen Testfälle ergänzen, sobald die Entwurfsartefakte vollständig sind.
-- `docs/change-request.md`: Neue Detailentscheidungen gegebenenfalls als dokumentierte Verfeinerung abgrenzen; die ungeklärte gesonderte Änderung vom 13.11.2026 bleibt offen.
+- `docs/requirements/05_anforderungen.md`: **REQ-12** von „darf alphabetisch“ auf **„muss innerhalb vollständig gleicher Ränge alphabetisch anzeigen“** konkretisieren; Rangfolge `1,1,3` aufnehmen. **REQ-02/03** um Namensbereinigung und case-insensitive Eindeutigkeit ergänzen; **REQ-06/07** Rundeneinteilung ergänzen (keine Kalendertage); **REQ-01/14** Bestätigung vor Ersetzen des einzigen gespeicherten Turniers festhalten.
+- `docs/requirements/04_user-stories.md` und `docs/requirements/09_priorisierung.md`: Akzeptanzkriterien und Begründungen bei Bedarf synchronisieren, **ohne Interviewwerte zu verändern**.
+- `docs/03_traceability.md`: Verweise auf dieses Klassendiagramm sowie die neuen Testfälle ergänzen, sobald die Entwurfsartefakte vollständig sind.
+- `docs/02_change-request.md`: Neue Detailentscheidungen gegebenenfalls als dokumentierte Verfeinerung abgrenzen; die ungeklärte gesonderte Änderung vom 13.11.2026 bleibt offen.
 
 ## 6. Nächste Entwurfsartefakte
 
-- `docs/design/ablauf-ergebnis-eintragen.md` – Sequenzdiagramm zu UC-04 (Eingabe, Validierung, Speichern, Tabellenberechnung)
-- `docs/design/ablauf-spielplan.md` – Ablaufdiagramm zu UC-03 (4–8 Teams, Spielrunden, Freirunden)
-- `docs/design/datenmodell.md` – JSON-Schema für **ein** lokal gespeichertes Turnier mit `runde` pro Spiel
-- `docs/design/entwurfsprinzipien.md` – Verantwortlichkeiten, Entkopplung, KISS und Testbarkeit
+- `docs/design/04_ablauf-ergebnis-eintragen.md` – Sequenzdiagramm zu UC-04 (Eingabe, Validierung, Speichern, Tabellenberechnung)
+- `docs/design/03_ablauf-spielplan.md` – Ablaufdiagramm zu UC-03 (4–8 Teams, Spielrunden, Freirunden)
+- `docs/design/02_datenmodell.md` – JSON-Schema für **ein** lokal gespeichertes Turnier mit `runde` pro Spiel
+- `docs/design/05_entwurfsprinzipien.md` – Verantwortlichkeiten, Entkopplung, KISS und Testbarkeit
 
 **Stand:** Entwurf fachlich an die vier bestätigten Detailentscheidungen angepasst. Die praktische Umsetzung, konkrete Startanleitung und Tests erfolgen erst später.
 
 ## 7. Umsetzung im Code (Phase 4, Nachtrag 03.12.2026)
 
-Gemäß ADR-03 und dem JavaScript-Hinweis in `entwurfsprinzipien.md` §4 werden die UML-Klassen als **ES-Module** umgesetzt. Der Entwurf oben bleibt unverändert; diese Tabelle zeigt nur, wo die Elemente im Code stehen.
+Gemäß ADR-03 und dem JavaScript-Hinweis in `05_entwurfsprinzipien.md` §4 werden die UML-Klassen als **ES-Module** umgesetzt. Der Entwurf oben bleibt unverändert; diese Tabelle zeigt nur, wo die Elemente im Code stehen.
 
 | UML-Element | Umsetzung | Issue |
 |---|---|---|
-| `Turnier`, `Mannschaft`, `Spiel` | Einfache Datenobjekte im JSON-Format aus `datenmodell.md` §3, erzeugt über `erstelleTurnier`, `erstelleMannschaft` und `erstelleSpiel` in `src/domain/fachobjekte.js`. Dazu `setzeEndstand` (Endstand eintragen oder korrigieren) und `istGewertet`. | #24 |
+| `Turnier`, `Mannschaft`, `Spiel` | Einfache Datenobjekte im JSON-Format aus `02_datenmodell.md` §3, erzeugt über `erstelleTurnier`, `erstelleMannschaft` und `erstelleSpiel` in `src/domain/fachobjekte.js`. Dazu `setzeEndstand` (Endstand eintragen oder korrigieren) und `istGewertet`. | #24 |
 | `DomaenenValidierung` | Modul `src/domain/domaenen-validierung.js` mit den sieben Funktionen aus dem Diagramm (`pruefePlatzFuerMannschaft` seit D-05). Ungültige Eingaben lösen einen `ValidierungsFehler` (Code und deutsche Meldung, `src/domain/validierungs-fehler.js`) aus. | #24 |
 | Grenzwerte und Statuswerte | `MIN_TEAMS`, `MAX_TEAMS`, `TURNIER_STATUS` in `src/domain/konstanten.js` | #24 |
-| `SpielplanGenerator` | Modul `src/domain/spielplan-generator.js`: `generieren(mannschaften)` nach dem Kreisverfahren mit Freilos bei ungerader Anzahl; dazu `pruefeSpielplan` als Selbstprüfung „Paarungen korrekt?“ aus `ablauf-spielplan.md`. | #25 |
+| `SpielplanGenerator` | Modul `src/domain/spielplan-generator.js`: `generieren(mannschaften)` nach dem Kreisverfahren mit Freilos bei ungerader Anzahl; dazu `pruefeSpielplan` als Selbstprüfung „Paarungen korrekt?“ aus `03_ablauf-spielplan.md`. | #25 |
 | `TabellenRechner`, `TabellenZeile` | Modul `src/domain/tabellen-rechner.js`: `berechnen(mannschaften, spiele)` liefert `TabellenZeile`-Objekte mit genau den Feldern aus dem Diagramm, sortiert und mit Wettbewerbsrang. Punktwerte `PUNKTE_SIEG`, `PUNKTE_UNENTSCHIEDEN`, `PUNKTE_NIEDERLAGE` in `konstanten.js`. | #26 |
-| `TurnierRepository`, `LocalStorageAdapter` | Vertrag in `src/storage/turnier-repository.js` (JSDoc und `pruefeRepositoryVertrag`); Klasse `LocalStorageAdapter` in `src/storage/local-storage-adapter.js` mit `laden()` und `speichern(turnier)`. Dazu `SpeicherFehler` und die Strukturprüfung `findeStrukturfehler` (siehe `datenmodell.md` §8). | #27 |
+| `TurnierRepository`, `LocalStorageAdapter` | Vertrag in `src/storage/turnier-repository.js` (JSDoc und `pruefeRepositoryVertrag`); Klasse `LocalStorageAdapter` in `src/storage/local-storage-adapter.js` mit `laden()` und `speichern(turnier)`. Dazu `SpeicherFehler` und die Strukturprüfung `findeStrukturfehler` (siehe `02_datenmodell.md` §8). | #27 |
 | `TurnierService` | Klasse `TurnierService` in `src/app/turnier-service.js` mit den sieben Methoden aus dem Diagramm. `zustandLesen()` liefert `{ turnier, tabelle, ladefehler, regeln }`. IDs `turnier-001`, `team-1`, `team-2`, … (Entscheidung 06.12.2026). | #49 |
 
-**Warum Datenobjekte statt JavaScript-Klassen?** Sie lassen sich ohne Umwandlung als JSON speichern und laden. Die Funktionen verändern übergebene Objekte nicht, sondern liefern neue. So bleibt der alte Zustand erhalten, wenn ein Speichern fehlschlägt (`datenmodell.md` §5).
+**Warum Datenobjekte statt JavaScript-Klassen?** Sie lassen sich ohne Umwandlung als JSON speichern und laden. Die Funktionen verändern übergebene Objekte nicht, sondern liefern neue. So bleibt der alte Zustand erhalten, wenn ein Speichern fehlschlägt (`02_datenmodell.md` §5).
