@@ -246,9 +246,9 @@
 | OFF-02 | Einfache Liga oder Hin-/Rückrunde? | **Nur eine Einfachrunde mit organisatorischen Spielrunden**; pro Team höchstens ein Spiel je Runde und bei ungerader Mannschaftszahl eine Freirunde je Runde. Keine automatische Anstoßzeit-, Datum- oder Pausenoptimierung. | **MVP-Richtung bestätigt** |
 | OFF-03 | Was geschieht bei völlig identischen Punkten, TD und erzielten Toren? | **Gleichen Rang** ausweisen, innerhalb des Gleichstands alphabetisch sortieren (D-01, 01.12.2026) (ohne unterschiedliche sportliche Platzierung). Kein automatisch erzeugtes Entscheidungsspiel und kein künstlich bestimmter Sieger. | **Bestätigt am 18.11.2026** |
 | OFF-04 | Teamänderungen nach Spielplanerstellung? | **Sperren**: Teams nur vor der Spielplanerstellung hinzufügen, entfernen und umbenennen (REQ-15). | **Bestätigt am 18.11.2026** |
-| OFF-05 | Welche Browser/Geräte werden getestet? | Desktop-Browser als Mindestumfang; Smartphone-Ansicht nach verfügbarer Zeit prüfen. Konkrete messbare NFR in `nichtfunktional.md`. | **Später in NFR** |
+| OFF-05 | Welche Browser/Geräte werden getestet? | Desktop-Browser als Mindestumfang; Smartphone-Ansicht nach verfügbarer Zeit prüfen. Konkrete messbare NFR in `nichtfunktional.md`. | **Konkretisiert in NFR-01** (Chrome und Edge, 1366 × 768) |
 
-**Hinweis:** OFF-01, OFF-03 und OFF-04 sind vom Projektverfasser am 18.11.2026 bestätigt. Die Detaillierungen D-01 bis D-04 wurden am 01.12.2026 verbindlich festgelegt, D-05 am 03.12.2026. Die Browser-/Geräteanforderung OFF-05 wird später in `nichtfunktional.md` konkretisiert. Das Dokument bleibt bis zum Requirements-Review ein fachlicher Entwurf.
+**Hinweis:** OFF-01, OFF-03 und OFF-04 sind vom Projektverfasser am 18.11.2026 bestätigt. Die Detaillierungen D-01 bis D-04 wurden am 01.12.2026 verbindlich festgelegt, D-05 am 03.12.2026. Die Browser-/Geräteanforderung OFF-05 ist in `nichtfunktional.md` als NFR-01 konkretisiert. Alle Anforderungen sind umgesetzt und geprüft (siehe Traceability-Matrix und Testbericht).
 
 ## 6. Spätere Erweiterungen (keine MVP-Anforderungen)
 

@@ -44,7 +44,7 @@ Die ursprünglichen Interviews `INT-01` bis `INT-03` bleiben unverändert; detai
 
 | Änderungsdokument | Entscheidung | Betroffene REQ | Betroffene Use Cases | Geplante Tests | Stand |
 |---|---|---|---|---|---|
-| [`CR-01`](change-request.md) | 4–8 Teams, einfache Liga, Sperre nach Spielplan | REQ-05, REQ-06, REQ-15 | UC-02, UC-03, UC-11 | TC-05, TC-06, TC-15 | Fachlich spezifiziert; Code und Tests ausstehend |
+| [`CR-01`](change-request.md) | 4–8 Teams, einfache Liga, Sperre nach Spielplan | REQ-05, REQ-06, REQ-15 | UC-02, UC-03, UC-11 | TC-05, TC-06, TC-15 | **Umgesetzt und geprüft** (Code: `konstanten.js`, `domaenen-validierung.js`, `spielplan-generator.js`, `turnier-service.js`, `turnier-ansicht.js`; Tests bestanden, siehe §10 und CR-01 §4) |
 
 **Hinweis zur externen Änderung:** Laut der vom Projektverfasser gezeigten Mitteilung von Prof. Petersen vom 01.12.2026 wird keine zusätzliche externe Änderungsanforderung gestellt; der Umgang damit ist nicht Teil der Bewertung. `CR-01` bleibt als interne Dokumentation einer Umfangsentscheidung bestehen.
 

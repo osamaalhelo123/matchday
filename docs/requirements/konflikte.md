@@ -29,12 +29,12 @@ Die drei Interviews [INT-01](erhebung/interview-01.md), [INT-02](erhebung/interv
 - **Lösung:** Priorisierung des kleinen, lauffähigen Liga-MVP durch den **Projektverfasser** am 18.11.2026. Es wird **keine förmliche Einigung aller Interviewpartner behauptet**.
 - **Dokumentation:** Die Entscheidungen sind in [Produktvision](vision.md), [Zielen](ziele.md), [Anforderungen](anforderungen.md), [Use Cases](use-cases.md) und [Priorisierung](priorisierung.md) nachzuvollziehen. Die Auswirkungen auf den Scope sind in [CR-01](../change-request.md) dokumentiert.
 
-## 4. Offene Prüfungen vor dem Tag v0.1
+## 4. Prüfungen (ursprünglich vor dem Tag v0.1 geplant, Stand 09.12.2026)
 
-- [ ] Ältere offene Punkte (`OFF-01` bis `OFF-04`) in `stakeholder.md`, `user-stories.md` und anderen Dokumenten mit den Entscheidungen vom 18.11.2026 abgleichen; **nicht** die ursprünglichen Interviewantworten ändern.
-- [ ] Nummern und Verweise nach der Korrektur der funktionalen/nichtfunktionalen Anforderungen kontrollieren (`REQ-17`, nur `NFR-01` bis `NFR-03` aktiv).
-- [ ] Gegen die Projektaufgabe prüfen, ob ein **separat konkret ausgegebener Änderungsauftrag vom 13.11.2026** zusätzlich nachgewiesen werden muss; `CR-01` ersetzt diesen Nachweis nicht automatisch.
-- [ ] Die späteren Architekturelemente, Codemodule und Testfälle in `docs/traceability.md` (wird noch angelegt) nachtragen.
+- [x] Ältere offene Punkte (`OFF-01` bis `OFF-06`) mit den Entscheidungen vom 18.11.2026 abgeglichen: in [User Stories](user-stories.md), [Anforderungen](anforderungen.md) §5 und [Stakeholder](stakeholder.md) §6; die ursprünglichen Interviewantworten wurden **nicht** geändert.
+- [x] Nummern und Verweise kontrolliert: `REQ-01` bis `REQ-17`, nur `NFR-01` bis `NFR-03` aktiv (Requirements-Review v0.1, Traceability).
+- [x] Externer Änderungsauftrag: Laut Mitteilung von Prof. Petersen vom 01.12.2026 wird keine zusätzliche externe Änderungsanforderung gestellt; `CR-01` dokumentiert die eigene Umfangsentscheidung und ist umgesetzt ([CR-01](../change-request.md)).
+- [x] Architekturelemente, Codemodule und Testfälle stehen in der [Traceability-Matrix](../traceability.md).
 
 ## 5. Quellen
 

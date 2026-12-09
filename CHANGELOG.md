@@ -1,6 +1,12 @@
 # Changelog – MatchDay
 
-## [v0.3] – 2026-12-07
+## [v0.9] – Phase 6: Änderungsanforderung abgeschlossen (Tag noch zu setzen)
+
+### Geändert
+- CR-01 (`docs/change-request.md`, Issues #38 bis #41): Status auf „vollständig umgesetzt und geprüft“; Impact-Analyse um die tatsächliche Umsetzung in Entwurf, Code und Tests ergänzt; die geplanten Prüffälle TC-CR01-01 bis -06 den ausgeführten Testfällen TC-05, TC-06 und TC-15 zugeordnet.
+- Veraltete offene Punkte bereinigt: `stakeholder.md` §6 zeigt jetzt die Entscheidungen zu OFF-01 bis OFF-06; `konflikte.md` §4 abgehakt; `anforderungen.md` §5 (OFF-05 in NFR-01 konkretisiert); Traceability §4 (CR-01 umgesetzt).
+
+## [v0.3] – 2026-12-09
 
 ### Hinzugefügt
 - Technisches Projektgerüst für Phase 4 (#23): `package.json` mit den Skripten `dev`, `test` und `lint`, Vite-Konfiguration für den lokalen Start unter `127.0.0.1:5173`, ESLint-Konfiguration, `.gitignore`, minimale Startseite und ein erster Konfigurationstest; `package-lock.json` nach der ersten Installation.
