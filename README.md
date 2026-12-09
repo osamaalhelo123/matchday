@@ -1,11 +1,10 @@
 # MatchDay – Fußballturniere einfach organisieren
-MatchDay – Software Engineering Projekt, Hochschule Flensburg, WS 2026/27
 
 **Software-Engineering-Projekt | Hochschule Flensburg | Wintersemester 2026/27**
 
 MatchDay ist eine lokal nutzbare Webanwendung zur Organisation kleiner Hobby-Fußballligen. Eine Turnierleitung soll Mannschaften verwalten, einen Spielplan erstellen, Ergebnisse eintragen oder korrigieren und eine automatisch berechnete Ligatabelle anzeigen können.
 
-> **Projektstand (06.12.2026):** Anforderungen, Architektur und Detailentwurf sind dokumentiert (Meilenstein `v0.2`). Auf dem Branch `phase-4-implementierung` ist der MVP-Umfang implementiert: Fachlogik, Speicherung, TurnierService und Oberfläche. Die Prüfung des Gesamtablaufs auf dem Windows-PC des Projektverantwortlichen und die systematischen Tests (Phase 5) stehen noch aus; siehe [Testprotokoll](docs/testing/02_testprotokoll.md).
+> **Projektstand (09.12.2026):** Alle Anforderungen sind umgesetzt und getestet; `v0.3` (Implementierung und Tests) ist veröffentlicht. Die Änderungsanforderung CR-01 (Phase 6) und die Abschlussdokumentation (Phase 7) liegen auf dem Branch `phase-7-abschluss` zur Prüfung.
 
 ## Funktionsumfang (MVP)
 
@@ -27,7 +26,7 @@ MatchDay ist eine lokal nutzbare Webanwendung zur Organisation kleiner Hobby-Fu�
 | Architektur | Modularer Monolith mit getrennten Schichten für UI, Steuerung, Fachlogik und Speicherung |
 | Datenhaltung | Browser-`localStorage` hinter einer Repository-Schnittstelle |
 | Lokaler Entwicklungsserver | Vite (als Entwicklungswerkzeug, **kein** Frontend-Framework) |
-| Qualitätssicherung | Automatisierte Unit-Tests, ergänzend Integrations-, System- und Akzeptanztests |
+| Qualitätssicherung | 199 automatisierte Unit- und Integrationstests (`npm test`), Browser-Systemtest mit Playwright, Akzeptanztests, ESLint |
 
 Die Architekturentscheidungen sind als [ADR-01 bis ADR-03](docs/architecture/adr/) dokumentiert, die Komponenten im [Komponentendiagramm](docs/architecture/02_komponenten.md).
 
@@ -62,6 +61,8 @@ Der Server wird im Terminal mit `Strg + C` beendet. Ist Port 5173 bereits belegt
 
 **Geprüft am 03.12.2026** auf dem Branch `phase-4-implementierung` (Windows, Node.js v26.14.0, npm 11.21.3): Installation, Start, Tests und Lint erfolgreich (damals mit dem Projektgerüst). Details stehen im [lokalen Startweg](docs/design/07_startweg.md#6-umsetzungsstand-in-phase-4-nachtrag-03122026) und im [Testprotokoll](docs/testing/02_testprotokoll.md).
 
+**Zuletzt geprüft:** `npm test` (199 von 199) und `npm run lint` fehlerfrei unter Windows am 07.12.2026 (Testlauf TL-26) und in Claudes Linux-Umgebung am 09.12.2026. Der vollständige Startweg mit `npm install` in einer frischen Umgebung ist vor `v1.0` noch einmal nachzuvollziehen (siehe [Abschlusskontrolle](docs/06_abschlusskontrolle.md)).
+
 ## Bedienung
 
 1. **Turnier anlegen:** Im Bereich „Turnier“ einen Namen eingeben und „Turnier erstellen“ klicken. Ist schon ein Turnier gespeichert, fragt MatchDay vorher, ob es ersetzt werden soll; „Abbrechen“ lässt es unverändert.
@@ -72,19 +73,19 @@ Der Server wird im Terminal mit `Strg + C` beendet. Ist Port 5173 bereits belegt
 
 Alle Daten bleiben nach dem Neuladen der Seite erhalten, solange derselbe Browser und dieselbe Adresse (`http://127.0.0.1:5173/`) verwendet werden.
 
-## Dokumentation
+## Dokumentation und Lesereihenfolge
 
-| Bereich | Datei / Ordner |
-|---|---|
-| Anforderungen, User Stories und Use Cases | [`docs/requirements/`](docs/requirements/) |
-| Architektur, Diagramme und ADRs | [`docs/architecture/`](docs/architecture/) |
-| Klassendiagramm, Abläufe, Datenmodell und UI-Entwurf | [`docs/design/`](docs/design/) |
-| UI-Referenz (Schwarz-Grün-Design) | [`docs/design/ui-referenz.png`](docs/design/ui-referenz.png) |
-| Coding-Standard | [`docs/01_coding-standard.md`](docs/01_coding-standard.md) |
-| Traceability-Matrix | [`docs/03_traceability.md`](docs/03_traceability.md) |
-| KI-Nutzung | [`docs/05_ki-nutzung.md`](docs/05_ki-nutzung.md) |
-| Versionshistorie | [`CHANGELOG.md`](CHANGELOG.md) |
-| Tests und Testdokumentation | [`tests/`](tests/); [Testkonzept](docs/testing/01_testkonzept.md), [Testprotokoll](docs/testing/02_testprotokoll.md), [Akzeptanztests](docs/testing/03_akzeptanztests.md), [Testbericht](docs/testing/04_testbericht.md) |
+Die Dokumente sind nach einer Empfehlung von Prof. Petersen nummeriert, damit die Lesereihenfolge klar ist. Die Ordner entsprechen der in der Aufgabe empfohlenen Struktur; innerhalb jedes Ordners gibt die Nummer die Reihenfolge an. Die Interviewunterlagen (`docs/requirements/erhebung/`), die ADRs und die Bilder behalten ihre Namen.
+
+| Schritt | Artefakt | Dokumente |
+|---|---|---|
+| 1 | Requirements | [`docs/requirements/`](docs/requirements/): [Einleitung](docs/requirements/README.md), 01 Vision, 02 Stakeholder, 03 Ziele, 04 User Stories, 05 Anforderungen, 06 Use Cases, 07 Qualitätsanforderungen, 08 Glossar, 09 Priorisierung, 10 Konflikte, 11 Review v0.1; Erhebung in [`erhebung/`](docs/requirements/erhebung/) |
+| 2 | Architektur | [`docs/architecture/`](docs/architecture/): 01 Architekturstil, 02 Komponenten (mit Diagramm), 03 Verteilung, 04 Qualitätsszenarien, 05 ADR↔NFR-Zuordnung; [ADR-01 bis ADR-03](docs/architecture/adr/) |
+| 3 | Detailentwurf | [`docs/design/`](docs/design/): 01 Klassendiagramm, 02 Datenmodell, 03 Ablauf Spielplan, 04 Ablauf Ergebnis, 05 Entwurfsprinzipien, 06 UI-Entwurf ([UI-Referenz](docs/design/ui-referenz.png)), 07 Startweg |
+| 4 | Implementierung | [`src/`](src/), [Coding-Standard](docs/01_coding-standard.md) |
+| 5 | Testing | [`tests/`](tests/), [`docs/testing/`](docs/testing/): [01 Testkonzept](docs/testing/01_testkonzept.md), [02 Testprotokoll](docs/testing/02_testprotokoll.md), [03 Akzeptanztests](docs/testing/03_akzeptanztests.md), [04 Testbericht](docs/testing/04_testbericht.md) |
+| 6 | Evolution | [Änderungsanforderung CR-01](docs/02_change-request.md), [`CHANGELOG.md`](CHANGELOG.md), Issues, Pull Requests und Tags auf GitHub |
+| 7 | Traceability und Reflexion | [Traceability-Matrix](docs/03_traceability.md), [Reflexion](docs/04_reflexion.md), [KI-Nutzung](docs/05_ki-nutzung.md), [Abschlusskontrolle](docs/06_abschlusskontrolle.md) |
 
 ## Entwicklungsstand und Meilensteine
 
@@ -93,8 +94,9 @@ Alle Daten bleiben nach dem Neuladen der Seite erhalten, solange derselbe Browse
 | `v0.1` – Anforderungen | Anforderungserhebung, Spezifikation und Review | Dokumentiert |
 | Phase 2 – Architektur | Architekturstil, Komponenten, Verteilung und ADRs | Dokumentiert |
 | `v0.2` – Detailentwurf | Klassendiagramm, Abläufe, Datenmodell, UI und Entwurfsprinzipien | Dokumentiert, einschließlich Phase 2 |
-| `v0.3` – Implementierung und Tests | Lauffähige Anwendung mit testbarer Fachlogik; Unit-, Integrations-, System- und Akzeptanztests | Abgeschlossen mit PR #48 (Phase 4 und 5); offene Nachweise zu NFR-01/NFR-03 in Issue #35 |
-| `v1.0` – Abschluss | Abnahme, Dokumentation und finale Abgabe | Ausstehend |
+| `v0.3` – Implementierung und Tests | Lauffähige Anwendung mit testbarer Fachlogik; Unit-, Integrations-, System- und Akzeptanztests | Veröffentlicht am 09.12.2026 (PR #48, Commit `b121f4f`) |
+| `v0.9` – Änderungsanforderung | CR-01 durch alle Artefakte bis zum Test nachgewiesen | Auf `phase-7-abschluss` dokumentiert; Tag nach dem Merge |
+| `v1.0` – Abschluss | Traceability, Reflexion, KI-Nutzung, Abschlusskontrolle und Abgabe | Auf `phase-7-abschluss` vorbereitet; Tag und Moodle-Abgabe ausstehend |
 
 Die tatsächlichen Releases und Commits sind unter **Releases** und **History** in GitHub nachvollziehbar.
 
@@ -104,4 +106,4 @@ Turnierdaten werden im `localStorage` des verwendeten Browsers gespeichert (Schl
 
 ## KI-Unterstützung
 
-ChatGPT und Claude unterstützen bei Planung, Dokumentation bzw. Implementierung. Art und Umfang der Unterstützung sowie eigene Entscheidungen, Überprüfungen und Änderungen werden in [`docs/05_ki-nutzung.md`](docs/05_ki-nutzung.md) dokumentiert. Automatisierte Tests werden erst dann als bestanden bezeichnet, wenn sie tatsächlich ausgeführt wurden.
+ChatGPT und Claude haben bei Planung, Dokumentation, Implementierung und Tests unterstützt. Art und Umfang der Unterstützung sowie eigene Entscheidungen, Überprüfungen und Änderungen werden in [`docs/05_ki-nutzung.md`](docs/05_ki-nutzung.md) dokumentiert. Automatisierte Tests werden erst dann als bestanden bezeichnet, wenn sie tatsächlich ausgeführt wurden.

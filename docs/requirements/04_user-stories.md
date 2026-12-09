@@ -5,6 +5,8 @@
 **Ablage:** `docs/requirements/04_user-stories.md`  
 **Grundlagen:** [Vision](01_vision.md) · [Zielbaum](03_ziele.md) · [Stakeholder/Nutzerrollen](02_stakeholder.md) · [Interviews](erhebung/interview-gesamtauswertung-fuer-claude.md)
 
+> **Endstand (09.12.2026):** Umgesetzt und getestet. Die Nachweise stehen in der [Traceability-Matrix](../03_traceability.md) und den [Akzeptanztests](../testing/03_akzeptanztests.md); der Status oben gibt den Stand zum angegebenen Datum wieder.
+
 ## 1. Was bedeuten die Begriffe?
 
 - **Epic:** Großer Funktionsbereich, der aus mehreren kleineren Nutzerwünschen besteht.

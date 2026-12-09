@@ -4,6 +4,8 @@
 **Stand:** 20.11.2026 · **Status:** Phase 1 – Entwurf zur Prüfung  
 **Ablage:** `docs/requirements/08_glossar.md`
 
+> **Endstand (09.12.2026):** Umgesetzt und getestet. Die Nachweise stehen in der [Traceability-Matrix](../03_traceability.md) und den [Akzeptanztests](../testing/03_akzeptanztests.md); der Status oben gibt den Stand zum angegebenen Datum wieder.
+
 ## Zweck
 
 Dieses Glossar legt zentrale Begriffe eindeutig fest, damit Interviews, Anforderungen, Use Cases, Design und Tests dieselben Ausdrücke verwenden. Die Definitionen beschreiben den **festgelegten Liga-MVP**; Optionen werden ausdrücklich als solche gekennzeichnet.

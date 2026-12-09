@@ -4,6 +4,8 @@
 **Stand:** 28.11.2026 · **Status:** Korrektur nach Professorenfeedback für den Requirements-Review / Tag v0.1  
 **Ablage:** `docs/requirements/09_priorisierung.md`
 
+> **Endstand (09.12.2026):** Umgesetzt und getestet. Die Nachweise stehen in der [Traceability-Matrix](../03_traceability.md) und den [Akzeptanztests](../testing/03_akzeptanztests.md); der Status oben gibt den Stand zum angegebenen Datum wieder.
+
 ## 1. Ziel und Methode
 
 Diese Priorisierung verbindet (a) die **MoSCoW-Methode** für den Abgabeumfang mit (b) der **100-Dollar-Methode** aus den drei Interviews. Die 100-Dollar-Werte geben Nutzerpräferenzen wieder; sie sind **keine Pflicht-/Kann-Entscheidung**. Ein geringer Wert kann trotzdem eine notwendige Teilfunktion betreffen.

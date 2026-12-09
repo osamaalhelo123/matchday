@@ -4,6 +4,8 @@
 **Stand:** 01.12.2026 · **Status:** Detailentwurf, noch nicht implementiert oder getestet  
 **Ablage:** `docs/design/05_entwurfsprinzipien.md`
 
+> **Endstand (09.12.2026):** Implementiert und getestet; Nachträge zur Umsetzung stehen in den Umsetzungsabschnitten dieses Dokuments, die Zuordnung zu Code und Tests in der [Traceability-Matrix](../03_traceability.md) §3 und §4. Der Status oben gibt den Stand zum angegebenen Datum wieder.
+
 **Grundlagen:** [Klassendiagramm](01_klassendiagramm.md), [Datenmodell](02_datenmodell.md), [Spielplan-Ablauf](03_ablauf-spielplan.md), [Ablauf Ergebniseingabe](04_ablauf-ergebnis-eintragen.md), [Komponenten und Schnittstellen](../architecture/02_komponenten.md), [ADR-01](../architecture/adr/ADR-01-schichtenarchitektur.md), [ADR-02](../architecture/adr/ADR-02-lokale-speicherung.md), [ADR-03](../architecture/adr/ADR-03-javascript-ohne-framework.md).
 
 ## 1. Ziel und Entwurfsrahmen

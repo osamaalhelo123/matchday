@@ -4,6 +4,8 @@
 **Status:** Architekturentwurf – Prüfkriterien sind Ziele, keine gemessenen Testergebnisse  
 **Quellen:** [`../requirements/07_nichtfunktional.md`](../requirements/07_nichtfunktional.md), [`../requirements/05_anforderungen.md`](../requirements/05_anforderungen.md), Architekturfolien Prof. Petersen (ISO/IEC 25010, ADD und ATAM).
 
+> **Endstand (09.12.2026):** So implementiert und getestet; die Zuordnung zum Code steht in [Komponenten](02_komponenten.md) §2 und der [Traceability-Matrix](../03_traceability.md) §3, die Messwerte zu QS-01 bis QS-03 im [Testbericht](../testing/04_testbericht.md). Der Status oben gibt den Stand zum angegebenen Datum wieder.
+
 ## 1. Zweck und Vorgehen
 
 Aus **NFR-01 bis NFR-03** werden prüfbare Qualitätsszenarien abgeleitet. Danach werden geeignete Architekturtaktiken gewählt. Das entspricht dem Grundgedanken von **Attribute-Driven Design (ADD)**: erst Qualitätsszenarien, dann technische Entscheidungen. **REQ-14** (Datenerhalt) und **REQ-17** (Offline-Nutzung) sind **funktionale Anforderungen** und werden separat als Architektur-Randbedingungen berücksichtigt – nicht in neue NFRs umbenannt.

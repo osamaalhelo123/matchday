@@ -5,6 +5,8 @@
 **Ablage:** `docs/requirements/10_konflikte.md`  
 **Status:** Dokumentation bereits identifizierter Unterschiede und Entscheidungen; keine neue Interviewauswertung
 
+> **Endstand (09.12.2026):** Umgesetzt und getestet. Die Nachweise stehen in der [Traceability-Matrix](../03_traceability.md) und den [Akzeptanztests](../testing/03_akzeptanztests.md); der Status oben gibt den Stand zum angegebenen Datum wieder.
+
 ## 1. Zweck und Vorgehen
 
 Die drei Interviews [INT-01](erhebung/interview-01.md), [INT-02](erhebung/interview-02.md) und [INT-03](erhebung/interview-03.md) zeigen teilweise unterschiedliche Erwartungen. Die [bereits vorliegende Gesamtauswertung](erhebung/interview-gesamtauswertung-fuer-claude.md), einschließlich der 100-Dollar-Methode, wurde **nicht verändert**. Hier halten wir fest, welche fachlichen Konflikte oder Entscheidungsspielräume entstanden und wie der Projektverfasser den **MVP-Umfang am 18.11.2026** festgelegt hat.

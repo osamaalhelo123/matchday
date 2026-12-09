@@ -4,6 +4,8 @@
 **Stand:** 27.11.2026 · **Status:** überarbeiteter Entwurf nach dem Feedback von Prof. Petersen vom 20.11.2026  
 **Bezüge:** [Produktvision](01_vision.md) · [Funktionale Anforderungen](05_anforderungen.md) · [Nichtfunktionale Anforderungen](07_nichtfunktional.md) · [Interviews](erhebung/interview-gesamtauswertung-fuer-claude.md)
 
+> **Endstand (09.12.2026):** Umgesetzt und getestet. Die Nachweise stehen in der [Traceability-Matrix](../03_traceability.md) und den [Akzeptanztests](../testing/03_akzeptanztests.md); der Status oben gibt den Stand zum angegebenen Datum wieder.
+
 ## 1. Warum wird der Zielbaum korrigiert?
 
 Prof. Petersen hat im Gespräch vom 20.11.2026 (etwa 02:30–04:30) erklärt: **Ein Ziel beschreibt einen gewünschten Zustand oder Nutzen, nicht bloß eine Tätigkeit oder eine App-Funktion.** Bisherige Formulierungen wie „Turnier anlegen“ und „Spielplan erzeugen“ waren deshalb an einigen Stellen eher Funktionen als Ziele.

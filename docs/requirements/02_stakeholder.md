@@ -5,6 +5,8 @@
 **Stand:** 17.11.2026 · Entwurf zur Prüfung durch den Projektverfasser  
 **Status:** Anforderungserhebung; noch keine abschließende Freigabe von Funktionen oder Systemgrenzen
 
+> **Endstand (09.12.2026):** Umgesetzt und getestet. Die Nachweise stehen in der [Traceability-Matrix](../03_traceability.md) und den [Akzeptanztests](../testing/03_akzeptanztests.md); der Status oben gibt den Stand zum angegebenen Datum wieder.
+
 ## 1. Zweck und Abgrenzung
 
 MatchDay soll die Organisation kleiner Hobby- und Amateurfußballturniere erleichtern. Im bisherigen Projektkonzept ist MatchDay als lokal nutzbare Webanwendung für eine Turnierleitung vorgesehen. Turnier, Mannschaften, Spielplan, Ergebnisse und Tabelle bilden den Kern. Die App wird nicht als öffentliches Online-Turnierportal geplant; eigene Benutzerkonten gehören bislang nicht zum ersten Release.

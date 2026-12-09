@@ -3,6 +3,8 @@
 **Stand:** 30.11.2026 · **Status:** angenommener Architekturentwurf für Phase 2  
 **Quellen:** [`04_qualitaetsszenarien.md`](04_qualitaetsszenarien.md), [`../requirements/05_anforderungen.md`](../requirements/05_anforderungen.md), [`../requirements/07_nichtfunktional.md`](../requirements/07_nichtfunktional.md), Softwarearchitektur-Folien (Schichten, Komponentendiagramm, ADR).
 
+> **Endstand (09.12.2026):** So implementiert und getestet; die Zuordnung zum Code steht in [Komponenten](02_komponenten.md) §2 und der [Traceability-Matrix](../03_traceability.md) §3, die Messwerte zu QS-01 bis QS-03 im [Testbericht](../testing/04_testbericht.md). Der Status oben gibt den Stand zum angegebenen Datum wieder.
+
 ## 1. Kontext
 
 MatchDay ist ein **kleines Liga-MVP für eine Turnierleitung auf einem Gerät**, mit **4–8 Mannschaften**, einmaliger Jeder-gegen-jeden-Runde, Endständen und automatisch berechneter Tabelle. Kein Login, keine Mehrgeräte-Synchronisation, kein K.-o.-Modus im MVP. Anforderungen: **REQ-01 bis REQ-17**, **NFR-01 bis NFR-03**, **RB-01, RB-02, RB-03, RB-05**.

@@ -6,6 +6,8 @@
 **Ablage:** `docs/design/06_ui-entwurf.md`  
 **Grundlage:** `docs/requirements/05_anforderungen.md`, `docs/design/01_klassendiagramm.md`, `docs/design/02_datenmodell.md`, `docs/architecture/01_architekturstil.md`, ADR-01 bis ADR-03
 
+> **Endstand (09.12.2026):** Implementiert und getestet; Nachträge zur Umsetzung stehen in den Umsetzungsabschnitten dieses Dokuments, die Zuordnung zu Code und Tests in der [Traceability-Matrix](../03_traceability.md) §3 und §4. Der Status oben gibt den Stand zum angegebenen Datum wieder.
+
 ## 1. Gestaltungsentscheidung und Bildreferenz
 
 Die Benutzeroberfläche orientiert sich am gemeinsam ausgewählten **Design A**: nahezu schwarzer Hintergrund, dunkle Karten, helle Texte und leuchtend grüne Akzente. Das Ziel ist eine übersichtliche, sportliche und moderne Oberfläche für kleine Hobby-Fußballturniere.

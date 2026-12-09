@@ -5,6 +5,8 @@
 **Ablage:** `docs/requirements/05_anforderungen.md`  
 **Quellen:** [Produktvision](01_vision.md) · [Zielbaum](03_ziele.md) · [Stakeholder](02_stakeholder.md) · [User Stories](04_user-stories.md) · [Interviews](erhebung/interview-gesamtauswertung-fuer-claude.md) · [Systemvergleich](erhebung/systemvergleich.md)
 
+> **Endstand (09.12.2026):** Umgesetzt und getestet. Die Nachweise stehen in der [Traceability-Matrix](../03_traceability.md) und den [Akzeptanztests](../testing/03_akzeptanztests.md); der Status oben gibt den Stand zum angegebenen Datum wieder.
+
 ## 1. Ziel, Geltungsbereich und Leseregeln
 
 **Leitentscheidung des Projektverfassers (18.11.2026):** Die erste lauffähige Version von MatchDay konzentriert sich auf kleine Hobby-Fußballturniere im **Liga-Modus**. Ein zuverlässig funktionierender Spielplan, korrekte Ergebnisse und eine übersichtliche, automatisch berechnete Ligatabelle haben Vorrang vor zusätzlichem Funktionsumfang.

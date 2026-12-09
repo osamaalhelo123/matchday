@@ -4,6 +4,8 @@
 **Stand:** 01.12.2026 · **Status:** Überarbeiteter Entwurf – vier Detailregeln vom Projektverfasser bestätigt  
 **Ablage:** `docs/design/01_klassendiagramm.md`
 
+> **Endstand (09.12.2026):** Implementiert und getestet; Nachträge zur Umsetzung stehen in den Umsetzungsabschnitten dieses Dokuments, die Zuordnung zu Code und Tests in der [Traceability-Matrix](../03_traceability.md) §3 und §4. Der Status oben gibt den Stand zum angegebenen Datum wieder.
+
 ## 1. Grundlage und verbindliche Detailentscheidungen
 
 Dieser Detailentwurf verfeinert die Schichtenarchitektur (ADR-01), die lokale Speicherung über eine Repository-Schnittstelle (ADR-02) und JavaScript ohne verpflichtendes Framework (ADR-03). **Noch kein Programmcode und keine ausgeführten Tests.**

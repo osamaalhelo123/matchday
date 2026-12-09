@@ -3,6 +3,8 @@
 **Stand:** 30.11.2026 · **Status:** Architekturentwurf  
 **Quelle:** [`04_qualitaetsszenarien.md`](04_qualitaetsszenarien.md), [`../requirements/07_nichtfunktional.md`](../requirements/07_nichtfunktional.md).
 
+> **Endstand (09.12.2026):** So implementiert und getestet; die Zuordnung zum Code steht in [Komponenten](02_komponenten.md) §2 und der [Traceability-Matrix](../03_traceability.md) §3, die Messwerte zu QS-01 bis QS-03 im [Testbericht](../testing/04_testbericht.md). Der Status oben gibt den Stand zum angegebenen Datum wieder.
+
 ## 1. ADR ↔ aktive NFR
 
 | Qualitätsanforderung | Architekturentscheidung | Warum unterstützt die Entscheidung das Qualitätsziel? | Prüfplan |

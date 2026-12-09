@@ -1,5 +1,22 @@
 # Changelog – MatchDay
 
+## [Unreleased] – Phase 7: Abschluss (vorgesehen für v1.0)
+
+### Hinzugefügt
+- Abschlusskontrolle `docs/06_abschlusskontrolle.md` mit der Checkliste der Aufgabe, durchgeführten Prüfungen und offenen Punkten (#45, #46).
+- Entwurf der Projektreflexion `docs/04_reflexion.md` (vom Projektverantwortlichen in eigenen Worten zu überarbeiten, #43).
+- Testprotokoll: TL-33 (Angabe zur Gerätesimulation bei 1366 × 768) und TL-34 (Abschlussprüfung).
+
+### Geändert
+- Dokumente nach Empfehlung von Prof. Petersen in Lesereihenfolge nummeriert (`git mv`), alle Verweise angepasst; README mit Lesereihenfolge der sieben Artefakte (#45).
+- Traceability-Matrix abgeschlossen: Anforderung → Quelle → Architektur/Entwurf → Code → Test → Ergebnis (#42).
+- KI-Nutzung: Richtigstellung zu Tag/Release v0.3, Eintrag Phase 6/7, Zusammenfassung und Erklärung zur Verantwortung (#44, #3).
+- TC-18/NFR-01 als erfüllt mit Kennzeichnung bewertet (Gerätesimulation, Zoom nicht protokolliert); Akzeptanztests und Testbericht angepasst (#35).
+- Veraltete Statusangaben in 16 Dokumenten mit datiertem Hinweis zum Endstand ergänzt; Einleitung der Anforderungen aktualisiert.
+
+### Behoben
+- Toter Link auf den Systemvergleich in `docs/requirements/README.md`.
+
 ## [v0.9] – Phase 6: Änderungsanforderung abgeschlossen (Tag noch zu setzen)
 
 ### Geändert
