@@ -1,6 +1,6 @@
 # MatchDay – Testprotokoll der ausgeführten Testläufe
 
-**Stand:** 07.12.2026  
+**Stand:** 09.12.2026  
 **Ablage:** `docs/testing/testprotokoll.md`  
 **Zweck:** Hier stehen **nur tatsächlich ausgeführte** Testläufe mit Datum, Person, Umgebung und Code-Stand. Geplante Testfälle (TC-01 bis TC-20) stehen in der [Traceability-Matrix](../traceability.md). Testebenen, Werkzeuge und erwartete Ergebnisse stehen im [Testkonzept](testkonzept.md) (#32); der Testbericht (#37) folgt.
 
@@ -47,6 +47,7 @@
 | TL-30 | 07.12.2026 | U-C | `c1c975a` | `npm test` nach Verschärfung des Integrationstests für AK-09-05 (#36); Lint ersatzweise mit lokaler ESLint 10.1.0 | 199 von 199 bestanden; keine Lint-Befunde | #36 |
 | TL-31 | 07.12.2026 | U-C | `c1c975a` | Testabdeckung: `node --test --experimental-test-coverage --test-coverage-include="src/**" "tests/**/*.test.js"` (Node.js 22.23.4) | Von `npm test` erreichte Dateien in `src/` (Domäne, Speicher, Service, `ui/eingabe.js`): Zeilen 98,61 %, Zweige 96,47 %, Funktionen 98,55 %. Nicht erreichte Zeilen nur in Schutzabfragen (Details im Testbericht §5). Die Oberfläche (`src/ui/`, `main.js`) läuft nicht unter Node.js und wird über den Browser-Systemtest geprüft | #37 |
 | TL-32 | 07.12.2026 | U-W, Windows 11; Google Chrome 158.0.8127.108 (64-Bit) und Microsoft Edge 158.0.4370.61 | `6eac41a`² | TC-18 (NFR-01) in Chrome und Edge; Edge bei 1366 × 768 mit 5 Mannschaften (Abweichung A-01) | Gemeldet: in Chrome und Edge erfolgreich getestet; Mannschaft umbenennen und entfernen, Navigation, Ergebnisse, Tabelle und Neuladen funktionieren (ohne Trennung nach Browser). Nicht angegeben: Fenstergröße und Mannschaftsanzahl in Chrome, Zoomstufe in beiden Browsern | #35 |
+| TL-33 | 09.12.2026 (Angabe) | U-W, Windows 11; Chrome 158.0.8127.108 und Edge 158.0.4370.61 | `6eac41a`² | Ergänzende Angabe des Projektverantwortlichen zu TL-28/TL-32: Die Browserprüfungen in Chrome und Edge liefen **mit Gerätesimulation der Entwicklertools bei 1366 × 768** und mit Funktionsprüfungen. Kein neuer Testlauf | Damit ist 1366 × 768 auch für Chrome belegt, und zwar als simulierte Ansicht, nicht als echte Fenstergröße. Nicht ausdrücklich angegeben: Zoomstufe 100 %, Datum der Gerätesimulation (vermutlich 07.12.) | #35 |
 
 ¹ Code-Stand abgeleitet: Der Branch `phase-4-implementierung` stand vom 06.12. abends bis zu diesen Prüfungen unverändert auf `30061ff`; der Projektverantwortliche hat den Stand für TL-26 ausdrücklich genannt.
 
