@@ -44,23 +44,9 @@ Alle KI-generierten Ergebnisse werden vor der Übernahme in das Projekt eigenst�
 
 **Ergebnis:** Projektorganisation und GitHub-Grundstruktur vorbereitet.
 
-## 3. Weitere KI-Sitzungen
+## 3. Aufbau der weiteren Einträge
 
-Für jede wichtige neue Sitzung wird dieser Abschnitt ergänzt.
-
-### [Datum] – [Thema]
-
-**KI-Werkzeug:** Claude / ChatGPT
-
-**Prompt (sinngemäß):** ...
-
-**KI-generierte Ergebnisse:** ...
-
-**Eigene Prüfung und Änderungen:** ...
-
-**Übernommene Dateien oder Code:** ...
-
-**Testergebnis (falls zutreffend):** ...
+Die folgenden Einträge sind chronologisch: Phase 1 (ab 17.11.2026), Nachträge zu Phase 2 und 3, danach Tabellen für Phase 4 bis 7. Eine Zusammenfassung mit der Erklärung zur Verantwortung steht am Ende in §5. (Die frühere leere Vorlage für neue Einträge wurde am 09.12.2026 durch diesen Hinweis ersetzt.)
 
 ## 4. Grundsätze
 
@@ -269,3 +255,28 @@ Nichtfunktionale Anforderungen, Glossar, MoSCoW-Priorisierung, Requirements-Revi
 | 06.12.2026 | Claude (Anthropic) trug meinen Windows-Lauf TL-20 ein, verglich #32 bis #35 mit dem Stand, führte Gegenproben am TurnierService (G-47 bis G-59) und an der Oberfläche (G-60 bis G-71) aus, schrieb einen Integrationstest (Service mit echtem Speicher-Adapter), einen automatisierten Browser-Systemtest für TC-01 bis TC-19 und das Testkonzept; der Systemtest deckte Befund F-01 auf, den Claude behob. | „Prüfe #32 bis #34 und den Systemtest-Auftrag #35 gegen den tatsächlichen Stand; fehlende Gegenproben für Service und Oberfläche, Integrations- und Systemtests durchführen; echte Fehler beheben; Ergebnisse mit IDs im Testprotokoll; Traceability und GitHub aktualisieren.“ | Ich führte am 06.12.2026 TL-20 unter Windows durch und legte fest, dass meine und Claudes Testergebnisse getrennt bleiben. **Ausstehend:** meine Prüfung von Testkonzept, neuen Tests und Korrektur F-01; Lauf von `npm test` (199 Tests) und Lint auf dem neuen Stand unter Windows; TC-18 in Edge; TC-20 mit Testperson; Merge von PR #48. | `docs/testing/testkonzept.md`, `tests/integration/turnier-ablauf.test.js`, `tests/system/browser-systemtest.mjs`, `src/ui/spielplan-ansicht.js` (F-01), `eslint.config.js`; Testprotokoll TL-21 bis TL-25, G-47 bis G-71, F-01; Traceability §10. Von Claude ausgeführt: `npm test` 199 von 199, Browser-Systemtest 19 von 19 in Chromium, Lint ersatzweise ohne Befund. |
 | 07.12.2026 | Claude (Anthropic) trug meine Windows-Prüfungen vom 07.12. ein (TL-26 bis TL-29, Abweichung A-01), bewertete TC-18 und TC-20 anhand der Nachweise, verschärfte einen Integrationstest für AK-09-05, erstellte die Akzeptanztests (#36), den Testbericht mit Messung der Testabdeckung (#37) und das Bug-Issue #50 für F-01. | „Dokumentiere meine neuen Testergebnisse wahrheitsgemäß, bewerte TC-18/TC-20, erstelle Akzeptanztests und den abschließenden Testbericht, führe Tests und Lint aus und aktualisiere Issues und PR #48.“ | Ich führte am 07.12.2026 unter Windows `npm test` (199 von 199) und `npm run lint` (fehlerfrei) auf `30061ff` aus, prüfte F-01 (`-1`, `1,5` mit Meldung abgelehnt), testete in Edge bei 1366 × 768 mit 5 Mannschaften (Navigation, Ergebnisänderung, Tabelle, Neuladen) und ließ eine Testperson ohne MatchDay-Erfahrung drei Ergebnisse eintragen (29 s, 19 s, 16 s). **Ausstehend:** meine Prüfung von Akzeptanztests und Testbericht; NFR-01-Restpunkte (Chrome unter Windows, Umbenennen/Entfernen in Edge, Versionen); Merge von PR #48. | `docs/testing/akzeptanztests.md`, `docs/testing/testbericht.md`, `tests/integration/turnier-ablauf.test.js`; Testprotokoll TL-26 bis TL-31, §5 Abweichungen; Traceability §10; Issue #50. Von Claude ausgeführt: `npm test` 199 von 199, Lint ersatzweise ohne Befund, Testabdeckung 98,61 % der Zeilen (TL-30, TL-31). |
 | 07.12.2026 | Claude (Anthropic) trug meine Browserprüfung TL-32 (Chrome und Edge unter Windows 11, mit Versionen) und den Nachtrag zu TC-20 ein, bewertete TC-18 erneut (weiterhin teilweise), prüfte Phase 4/5 und PR #48 abschließend und bereitete den Abschluss von v0.3 vor. | „Trage die letzten Testergebnisse ein, lass fehlende Nachweise offen, prüfe alles, setze PR #48 auf ‚Ready for review‘, merge ihn selbst nach `main` und erstelle Tag und Release v0.3 auf dem Merge-Stand.“ | Ich testete am 07.12.2026 unter Windows 11 in Chrome 158.0.8127.108 und Edge 158.0.4370.61 (Edge bei 1366 × 768, 5 Mannschaften): Umbenennen/Entfernen, Navigation, Ergebnisse, Tabelle, Neuladen. Die Einweisungsdauer bei TC-20 habe ich nicht separat gemessen. Ich erteilte Claude **ausdrücklich die Freigabe**, PR #48 selbst zu mergen und v0.3 zu veröffentlichen. | Testprotokoll TL-32, Traceability §10, Akzeptanztests, Testbericht, CHANGELOG-Abschnitt `[v0.3]`, README-Meilensteine. Merge, Tag und Release folgen nach diesem Commit; das Ergebnis steht in PR #48 und im Release v0.3 auf GitHub. |
+
+**Richtigstellung (09.12.2026) zum zweiten Eintrag vom 07.12.2026:** Dort steht, dass Merge, Tag und Release nach dem Commit folgen. Den Merge von PR #48 führte Claude am 07.12.2026 mit meiner ausdrücklichen Freigabe durch (Merge-Commit `b121f4f`). **Tag und Release v0.3 hat Claude nicht erstellt**, weil die Claude-Sitzung keine Tags pushen und keine Releases anlegen durfte (HTTP 403). Ich habe Tag `v0.3` auf `b121f4f` und das Release am 09.12.2026 selbst veröffentlicht.
+
+## Phase 6 und 7 – Änderungsanforderung und Abschluss mit Claude (ab 09.12.2026)
+
+| Datum | Werkzeug und KI-Beitrag | Auftrag / Prompt sinngemäß | Eigene Beiträge, Entscheidungen und Prüfung | Ergebnis / Dateien |
+|---|---|---|---|---|
+| 09.12.2026 | Claude (Anthropic, Claude Code) legte den Branch `phase-7-abschluss` an, schloss die Dokumentation von CR-01 ab (Phase 6), trug meine Angabe zur Gerätesimulation ein (TL-33) und bewertete TC-18 neu, fasste die Traceability-Matrix zusammen, schrieb einen **Entwurf** der Reflexion, ergänzte diese Datei, nummerierte die Dokumente nach der Empfehlung von Prof. Petersen, korrigierte alle Links, prüfte Tests, Lint und Abgabevorgaben und erstellte die Abschlusskontrolle. | „Erstelle `phase-7-abschluss`, prüfe #3, #35 und #42 bis #46, stelle Traceability, Reflexionsentwurf, KI-Nutzung, README und Abschlusskontrolle fertig, nummeriere die Dokumente, korrigiere Links, prüfe Tests und Abgabevorgaben, Draft-PR nach `main`.“ | Ich gab an, dass die Browserprüfungen in Chrome und Edge mit Gerätesimulation bei 1366 × 768 liefen, und dass die Einweisungsdauer bei TC-20 nicht separat gemessen wurde. **Ausstehend:** meine Überarbeitung der Reflexion in eigenen Worten, meine Prüfung aller Phase-7-Änderungen, Merge, Tags v0.9 und v1.0, Moodle-Abgabe. | Siehe Draft-PR von `phase-7-abschluss`; Ergebnisse in der Abschlusskontrolle. |
+
+## 5. Zusammenfassung der KI-Nutzung (Stand 09.12.2026)
+
+| Phase | ChatGPT (OpenAI) | Claude (Anthropic) | Eigene Leistung des Projektverantwortlichen |
+|---|---|---|---|
+| 0–1 Anforderungen | GitHub-Bedienung, Issues, Verdichtung der Interviewprotokolle, Entwürfe für Vision, Ziele, Stories, Anforderungen, Use Cases | Projektfahrplan, Interviewleitfaden und Protokollvorlage | Drei Interviews geführt und protokolliert, Umfangsentscheidungen (18.11.2026), Prüfung und Freigabe v0.1 |
+| 2–3 Architektur und Entwurf | Vorbereitung und Formulierung der Architektur- und Entwurfsdokumente (ADRs, Diagrammentwürfe, Klassendiagramm, Datenmodell, Abläufe, UI-Entwurf mit Designreferenz, Coding-Standard, Startweg), Änderungsdokumentation CR-01, GitHub-Abläufe | Repository-Abgleich (30.11.), Phase-3-Checkliste; Überarbeitung des Komponentendiagramms nach Professorenfeedback (06.12.) | Freigabe der Architektur (30.11.), Entscheidungen D-01 bis D-04 (01.12.), Wahl des Designs, Freigabe v0.2 |
+| 4 Implementierung | Verständnisfragen, GitHub-Bedienung | Programmcode in `src/`, Unit-Tests, Projektgerüst, Code-Traceability | Entscheidung D-05, alle Windows-Testläufe, Prüfung und Merge |
+| 5 Tests | – | Testkonzept, Integrations- und Browser-Systemtest, Gegenproben, Akzeptanztests, Testbericht, Behebung von F-01 | Windows-Tests, Browserprüfungen in Chrome und Edge, Durchführung mit Testperson (TC-20) |
+| 6–7 Änderung und Abschluss | – | Abschluss CR-01, Traceability, Reflexionsentwurf, Nummerierung, Abschlusskontrolle | Reflexion in eigenen Worten, Tags und Releases, Abgabe |
+
+**Erklärung zur Verantwortung (vom Projektverantwortlichen vor v1.0 zu bestätigen):**
+
+- [ ] Ich habe alle von KI erzeugten Inhalte gelesen, geprüft und kann jedes Artefakt erklären.
+- [ ] Fachliche Entscheidungen (Umfang, D-01 bis D-05, Design) habe ich selbst getroffen.
+- [ ] Alle als „U-W“ gekennzeichneten Tests habe ich selbst ausgeführt.
+- [ ] Die Reflexion ist in meinen eigenen Worten geschrieben.
