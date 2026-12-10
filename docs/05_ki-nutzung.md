@@ -275,10 +275,3 @@ Nichtfunktionale Anforderungen, Glossar, MoSCoW-Priorisierung, Requirements-Revi
 | 4 Implementierung | Verständnisfragen, GitHub-Bedienung | Programmcode in `src/`, Unit-Tests, Projektgerüst, Code-Traceability; Merge von PR #48 nach ausdrücklicher Freigabe | Entscheidung D-05, eigene Windows-Testläufe, fachliche Prüfungen und ausdrückliche Freigabe für den Merge von PR #48 |
 | 5 Tests | – | Testkonzept, Integrations- und Browser-Systemtest, Gegenproben, Akzeptanztests, Testbericht, Behebung von F-01 | Windows-Tests, Browserprüfungen in Chrome und Edge, Durchführung mit Testperson (TC-20) |
 | 6–7 Änderung und Abschluss | Reflexionsinterview mit 18 eigenen Antworten, sprachliche Überarbeitung der Reflexion, GitHub-Anleitung | Abschluss CR-01, Traceability, erster Reflexionsentwurf, Nummerierung, Abschlusskontrolle | Persönliche Antworten, inhaltliche Prüfung und Commit der Reflexion; Tag und Release v0.3 selbst veröffentlicht; PR #51, v0.9, v1.0 und Abgabe noch offen |
-
-**Erklärung zur Verantwortung (vom Projektverantwortlichen vor v1.0 zu bestätigen):**
-
-- [ ] Ich habe alle von KI erzeugten Inhalte gelesen, geprüft und kann jedes Artefakt erklären.
-- [ ] Fachliche Entscheidungen (Umfang, D-01 bis D-05, Design) habe ich selbst getroffen.
-- [ ] Alle als „U-W“ gekennzeichneten Tests habe ich selbst ausgeführt.
-- [ ] Die Reflexion gibt meine persönlichen Erfahrungen und Antworten zutreffend wieder; ChatGPT hat mich bei der sprachlichen Formulierung unterstützt. Ich habe die Endfassung gelesen und fachlich geprüft.
