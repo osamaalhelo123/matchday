@@ -2,7 +2,9 @@
 
 **Projekt:** MatchDay · Software Engineering · WS 2026/27  
 **Stand:** 28.11.2026 · **Status:** Korrektur nach Professorenfeedback für den Requirements-Review / Tag v0.1  
-**Ablage:** `docs/requirements/priorisierung.md`
+**Ablage:** `docs/requirements/09_priorisierung.md`
+
+> **Endstand (09.12.2026):** Umgesetzt und getestet. Die Nachweise stehen in der [Traceability-Matrix](../03_traceability.md) und den [Akzeptanztests](../testing/03_akzeptanztests.md); der Status oben gibt den Stand zum angegebenen Datum wieder.
 
 ## 1. Ziel und Methode
 
@@ -38,7 +40,7 @@ Drei Befragte haben jeweils **100 Dollar** auf dieselben sieben Funktionsbereich
 
 ### 3.1 MUSS (Must) – 17 funktionale REQ des Liga-MVP
 
-Die bestehende Datei `anforderungen.md` kennzeichnet **REQ-01 bis REQ-17 als MUSS**. Wir übernehmen diese Einstufung, statt stillschweigend einzelne Anforderungen herabzustufen.
+Die bestehende Datei `05_anforderungen.md` kennzeichnet **REQ-01 bis REQ-17 als MUSS**. Wir übernehmen diese Einstufung, statt stillschweigend einzelne Anforderungen herabzustufen.
 
 | ID | Anforderung | Priorität | Begründung | Quelle / Bezug |
 |---|---|---|---|---|
@@ -58,7 +60,7 @@ Die bestehende Datei `anforderungen.md` kennzeichnet **REQ-01 bis REQ-17 als MUS
 | REQ-14 | Turnierdaten lokal behalten | **MUSS** | Keine erneute Eingabe nach Neuladen; Voraussetzung für praktische Nutzung. | US-09; Projektvision |
 | REQ-15 | Teamänderungen nach Spielplan sperren | **MUSS** | Verhindert inkonsistente Begegnungen und reduziert Komplexität. | Entscheidung 18.11.; REQ-02–04 |
 | REQ-16 | Anzeigen ohne Benutzerkonto | **MUSS** | Ermöglicht unkomplizierte Nutzung auf einem Gerät ohne Server. | US-08; Projektvision |
-| REQ-17 | Offline-Nutzung nach lokalem Start | **MUSS (Korrekturentwurf)** | Kernfunktionen sollen ohne Netzverbindung vor Ort nutzbar bleiben. | US-09/AK-09-04 (in aktualisierter `user-stories.md`); frühere NFR-04 |
+| REQ-17 | Offline-Nutzung nach lokalem Start | **MUSS (Korrekturentwurf)** | Kernfunktionen sollen ohne Netzverbindung vor Ort nutzbar bleiben. | US-09/AK-09-04 (in aktualisierter `04_user-stories.md`); frühere NFR-04 |
 
 ### 3.2 SOLL (Should) / KANN (Could) – derzeit keine zusätzlich freigegebene REQ-ID
 
@@ -84,7 +86,7 @@ Für das Liga-MVP verbleiben **drei aktive, messbare Qualitätsanforderungen** (
 | NFR-02 | Ergebnisänderung und Tabellenaktualisierung ≤ 2 s | **MUSS (vorläufig)** | Reaktionszeit ist ein überprüfbares Qualitätsmerkmal. |
 | NFR-03 | Endstand nach ≤ 5 Min. Einweisung in ≤ 60 s erfassbar | **MUSS (vorläufig)** | Bedienbarkeit ist ein überprüfbares Qualitätsmerkmal. |
 
-Alte **NFR-04 bis NFR-07** waren überwiegend funktionales Verhalten bzw. technische Rahmenbedingungen. Sie wurden in `nichtfunktional.md` sauber auf bestehende `REQ-` oder `RB-` umverteilt. Besonders: **RB-04 (Teamsperre) entspricht REQ-15** und bleibt nicht als eigene Randbedingung stehen. Die Umstellung beruht auf dem Feedback des Professors vom 20.11.2026 sowie fachlicher Präzisierung; keine Umsetzungs- oder Testergebnisse werden vorweggenommen.
+Alte **NFR-04 bis NFR-07** waren überwiegend funktionales Verhalten bzw. technische Rahmenbedingungen. Sie wurden in `07_nichtfunktional.md` sauber auf bestehende `REQ-` oder `RB-` umverteilt. Besonders: **RB-04 (Teamsperre) entspricht REQ-15** und bleibt nicht als eigene Randbedingung stehen. Die Umstellung beruht auf dem Feedback des Professors vom 20.11.2026 sowie fachlicher Präzisierung; keine Umsetzungs- oder Testergebnisse werden vorweggenommen.
 
 ## 5. Abhängigkeiten und Umsetzungsreihenfolge (Vorschlag)
 
@@ -99,7 +101,7 @@ Alte **NFR-04 bis NFR-07** waren überwiegend funktionales Verhalten bzw. techni
 
 ## 6. Prüfung vor Freigabe v0.1
 
-- [ ] REQ-01 bis REQ-17 auf Konsistenz mit `user-stories.md`, `use-cases.md`, `ziele.md` und dem Glossar überprüfen.
+- [ ] REQ-01 bis REQ-17 auf Konsistenz mit `04_user-stories.md`, `06_use-cases.md`, `03_ziele.md` und dem Glossar überprüfen.
 - [ ] Ältere Dokumente mit den Entscheidungen vom 18.11.2026 abgleichen: 4–8 Teams, Einfachrunde, Teamsperre und geteilter Rang.
 - [ ] NFR-Messwerte, Browser und Technologieauswahl mit dem Projektverfasser bzw. Prof. Petersen klären; gegebenenfalls NFR anpassen.
 - [ ] Änderungsanforderung des Professors vom 13.11.2026 gesondert beschaffen und als Change Request behandeln.
@@ -107,9 +109,9 @@ Alte **NFR-04 bis NFR-07** waren überwiegend funktionales Verhalten bzw. techni
 
 ## 7. Quellen
 
-- [Funktionale Anforderungen](anforderungen.md) – REQ-01 bis REQ-17 und bestätigte MVP-Regeln.
-- [Nichtfunktionale Anforderungen](nichtfunktional.md) – NFR-01 bis NFR-03, RB-01 bis RB-03 und RB-05.
-- [User Stories](user-stories.md), [Produktvision](vision.md) und [Zielbaum](ziele.md).
+- [Funktionale Anforderungen](05_anforderungen.md) – REQ-01 bis REQ-17 und bestätigte MVP-Regeln.
+- [Nichtfunktionale Anforderungen](07_nichtfunktional.md) – NFR-01 bis NFR-03, RB-01 bis RB-03 und RB-05.
+- [User Stories](04_user-stories.md), [Produktvision](01_vision.md) und [Zielbaum](03_ziele.md).
 - [Interview INT-01](erhebung/interview-01.md), [INT-02](erhebung/interview-02.md), [INT-03](erhebung/interview-03.md), jeweils F2.
 - [Interview-Gesamtauswertung](erhebung/interview-gesamtauswertung-fuer-claude.md) – qualitative Auswertung; hier werden die Originalwerte wiedergegeben.
 - Offizielle Projektaufgabe Software Engineering WS 2026/27, Abschnitt Requirements Engineering (Priorisierung mit Begründung).

@@ -2,8 +2,10 @@
 
 **Modul:** Software Engineering · Hochschule Flensburg · WS 2026/27  
 **Stand:** 02.12.2026 · **Status:** Phase-3-Abgleich der Akzeptanzkriterien, noch nicht implementiert oder getestet  
-**Ablage:** `docs/requirements/user-stories.md`  
-**Grundlagen:** [Vision](vision.md) · [Zielbaum](ziele.md) · [Stakeholder/Nutzerrollen](stakeholder.md) · [Interviews](erhebung/interview-gesamtauswertung-fuer-claude.md)
+**Ablage:** `docs/requirements/04_user-stories.md`  
+**Grundlagen:** [Vision](01_vision.md) · [Zielbaum](03_ziele.md) · [Stakeholder/Nutzerrollen](02_stakeholder.md) · [Interviews](erhebung/interview-gesamtauswertung-fuer-claude.md)
+
+> **Endstand (09.12.2026):** Umgesetzt und getestet. Die Nachweise stehen in der [Traceability-Matrix](../03_traceability.md) und den [Akzeptanztests](../testing/03_akzeptanztests.md); der Status oben gibt den Stand zum angegebenen Datum wieder.
 
 ## 1. Was bedeuten die Begriffe?
 
@@ -11,7 +13,7 @@
 - **User Story:** Ein Nutzerwunsch im Muster **„Als [Rolle] möchte ich [Funktion], damit [Nutzen].“**
 - **Akzeptanzkriterium (AK):** Eine beobachtbare Bedingung, anhand der wir prüfen können, ob eine User Story erfüllt ist.
 
-**Wichtige Abgrenzung:** Die folgenden Geschichten sind *fachliche Entwürfe*, keine bereits programmierten Funktionen. Die inzwischen bestätigten Grenzen und Sonderregeln sind in `anforderungen.md` als `REQ-xx` präzisiert. Die Akzeptanzkriterien hier sind ein Ausgangspunkt für spätere Tests.
+**Wichtige Abgrenzung:** Die folgenden Geschichten sind *fachliche Entwürfe*, keine bereits programmierten Funktionen. Die inzwischen bestätigten Grenzen und Sonderregeln sind in `05_anforderungen.md` als `REQ-xx` präzisiert. Die Akzeptanzkriterien hier sind ein Ausgangspunkt für spätere Tests.
 
 ## 2. Übersicht der Epics
 
@@ -27,7 +29,7 @@
 
 ### US-01 – Turnier anlegen (EP-01)
 
-**Zusammengeführt am 06.12.2026:** User Story, Anforderung und die Akzeptanzkriterien **AK-01-01 bis AK-01-04** stehen jetzt an einer Stelle in [`anforderungen.md` → REQ-01](anforderungen.md#req-01--turnier-anlegen-zusammengeführt-mit-us-01-und-akzeptanzkriterien). Grund: Der Professor hat die doppelte Beschreibung von „Turnier anlegen“ in beiden Dokumenten bemängelt. Kein Inhalt und keine ID ist entfallen.
+**Zusammengeführt am 06.12.2026:** User Story, Anforderung und die Akzeptanzkriterien **AK-01-01 bis AK-01-04** stehen jetzt an einer Stelle in [`05_anforderungen.md` → REQ-01](05_anforderungen.md#req-01--turnier-anlegen-zusammengeführt-mit-us-01-und-akzeptanzkriterien). Grund: Der Professor hat die doppelte Beschreibung von „Turnier anlegen“ in beiden Dokumenten bemängelt. Kein Inhalt und keine ID ist entfallen.
 
 ### US-02 – Mannschaften verwalten (EP-01)
 
@@ -108,7 +110,7 @@
 - **AK-08-02:** Erfasste Endstände und die aktuelle Tabelle sind sichtbar.
 - **AK-08-03:** Das Anzeigen am Gerät der Turnierleitung erfordert keinen eigenen Benutzeraccount; ein öffentliches Live-Portal wird nicht zugesagt.
 
-**Zielbezug:** Z3.2, Z4.2 · **Quelle/Begründung:** Projektkonzept; INT-01 B4/E2; INT-03 B4/E5; stakeholder.md NR-02
+**Zielbezug:** Z3.2, Z4.2 · **Quelle/Begründung:** Projektkonzept; INT-01 B4/E2; INT-03 B4/E5; 02_stakeholder.md NR-02
 
 ### US-09 – Turnierdaten nach Neuladen behalten (EP-05)
 
@@ -143,11 +145,11 @@ Die Ergänzungen zu `AK-01-04`, `AK-03-05`, `AK-07-04` und `AK-09-05` sowie die 
 | **OFF-02** | **MVP-Umfang festgelegt:** eine Jeder-gegen-jeden-Runde; keine verpflichtende Rückrunde oder Pausenoptimierung | REQ-06 |
 | **OFF-03** | **Bestätigt 18.11.2026:** Punkte → Tordifferenz → Tore; bei vollständiger Gleichheit geteilter Rang | REQ-12, AK-07-03 |
 | **OFF-04** | **Bestätigt 18.11.2026:** Teamliste nach Spielplanerstellung gesperrt | REQ-15, AK-02-04 |
-| **OFF-05** | Qualitätsziel für Desktop in `nichtfunktional.md` beschrieben; Smartphone-Unterstützung im MVP nicht zugesagt | NFR-01, RB-01 |
+| **OFF-05** | Qualitätsziel für Desktop in `07_nichtfunktional.md` beschrieben; Smartphone-Unterstützung im MVP nicht zugesagt | NFR-01, RB-01 |
 | **OFF-06** | Zusätzliche Spielerstatistiken und Live-Torereignisse gehören nicht zum Liga-MVP | Abgrenzung des Umfangs |
 
 **Review-Hinweis:** Die Rolle in US-08 ist für das **MVP** als Turnierleitung präzisiert. Zuschauende Personen bleiben Stakeholder, solange sie nicht selbst mit der App interagieren. Die drei Interviewprotokolle und die 100-Dollar-Auswertung bleiben unverändert. Neue bzw. präzisierte Akzeptanzkriterien müssen später den Tests zugeordnet werden.
 
-**Nächster Schritt:** `review-v0.1.md` und `docs/traceability.md` mit den aktuellen REQ-, NFR-, UC- und AK-IDs abgleichen. Bis zur Durchführung und Dokumentation der Tests sind die Akzeptanzkriterien **geplant**, nicht als bestanden nachgewiesen.
+**Nächster Schritt:** `11_review-v0.1.md` und `docs/03_traceability.md` mit den aktuellen REQ-, NFR-, UC- und AK-IDs abgleichen. Bis zur Durchführung und Dokumentation der Tests sind die Akzeptanzkriterien **geplant**, nicht als bestanden nachgewiesen.
 
 **Transparenz zur KI-Nutzung:** Die Stories und Akzeptanzkriterien sind von ChatGPT anhand des Projektkonzepts, der Interviews und der bisher erstellten MatchDay-Unterlagen als **Vorschläge** formuliert. Sie wurden nicht wortwörtlich von den Befragten vorgegeben und müssen vom Projektverfasser geprüft werden.

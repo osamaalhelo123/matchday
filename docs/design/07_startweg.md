@@ -2,8 +2,10 @@
 
 **Stand:** 02.12.2026  
 **Status:** Entwurf, noch nicht installiert oder getestet  
-**Ablage:** `docs/design/startweg.md`  
-**Bezug:** [ADR-03](../architecture/adr/ADR-03-javascript-ohne-framework.md), [Verteilung](../architecture/verteilung.md), [Coding-Standard](../coding-standard.md).
+**Ablage:** `docs/design/07_startweg.md`  
+**Bezug:** [ADR-03](../architecture/adr/ADR-03-javascript-ohne-framework.md), [Verteilung](../architecture/03_verteilung.md), [Coding-Standard](../01_coding-standard.md).
+
+> **Endstand (09.12.2026):** Implementiert und getestet; Nachträge zur Umsetzung stehen in den Umsetzungsabschnitten dieses Dokuments, die Zuordnung zu Code und Tests in der [Traceability-Matrix](../03_traceability.md) §3 und §4. Der Status oben gibt den Stand zum angegebenen Datum wieder.
 
 ## 1. Ziel
 

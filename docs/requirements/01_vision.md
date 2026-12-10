@@ -3,6 +3,8 @@
 **Stand:** 18.11.2026  
 **Status:** Entwurf für Phase 1 (Meilenstein v0.1)
 
+> **Endstand (09.12.2026):** Umgesetzt und getestet. Die Nachweise stehen in der [Traceability-Matrix](../03_traceability.md) und den [Akzeptanztests](../testing/03_akzeptanztests.md); der Status oben gibt den Stand zum angegebenen Datum wieder.
+
 **Problem.** Kleine Hobby-Fußballturniere werden oft mit Papier oder Handy-Notizen organisiert. Spielpläne und Ergebnisse müssen manuell verwaltet werden. Das Berechnen von Punkten, Toren und Tabellenplätzen kostet Zeit und kann zu Unklarheiten führen. Die drei Interviews zeigen besonders den Bedarf an einer verständlichen Tabelle und einem automatisch erzeugten Spielplan.
 
 **Zielgruppe.** MatchDay richtet sich vor allem an Personen, die lokale Hobby-Fußballturniere organisieren. Teilnehmende und Zuschauende sollen Spielplan, Ergebnisse und Tabellenstand auf dem verwendeten Gerät einsehen können.

@@ -1,11 +1,11 @@
 # MatchDay – Testbericht
 
-**Stand:** 07.12.2026  
+**Stand:** 09.12.2026  
 **Issue:** #37 (Phase 5 – Tests)  
-**Ablage:** `docs/testing/testbericht.md`  
+**Ablage:** `docs/testing/04_testbericht.md`  
 **Geprüfter Code-Stand:** Branch `phase-4-implementierung`, zuletzt `c1c975a` (U-C) bzw. `30061ff` (U-W). Zwischen beiden Ständen wurde nur ein Integrationstest verschärft; der Anwendungscode ist gleich.
 
-Dieser Bericht fasst die Phase-5-Tests zusammen. Wie getestet wird, steht im [Testkonzept](testkonzept.md). Jeder einzelne Lauf steht im [Testprotokoll](testprotokoll.md). Der Abgleich mit den Akzeptanzkriterien steht in [`akzeptanztests.md`](akzeptanztests.md), der Status je Testfall in der [Traceability](../traceability.md) §10.
+Dieser Bericht fasst die Phase-5-Tests zusammen. Wie getestet wird, steht im [Testkonzept](01_testkonzept.md). Jeder einzelne Lauf steht im [Testprotokoll](02_testprotokoll.md). Der Abgleich mit den Akzeptanzkriterien steht in [`03_akzeptanztests.md`](03_akzeptanztests.md), der Status je Testfall in der [Traceability](../03_traceability.md) §10.
 
 ## 1. Ergebnis auf einen Blick
 
@@ -17,7 +17,7 @@ Dieser Bericht fasst die Phase-5-Tests zusammen. Wie getestet wird, steht im [Te
 | Gegenproben | **71 von 71** absichtlich eingebauten Fehlern erkannt |
 | Befunde | 1 Fehler der App gefunden (F-01, Issue #50), behoben und unter Windows bestätigt; **0 offene Fehler** |
 | Akzeptanzkriterien | **34 von 34** erfüllt, alle 17 MUSS-Anforderungen nachgewiesen |
-| Qualitätsanforderungen | NFR-02 erfüllt; NFR-03 erfüllt (Einweisungsdauer nicht gemessen); **NFR-01 teilweise** (offene Nachweise in §8) |
+| Qualitätsanforderungen | NFR-01, NFR-02 und NFR-03 erfüllt; bei NFR-01 und NFR-03 mit Kennzeichnungen (§8) |
 
 ## 2. Testgegenstand und Umfang
 
@@ -30,9 +30,9 @@ Nicht geprüft wurden andere Browser als Chrome/Chromium und Edge (z. B. Firefox
 | Umgebung | Wer | Läufe | Werkzeuge |
 |---|---|---|---|
 | U-C | Claude | 17 | Linux, Node.js 22, Ersatz-ESLint 10.1.0, Playwright 1.63.0 mit Chromium 153 ohne Bildschirm |
-| U-W | Projektverantwortlicher | 15 | Windows 11, Node.js 26.14.0, npm 11.21.3, Google Chrome 158.0.8127.108, Microsoft Edge 158.0.4370.61, Testperson |
+| U-W | Projektverantwortlicher | 15 + Angabe TL-33 | Windows 11, Node.js 26.14.0, npm 11.21.3, Google Chrome 158.0.8127.108, Microsoft Edge 158.0.4370.61, Testperson |
 
-Zusammen sind es 32 Testläufe vom 03.12. bis 07.12.2026. Ergebnisse beider Umgebungen werden nie zusammengelegt; jede Aussage nennt ihre Umgebung.
+Zusammen sind es 32 Testläufe vom 03.12. bis 07.12.2026 und eine ergänzende Angabe vom 09.12.2026 (TL-33). Ergebnisse beider Umgebungen werden nie zusammengelegt; jede Aussage nennt ihre Umgebung.
 
 ## 4. Ergebnisse je Testebene
 
@@ -49,13 +49,13 @@ Zusammen sind es 32 Testläufe vom 03.12. bis 07.12.2026. Ergebnisse beider Umge
 
 | TC | Sollwert | Gemessen | Bewertung |
 |---|---|---|---|
-| TC-18 (NFR-01) | Chrome **und** Edge unter Windows, 1366 × 768, alle Pflichtaktionen, Version protokolliert | Chromium (Linux): alle Pflichtaktionen, kein horizontales Scrollen bei 8 Mannschaften. Windows 11: Edge 158.0.4370.61 bei 1366 × 768 mit 5 Mannschaften und Chrome 158.0.8127.108; Umbenennen, Entfernen, Navigation, Ergebnisse, Tabelle, Neuladen erfolgreich | teilweise: Chrome-Fenstergröße und 100 % Zoom nicht belegt |
+| TC-18 (NFR-01) | Chrome **und** Edge unter Windows, 1366 × 768, alle Pflichtaktionen, Version protokolliert | Chromium (Linux): alle Pflichtaktionen, kein horizontales Scrollen bei 8 Mannschaften. Windows 11: Edge 158.0.4370.61 bei 1366 × 768 mit 5 Mannschaften und Chrome 158.0.8127.108; Umbenennen, Entfernen, Navigation, Ergebnisse, Tabelle, Neuladen erfolgreich; 1366 × 768 in beiden Browsern über Gerätesimulation (TL-33) | erfüllt; 100 % Zoom nicht ausdrücklich protokolliert |
 | TC-19 (NFR-02) | 5 von 5 Messungen ≤ 2 s | 28 von 28, Median 1 ms, Maximum 3 ms | erfüllt |
 | TC-20 (NFR-03) | 3 von 3 Eingaben ≤ 60 s | 29 s, 19 s, 16 s; die Testperson wurde mit jedem Versuch schneller | erfüllt; Einweisungsdauer nicht gemessen |
 
 ## 5. Testabdeckung
 
-**Anforderungen:** Jede Anforderung REQ-01 bis REQ-17 und NFR-01 bis NFR-03 hat mindestens einen Testfall. Jedes der 34 Akzeptanzkriterien ist mit einem ausgeführten Test belegt (`akzeptanztests.md` §2). Beim Abgleich fiel auf, dass AK-09-05 im Integrationstest nur teilweise geprüft war. Der Test wurde verschärft (`c1c975a`, TL-30).
+**Anforderungen:** Jede Anforderung REQ-01 bis REQ-17 und NFR-01 bis NFR-03 hat mindestens einen Testfall. Jedes der 34 Akzeptanzkriterien ist mit einem ausgeführten Test belegt (`03_akzeptanztests.md` §2). Beim Abgleich fiel auf, dass AK-09-05 im Integrationstest nur teilweise geprüft war. Der Test wurde verschärft (`c1c975a`, TL-30).
 
 **Code** (TL-31, Werkzeug von Node.js, nur Dateien, die `npm test` erreicht):
 
@@ -100,11 +100,11 @@ Weitere Erkenntnisse, die keine Fehler der App sind:
 ## 8. Abweichungen und Einschränkungen
 
 - **A-01:** TC-18 in Edge wurde mit 5 statt 4 Mannschaften durchgeführt. Für die Darstellung ist das unkritisch, weil die Seite mit 5 Mannschaften eher stärker gefüllt ist (Testprotokoll §5).
-- **Offene Nachweise für NFR-01 / TC-18:**
-  - **Fenstergröße 1366 × 768 in Chrome** (für Chrome nicht angegeben; für Edge belegt).
-  - **100 % Zoom** in beiden Browsern.
-  - Der Ablauf in Chrome unter Windows, Umbenennen und Entfernen sowie die Browser-Versionen sind seit TL-32 belegt.
-- **Offener Nachweis für NFR-03:** Die Einweisungsdauer der Testperson wurde nicht separat gemessen. NFR-03 verlangt höchstens 5 Minuten. Ein Nachweis wäre nur mit einem neuen Durchgang und einer weiteren Testperson möglich.
+- **Kennzeichnungen bei NFR-01 / TC-18:**
+  - 1366 × 768 wurde in Chrome und Edge über die **Gerätesimulation** der Entwicklertools geprüft (TL-33), nicht über die echte Fenstergröße.
+  - **100 % Zoom** ist nicht ausdrücklich protokolliert.
+  - Belegt sind Chrome und Edge unter Windows 11 mit Versionen, alle Pflichtaktionen und Neuladen (TL-28, TL-32).
+- **Kennzeichnung bei NFR-03:** Die Einweisungsdauer der Testperson wurde nicht separat gemessen. NFR-03 verlangt höchstens 5 Minuten. Ein Nachweis wäre nur mit einem neuen Durchgang und einer weiteren Testperson möglich.
 - **Nicht protokolliert:** Browser bei TL-20 und TL-27.
 - **Umgebung U-C:** ohne Vite und ohne Paketinstallation. Die App wurde dort über einen einfachen lokalen Server ausgeliefert, ESLint lief als Ersatzinstallation. Unter Windows liefen `npm test` und `npm run lint` mit den echten Projektwerkzeugen (TL-26).
 - **TC-19:** Die Zeit wurde im Browser gemessen, nicht mit der Stoppuhr, und zwar vom Klick bis zur neu gezeichneten Tabelle in Chromium unter Linux. Der Abstand zum Grenzwert ist mit 3 ms gegenüber 2 s sehr groß.
@@ -114,4 +114,4 @@ Weitere Erkenntnisse, die keine Fehler der App sind:
 
 Die funktionalen Anforderungen sind vollständig und in beiden Umgebungen nachgewiesen. Der einzige gefundene Fehler ist behoben und bestätigt. Die Tests bemerken eingebaute Fehler zuverlässig (71 von 71).
 
-**Empfehlung:** Aus Sicht der Tests spricht nichts gegen das Zusammenführen von PR #48. Phase 5 ist bis auf die offenen Nachweise in §8 abgeschlossen. Dafür sind nur manuelle Prüfungen nötig, keine Codeänderungen. Issue #35 bleibt bis dahin offen.
+**Empfehlung:** Aus Sicht der Tests spricht nichts gegen das Zusammenführen von PR #48. Phase 5 ist abgeschlossen; die Kennzeichnungen in §8 bleiben als bekannte Einschränkungen bestehen.

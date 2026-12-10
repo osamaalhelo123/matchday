@@ -3,6 +3,8 @@
 **Stand:** 01.12.2026 · **Status:** Architekturentwurf  
 **Entscheidung:** MatchDay wird **nicht** über GitHub Pages veröffentlicht, sondern lokal auf einem Rechner gestartet. Die Projektaufgabe verlangt ein Verteilungsdiagramm bei Bedarf. Weil ES-Module einen lokalen HTTP-Startweg brauchen ([ADR-03](adr/ADR-03-javascript-ohne-framework.md)) und die Daten im Browser liegen ([ADR-02](adr/ADR-02-lokale-speicherung.md)), wird die lokale Verteilung hier als UML-Verteilungsdiagramm dokumentiert.
 
+> **Endstand (09.12.2026):** So implementiert und getestet; die Zuordnung zum Code steht in [Komponenten](02_komponenten.md) §2 und der [Traceability-Matrix](../03_traceability.md) §3, die Messwerte zu QS-01 bis QS-03 im [Testbericht](../testing/04_testbericht.md). Der Status oben gibt den Stand zum angegebenen Datum wieder.
+
 ## 1. Lokaler Einsatz
 
 ![MatchDay – UML-Verteilungsdiagramm](verteilungsdiagramm.png)

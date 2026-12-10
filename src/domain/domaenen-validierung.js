@@ -11,7 +11,7 @@ import { FEHLER_CODE, ValidierungsFehler } from './validierungs-fehler.js';
 
 /**
  * Prüft den Turniernamen (REQ-01): Nach dem Entfernen äußerer Leerzeichen darf er nicht leer sein.
- * Äußere Leerzeichen werden wie bei Mannschaftsnamen entfernt (datenmodell.md §4).
+ * Äußere Leerzeichen werden wie bei Mannschaftsnamen entfernt (02_datenmodell.md §4).
  *
  * @param {unknown} name Eingabe der Turnierleitung.
  * @returns {string} Bereinigter Turniername.

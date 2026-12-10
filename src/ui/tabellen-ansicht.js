@@ -1,5 +1,5 @@
 /**
- * TabellenAnsicht (Komponentendiagramm, Präsentation; Issue #30; ui-entwurf.md §2.6).
+ * TabellenAnsicht (Komponentendiagramm, Präsentation; Issue #30; 06_ui-entwurf.md §2.6).
  *
  * Reine Anzeige der Ligatabelle: Platz | Mannschaft | SP | S | U | N | T | GT | TD | PKT (REQ-13).
  * Ruft keine Aktion am Service auf. Sie erhält die fertig berechneten TabellenZeilen über

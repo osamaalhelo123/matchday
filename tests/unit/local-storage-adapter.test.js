@@ -1,5 +1,5 @@
 // Unit-Tests für src/storage/local-storage-adapter.js, turnier-struktur.js und turnier-repository.js (Issue #27).
-// Grundlage: ADR-02, datenmodell.md §3 bis §6, entwurfsprinzipien.md §4.
+// Grundlage: ADR-02, 02_datenmodell.md §3 bis §6, 05_entwurfsprinzipien.md §4.
 // Statt des echten Browser-Speichers wird eine Test-Attrappe übergeben. So lassen sich auch
 // Fehler des Browsers (Speicher voll, Zugriff gesperrt) gezielt nachstellen.
 import { describe, test } from 'node:test';
@@ -38,7 +38,7 @@ class SpeicherAttrappe {
   }
 }
 
-/** Gültiges Turnier in Vorbereitung (Beispiel aus datenmodell.md §3, ohne Spiele). */
+/** Gültiges Turnier in Vorbereitung (Beispiel aus 02_datenmodell.md §3, ohne Spiele). */
 function turnierInVorbereitung() {
   return {
     id: 'turnier-001',
@@ -53,7 +53,7 @@ function turnierInVorbereitung() {
   };
 }
 
-/** Gültiges Turnier mit Spielplan und einem Ergebnis (Beispiel aus datenmodell.md §3). */
+/** Gültiges Turnier mit Spielplan und einem Ergebnis (Beispiel aus 02_datenmodell.md §3). */
 function turnierMitSpielplan() {
   const spiel = (id, runde, heim, gast, h = null, g = null) => ({
     id, runde, heimTeamId: heim, gastTeamId: gast, heimTore: h, gastTore: g,
@@ -84,7 +84,7 @@ function speicherFehler(code) {
   return { name: 'SpeicherFehler', code };
 }
 
-describe('Schlüssel und Format (datenmodell.md §3/§4)', () => {
+describe('Schlüssel und Format (02_datenmodell.md §3/§4)', () => {
   test('Schlüssel ist „matchday.turnier.v1“ und Schema-Version 1', () => {
     assert.equal(SPEICHER_SCHLUESSEL, 'matchday.turnier.v1');
     assert.equal(SCHEMA_VERSION, 1);
@@ -111,7 +111,7 @@ describe('Schlüssel und Format (datenmodell.md §3/§4)', () => {
   });
 });
 
-describe('Laden (REQ-14, datenmodell.md §5/§6)', () => {
+describe('Laden (REQ-14, 02_datenmodell.md §5/§6)', () => {
   test('ohne gespeichertes Turnier liefert laden() null (frisches Browserprofil)', () => {
     assert.equal(new LocalStorageAdapter(new SpeicherAttrappe()).laden(), null);
   });
@@ -150,7 +150,7 @@ describe('Laden (REQ-14, datenmodell.md §5/§6)', () => {
   });
 });
 
-describe('Fehler beim Laden: Meldung statt stillem Datenverlust (datenmodell.md §5 Nr. 7)', () => {
+describe('Fehler beim Laden: Meldung statt stillem Datenverlust (02_datenmodell.md §5 Nr. 7)', () => {
   /** Legt Rohdaten in den Speicher, lädt und prüft, dass die Rohdaten danach unverändert sind. */
   function ladenMitRohdaten(rohdaten, erwarteterCode) {
     const speicher = new SpeicherAttrappe();
@@ -215,7 +215,7 @@ describe('Fehler beim Laden: Meldung statt stillem Datenverlust (datenmodell.md 
   });
 });
 
-describe('Fehler beim Speichern: kein falscher Erfolg (datenmodell.md §5 Nr. 4/5)', () => {
+describe('Fehler beim Speichern: kein falscher Erfolg (02_datenmodell.md §5 Nr. 4/5)', () => {
   test('Speicher voll → SPEICHERN_FEHLGESCHLAGEN, der alte Stand bleibt erhalten', () => {
     const speicher = new SpeicherAttrappe();
     new LocalStorageAdapter(speicher).speichern(turnierInVorbereitung());
@@ -242,7 +242,7 @@ describe('Fehler beim Speichern: kein falscher Erfolg (datenmodell.md §5 Nr. 4/
   });
 });
 
-describe('Strukturprüfung findeStrukturfehler (datenmodell.md §4)', () => {
+describe('Strukturprüfung findeStrukturfehler (02_datenmodell.md §4)', () => {
   test('gültige Turniere haben keinen Strukturfehler', () => {
     assert.equal(findeStrukturfehler(turnierInVorbereitung()), null);
     assert.equal(findeStrukturfehler(turnierMitSpielplan()), null);

@@ -2,7 +2,7 @@
  * TabellenRechner (Klassendiagramm; REQ-10 bis REQ-13; D-01).
  *
  * Berechnet die Ligatabelle jedes Mal neu aus den Mannschaften und den gewerteten Spielen.
- * Die Tabelle wird nicht gespeichert (datenmodell.md §5): So kann sie nie veralten, und eine
+ * Die Tabelle wird nicht gespeichert (02_datenmodell.md §5): So kann sie nie veralten, und eine
  * Ergebniskorrektur (z. B. 2:1 → 1:1) wirkt sofort auf alle Werte.
  *
  * Sortierung (REQ-12): Punkte, dann Tordifferenz, dann erzielte Tore – jeweils absteigend.

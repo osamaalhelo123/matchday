@@ -32,7 +32,7 @@ Einordnung nach den acht Qualitätsmerkmalen der ISO/IEC 25010 (Architekturfolie
 | **NFR-07** | Anzeige ohne Login und keine externen Dienste | **REQ-16** (ohne Login); technische Vorgabe zur externen Datenübertragung unter **RB-05**. |
 | **RB-04** | Teams nach Spielplanerstellung nicht mehr bearbeiten | **REQ-15** (funktional); der bisherige Eintrag RB-04 wird nicht als Randbedingung weitergeführt. |
 
-**ID-Historie:** Alte `NFR-04` bis `NFR-07` sind ab dieser Revision **keine aktiven NFR-IDs mehr**. Nummern wurden absichtlich nicht neu vergeben, damit frühere Referenzen nachvollziehbar bleiben. Referenzen in `priorisierung.md`, `traceability.md` usw. müssen vor `v0.1` entsprechend angepasst werden.
+**ID-Historie:** Alte `NFR-04` bis `NFR-07` sind ab dieser Revision **keine aktiven NFR-IDs mehr**. Nummern wurden absichtlich nicht neu vergeben, damit frühere Referenzen nachvollziehbar bleiben. Referenzen in `09_priorisierung.md`, `03_traceability.md` usw. müssen vor `v0.1` entsprechend angepasst werden.
 
 ## 4. Randbedingungen
 
@@ -55,8 +55,8 @@ Einordnung nach den acht Qualitätsmerkmalen der ISO/IEC 25010 (Architekturfolie
 ## 6. Quellen und Änderungsgrund
 
 - Professorengespräch 20.11.2026 (Transkription, besonders ca. 00:00–02:00), teilweise fehlerhaft transkribiert. **Sicher erkennbar:** Persistenz und Fehlermeldungen sind funktional; RB-04 ist funktional laut Projektverfasser. Weitere Zuordnungen sind eine fachliche Überarbeitung, keine wörtliche Professorenaussage.
-- [Funktionale Anforderungen](anforderungen.md) (REQ-01, 05, 08, 14–17).
-- [Produktvision](vision.md), [User Stories](user-stories.md), [Interviews](erhebung/interview-gesamtauswertung-fuer-claude.md).
+- [Funktionale Anforderungen](05_anforderungen.md) (REQ-01, 05, 08, 14–17).
+- [Produktvision](01_vision.md), [User Stories](04_user-stories.md), [Interviews](erhebung/interview-gesamtauswertung-fuer-claude.md).
 
 **Vor dem Tag v0.1:** Übereinstimmung von REQ, NFR, RB, User Stories und Priorisierung kontrollieren; Testwerte bestätigen.
 

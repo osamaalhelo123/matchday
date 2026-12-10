@@ -1,5 +1,5 @@
 /**
- * Vertrag TurnierRepository (Klassendiagramm „<<interface>>“, ADR-02, entwurfsprinzipien.md §4).
+ * Vertrag TurnierRepository (Klassendiagramm „<<interface>>“, ADR-02, 05_entwurfsprinzipien.md §4).
  *
  * JavaScript kennt keine Interfaces. Der Vertrag wird deshalb hier beschrieben und kann mit
  * `pruefeRepositoryVertrag` geprüft werden. Der TurnierService (#49) hängt nur von diesem Vertrag ab,

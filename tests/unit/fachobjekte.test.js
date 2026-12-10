@@ -1,5 +1,5 @@
 // Unit-Tests für src/domain/fachobjekte.js (Issue #24).
-// Die erwartete Struktur stammt aus docs/design/datenmodell.md §3 und §4.
+// Die erwartete Struktur stammt aus docs/design/02_datenmodell.md §3 und §4.
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -154,7 +154,7 @@ describe('istGewertet', () => {
   });
 });
 
-describe('Übereinstimmung mit dem JSON-Format (datenmodell.md §3)', () => {
+describe('Übereinstimmung mit dem JSON-Format (02_datenmodell.md §3)', () => {
   test('ein Turnier übersteht Umwandlung in JSON und zurück ohne Veränderung', () => {
     const mannschaftA = erstelleMannschaft('team-a', 'Team Rot');
     const mannschaftB = erstelleMannschaft('team-b', 'Team Blau', [mannschaftA]);

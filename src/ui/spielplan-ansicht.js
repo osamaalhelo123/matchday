@@ -1,5 +1,5 @@
 /**
- * SpielplanAnsicht (Komponentendiagramm, Präsentation; Issue #29; ui-entwurf.md §2.4/§2.5).
+ * SpielplanAnsicht (Komponentendiagramm, Präsentation; Issue #29; 06_ui-entwurf.md §2.4/§2.5).
  *
  * Zeigt die Spiele nach Spielrunden und erfasst bzw. korrigiert Endstände direkt beim Spiel.
  * Ruft am TurnierService nur `ergebnisSetzen(spielId, heimTore, gastTore)` auf.

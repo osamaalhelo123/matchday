@@ -1,9 +1,11 @@
 # Stakeholder, Nutzerrollen und Kontextfacetten – MatchDay
 
 **Modul:** Software Engineering · Hochschule Flensburg · WS 2026/27  
-**Dokument:** `docs/requirements/stakeholder.md`  
+**Dokument:** `docs/requirements/02_stakeholder.md`  
 **Stand:** 17.11.2026 · Entwurf zur Prüfung durch den Projektverfasser  
 **Status:** Anforderungserhebung; noch keine abschließende Freigabe von Funktionen oder Systemgrenzen
+
+> **Endstand (09.12.2026):** Umgesetzt und getestet. Die Nachweise stehen in der [Traceability-Matrix](../03_traceability.md) und den [Akzeptanztests](../testing/03_akzeptanztests.md); der Status oben gibt den Stand zum angegebenen Datum wieder.
 
 ## 1. Zweck und Abgrenzung
 
@@ -56,16 +58,18 @@ Dieses Dokument beschreibt, **wer betroffen ist (Stakeholder)**, **wer welche Au
 
 **Priorisierung als Hinweis, nicht als Entscheidung:** In der 100-Dollar-Methode erhielten „Tabelle automatisch berechnen“ durchschnittlich **21,0 $** und „Spielplan automatisch erzeugen“ **18,3 $**. Die Stichprobe umfasst nur drei Personen und ist nicht repräsentativ. Sie dient der späteren Begründung von Prioritäten.
 
-## 6. Noch offene Entscheidungen für Phase 1
+## 6. Offene Entscheidungen aus Phase 1 und ihre Klärung
 
-| ID | Thema | Warum noch offen? |
-|---|---|---|
-| OFF-01 | Zulässige Mannschaftszahl | INT-01 nennt maximal 10, INT-02 maximal 20, INT-03 maximal 32 Teams (jeweils D1). Eine machbare MVP-Grenze muss festgelegt und begründet werden. |
-| OFF-02 | Turniermodus | Liga/Jeder-gegen-jeden ist Kern des bisherigen Konzepts. Hin-/Rückrunde, Gruppenphase und K.-o.-Modus wurden genannt, sind jedoch noch keine freigegebenen Zusatzfunktionen (D3, F1). |
-| OFF-03 | Reihenfolge bei Punktgleichheit | Tordifferenz, Entscheidungsspiel und Karten wurden als unterschiedliche Möglichkeiten genannt (D5). Die Sortierregeln müssen eindeutig definiert werden. |
-| OFF-04 | Teamänderungen im laufenden Turnier | Verhalten bei Hinzufügen/Entfernen nach Spielplan- oder Ergebniserstellung ist noch zu bestimmen (INT-01/02: D7; Projektfahrplan). |
-| OFF-05 | Geräte und Internet | Befragte wünschen mehrere Geräte; ursprüngliches Konzept beschreibt eine lokale Webanwendung. Festlegen, welche Bildschirmgrößen und Offline-Eigenschaften geprüft werden sollen (E1/E3). |
-| OFF-06 | Umfang der Erfassung | Endergebnisse gegenüber Tor-für-Tor-Eingabe und individuelle Spielerstatistik: Wünsche variieren; Hobby-MVP soll klein bleiben (INT-01/02: C2/D8; INT-03: D8). |
+Die Spalte „Warum offen?“ zeigt den Stand der Erhebung. Die Entscheidungen fielen am 18.11.2026 und wurden in Phase 3 präzisiert (siehe [Anforderungen](05_anforderungen.md) §5 und [CR-01](../02_change-request.md)).
+
+| ID | Thema | Warum offen? (Stand Erhebung) | Entscheidung |
+|---|---|---|---|
+| OFF-01 | Zulässige Mannschaftszahl | INT-01 nennt maximal 10, INT-02 maximal 20, INT-03 maximal 32 Teams (jeweils D1). Eine machbare MVP-Grenze muss festgelegt und begründet werden. | 4 bis 8 Mannschaften (REQ-05, D-05) |
+| OFF-02 | Turniermodus | Liga/Jeder-gegen-jeden ist Kern des bisherigen Konzepts. Hin-/Rückrunde, Gruppenphase und K.-o.-Modus wurden genannt, sind jedoch noch keine freigegebenen Zusatzfunktionen (D3, F1). | Eine einfache Jeder-gegen-jeden-Liga mit Spielrunden (REQ-06, D-04); weitere Modi nicht im MVP |
+| OFF-03 | Reihenfolge bei Punktgleichheit | Tordifferenz, Entscheidungsspiel und Karten wurden als unterschiedliche Möglichkeiten genannt (D5). Die Sortierregeln müssen eindeutig definiert werden. | Punkte → Tordifferenz → Tore; bei völliger Gleichheit gleicher Rang, alphabetisch angezeigt (REQ-12, D-01) |
+| OFF-04 | Teamänderungen im laufenden Turnier | Verhalten bei Hinzufügen/Entfernen nach Spielplan- oder Ergebniserstellung ist noch zu bestimmen (INT-01/02: D7; Projektfahrplan). | Teams nach der Spielplanerstellung gesperrt (REQ-15) |
+| OFF-05 | Geräte und Internet | Befragte wünschen mehrere Geräte; ursprüngliches Konzept beschreibt eine lokale Webanwendung. Festlegen, welche Bildschirmgrößen und Offline-Eigenschaften geprüft werden sollen (E1/E3). | Ein Gerät, offline nutzbar; Chrome und Edge bei 1366 × 768 (REQ-17, NFR-01) |
+| OFF-06 | Umfang der Erfassung | Endergebnisse gegenüber Tor-für-Tor-Eingabe und individuelle Spielerstatistik: Wünsche variieren; Hobby-MVP soll klein bleiben (INT-01/02: C2/D8; INT-03: D8). | Nur Endstände; keine Spielerverwaltung im MVP (REQ-08, Priorisierung) |
 
 ## 7. Quellen und nächster Schritt
 
@@ -73,4 +77,4 @@ Dieses Dokument beschreibt, **wer betroffen ist (Stakeholder)**, **wer welche Au
 
 **Interviewquellen im Repository:** [INT-01](erhebung/interview-01.md), [INT-02](erhebung/interview-02.md), [INT-03](erhebung/interview-03.md); [Gesamtauswertung](erhebung/interview-gesamtauswertung-fuer-claude.md).
 
-**Nächster Schritt:** Der Projektverfasser überprüft dieses KI-unterstützt erstellte Dokument und entscheidet später im Rahmen der funktionalen/nichtfunktionalen Anforderungen, welche offenen Punkte in den MVP aufgenommen werden. Nach Prüfung wird die Datei im Repository als `docs/requirements/stakeholder.md` gespeichert und in `docs/ki-nutzung.md` dokumentiert.
+**Nächster Schritt:** Der Projektverfasser überprüft dieses KI-unterstützt erstellte Dokument und entscheidet später im Rahmen der funktionalen/nichtfunktionalen Anforderungen, welche offenen Punkte in den MVP aufgenommen werden. Nach Prüfung wird die Datei im Repository als `docs/requirements/02_stakeholder.md` gespeichert und in `docs/05_ki-nutzung.md` dokumentiert.

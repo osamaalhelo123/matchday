@@ -1,12 +1,12 @@
 /**
  * TurnierService – Anwendungssteuerung (ADR-01, Klassendiagramm, Komponentendiagramm; Issue #49).
  *
- * Einziger Einstiegspunkt der Oberfläche für Turnieraktionen (Fassade, entwurfsprinzipien.md §5).
+ * Einziger Einstiegspunkt der Oberfläche für Turnieraktionen (Fassade, 05_entwurfsprinzipien.md §5).
  * Der Service rechnet nichts selbst, sondern koordiniert:
  * - Domäne: Validierung und Fachobjekte, SpielplanGenerator, TabellenRechner
  * - Speicher: ein übergebenes Repository mit laden() und speichern(turnier) (ADR-02)
  *
- * Grundregel für jede Änderung (datenmodell.md §5): neuen Zustand als Kopie bauen → prüfen →
+ * Grundregel für jede Änderung (02_datenmodell.md §5): neuen Zustand als Kopie bauen → prüfen →
  * speichern → erst nach erfolgreichem Speichern übernehmen. Schlägt etwas fehl, bleibt der
  * bisherige Zustand unverändert und der Fehler wird an die Oberfläche weitergegeben.
  */
@@ -191,7 +191,7 @@ export class TurnierService {
   }
 
   /**
-   * Lädt das Turnier und prüft es fachlich (datenmodell.md §8: der Speicher prüft nur die Struktur).
+   * Lädt das Turnier und prüft es fachlich (02_datenmodell.md §8: der Speicher prüft nur die Struktur).
    * Beschädigte Daten werden nicht überschrieben, sondern als Ladefehler gemeldet (UC-07 A3).
    */
   #laden() {

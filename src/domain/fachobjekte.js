@@ -2,11 +2,11 @@
  * Fachobjekte von MatchDay: Turnier, Mannschaft und Spiel (Klassendiagramm).
  *
  * Warum einfache Objekte statt JavaScript-Klassen? Sie entsprechen genau dem JSON-Format aus
- * docs/design/datenmodell.md §3. Der Speicheradapter (#27) kann sie dadurch ohne Umwandlung
+ * docs/design/02_datenmodell.md §3. Der Speicheradapter (#27) kann sie dadurch ohne Umwandlung
  * speichern und wieder laden.
  *
  * Die Funktionen verändern übergebene Objekte nie, sondern liefern neue Objekte.
- * So bleibt ein alter Zustand erhalten, falls ein späteres Speichern fehlschlägt (datenmodell.md §5).
+ * So bleibt ein alter Zustand erhalten, falls ein späteres Speichern fehlschlägt (02_datenmodell.md §5).
  */
 import { TURNIER_STATUS } from './konstanten.js';
 import {

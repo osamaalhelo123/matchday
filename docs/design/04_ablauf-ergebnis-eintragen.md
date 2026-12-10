@@ -1,7 +1,7 @@
 # MatchDay – Sequenzdiagramm: Spielergebnis eintragen (UC-04)
 
 **Stand:** 01.12.2026, Nachtrag 03.12.2026 · **Status:** Phase 3 – Detailentwurf; Domänenteile in Phase 4 umgesetzt (Abschnitt 5)  
-**Ablage:** `docs/design/ablauf-ergebnis-eintragen.md`  
+**Ablage:** `docs/design/04_ablauf-ergebnis-eintragen.md`  
 **Bezug:** UC-04, UC-05, UC-08, UC-09, REQ-08–14, ADR-01, ADR-02
 
 ## 1. Ziel
@@ -74,4 +74,4 @@ Die konkreten Klassen- und Dateinamen werden mit der Implementierung abgeglichen
 | `TurnierService.ergebnisSetzen` | `src/app/` | Geplant (#49) |
 | Benutzeroberfläche | `src/ui/` | Geplant (#29, #30) |
 
-Alle fünf Prüfbeispiele aus Abschnitt 4 sind als Unit-Tests der Domäne umgesetzt (`tests/unit/domaenen-validierung.test.js`, `fachobjekte.test.js`, `tabellen-rechner.test.js`). Der vollständige Ablauf über Oberfläche und Speicher folgt mit #49 und #29/#30. Testläufe: [Testprotokoll](../testing/testprotokoll.md).
+Alle fünf Prüfbeispiele aus Abschnitt 4 sind als Unit-Tests der Domäne umgesetzt (`tests/unit/domaenen-validierung.test.js`, `fachobjekte.test.js`, `tabellen-rechner.test.js`). Der vollständige Ablauf über Oberfläche und Speicher folgt mit #49 und #29/#30. Testläufe: [Testprotokoll](../testing/02_testprotokoll.md).

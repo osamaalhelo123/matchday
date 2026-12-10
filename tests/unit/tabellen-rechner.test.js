@@ -1,5 +1,5 @@
 // Unit-Tests für src/domain/tabellen-rechner.js (Issue #26).
-// Grundlage: REQ-09 bis REQ-13, D-01, Verhaltensbeispiele in docs/design/klassendiagramm.md §4.
+// Grundlage: REQ-09 bis REQ-13, D-01, Verhaltensbeispiele in docs/design/01_klassendiagramm.md §4.
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { performance } from 'node:perf_hooks';
@@ -122,7 +122,7 @@ describe('Gleichstand und Ränge (REQ-12, D-01, TC-12)', () => {
     assert.deepEqual(tabelle.map((z) => z.teamId), ['a', 'b', 'c', 'd']);
   });
 
-  test('Tabellenführer und drei gleichauf: Ränge 1, 2, 2, 2, 5 (Beispiel aus klassendiagramm.md §4)', () => {
+  test('Tabellenführer und drei gleichauf: Ränge 1, 2, 2, 2, 5 (Beispiel aus 01_klassendiagramm.md §4)', () => {
     const fuenf = teams(['l', 'Leader'], ['x', 'Zebra'], ['y', 'Adler'], ['z', 'Möwe'], ['w', 'Letzter']);
     const tabelle = berechnen(fuenf, [
       spiel('l', 'w', 5, 0),

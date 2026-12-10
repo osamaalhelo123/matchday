@@ -1,5 +1,5 @@
 // Unit-Tests für src/domain/spielplan-generator.js (Issue #25).
-// Grundlage: REQ-05 bis REQ-07, D-04, Tabelle und geplante Tests in docs/design/ablauf-spielplan.md §3/§4.
+// Grundlage: REQ-05 bis REQ-07, D-04, Tabelle und geplante Tests in docs/design/03_ablauf-spielplan.md §3/§4.
 // Die Hilfsfunktionen hier prüfen den Spielplan unabhängig vom Code des Generators.
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -27,7 +27,7 @@ function spielfreiInRunde(mannschaften, spiele, runde) {
   return mannschaften.filter((m) => !spielend.has(m.id)).map((m) => m.id);
 }
 
-describe('Beispiel aus datenmodell.md §3 (4 Mannschaften)', () => {
+describe('Beispiel aus 02_datenmodell.md §3 (4 Mannschaften)', () => {
   test('erzeugt genau die dokumentierten Paarungen, Runden und IDs; alle Spiele noch ohne Ergebnis', () => {
     const mannschaften = [
       { id: 'team-a', name: 'Team Rot' },
@@ -47,7 +47,7 @@ describe('Beispiel aus datenmodell.md §3 (4 Mannschaften)', () => {
   });
 });
 
-describe('Runden und Spielanzahl laut Entwurf (TC-06, ablauf-spielplan.md §3)', () => {
+describe('Runden und Spielanzahl laut Entwurf (TC-06, 03_ablauf-spielplan.md §3)', () => {
   const erwartet = [
     { teams: 4, runden: 3, spiele: 6, jeRunde: 2 },
     { teams: 5, runden: 5, spiele: 10, jeRunde: 2 },

@@ -1,6 +1,6 @@
 /**
  * Fachliche Grenzwerte und Statuswerte von MatchDay an genau einer Stelle (DRY).
- * Quellen: REQ-05 (4 bis 8 Mannschaften), REQ-10 (Punkte 3/1/0) und docs/design/datenmodell.md §4 (Statuswerte).
+ * Quellen: REQ-05 (4 bis 8 Mannschaften), REQ-10 (Punkte 3/1/0) und docs/design/02_datenmodell.md §4 (Statuswerte).
  */
 
 /** Mindestanzahl Mannschaften für einen Spielplan (REQ-05). */

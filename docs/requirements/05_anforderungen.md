@@ -2,8 +2,10 @@
 
 **Modul:** Software Engineering · Hochschule Flensburg · WS 2026/27  
 **Stand:** 02.12.2026 (Phase-3-Abgleich der bereits festgelegten Detailregeln) · **Status:** präzisierte Anforderungen, noch nicht implementiert oder getestet  
-**Ablage:** `docs/requirements/anforderungen.md`  
-**Quellen:** [Produktvision](vision.md) · [Zielbaum](ziele.md) · [Stakeholder](stakeholder.md) · [User Stories](user-stories.md) · [Interviews](erhebung/interview-gesamtauswertung-fuer-claude.md) · [Systemvergleich](erhebung/systemvergleich.md)
+**Ablage:** `docs/requirements/05_anforderungen.md`  
+**Quellen:** [Produktvision](01_vision.md) · [Zielbaum](03_ziele.md) · [Stakeholder](02_stakeholder.md) · [User Stories](04_user-stories.md) · [Interviews](erhebung/interview-gesamtauswertung-fuer-claude.md) · [Systemvergleich](erhebung/systemvergleich.md)
+
+> **Endstand (09.12.2026):** Umgesetzt und getestet. Die Nachweise stehen in der [Traceability-Matrix](../03_traceability.md) und den [Akzeptanztests](../testing/03_akzeptanztests.md); der Status oben gibt den Stand zum angegebenen Datum wieder.
 
 ## 1. Ziel, Geltungsbereich und Leseregeln
 
@@ -12,7 +14,7 @@
 - **MVP / MUSS:** Turnier und Teams anlegen, **einfaches Jeder-gegen-jeden** (jede Paarung genau einmal), Endstände erfassen und korrigieren, Liga-Rangliste anzeigen sowie Daten auf demselben Gerät erhalten.
 - **Nicht Bestandteil des MVP:** K.-o.-Turnierbaum, kombinierte Gruppenphase/K.-o.-Runden, Rückrunde, Tor-für-Tor-Live-Erfassung, einzelne Spieler-/Kartenstatistiken, Benutzerkonten, Veröffentlichung als Online-Plattform.
 - **K.-o.-Modus:** allenfalls **optionale spätere Erweiterung** nach erfolgreichem Abschluss und Test des MVP; **nicht** als Pflicht, Zusage oder Akzeptanzkriterium für Release v1.0 behandeln.
-- **Präzisierung:** `REQ-xx` bezeichnet eine funktionale Anforderung. `US-xx` und `AK-xx-xx` stammen aus [user-stories.md](user-stories.md); Ziel-IDs `Zx` aus [ziele.md](ziele.md). Konkrete **Qualitätsanforderungen und Randbedingungen** stehen im Dokument `nichtfunktional.md`, die endgültige MoSCoW-Begründung in `priorisierung.md`.
+- **Präzisierung:** `REQ-xx` bezeichnet eine funktionale Anforderung. `US-xx` und `AK-xx-xx` stammen aus [04_user-stories.md](04_user-stories.md); Ziel-IDs `Zx` aus [03_ziele.md](03_ziele.md). Konkrete **Qualitätsanforderungen und Randbedingungen** stehen im Dokument `07_nichtfunktional.md`, die endgültige MoSCoW-Begründung in `09_priorisierung.md`.
 - **Phase 3, 01.12.2026:** Die Entscheidungen `D-01` (Wettbewerbsrang `1, 1, 3` und alphabetische Anzeige bei vollständigem Gleichstand), `D-02` (genau ein gespeichertes Turnier; Ersetzen nur nach ausdrücklicher Bestätigung), `D-03` (Trimmen von Teamnamen; case-insensitive Eindeutigkeit) und `D-04` (Jeder-gegen-jeden in Spielrunden, ohne Kalenderbezug) sind verbindlich. Sie präzisieren vorhandene REQ-IDs, es werden keine neuen Funktionen außerhalb des MVP hinzugefügt.
 - **Phase 4, 03.12.2026:** Die Entscheidung `D-05` (höchstens 8 Mannschaften: eine neunte Mannschaft wird bereits beim Hinzufügen abgelehnt; während der Vorbereitung sind weniger als 4 Mannschaften erlaubt) ist verbindlich. Sie präzisiert `REQ-02` und `REQ-05` und fügt keine neue Funktion hinzu.
 - **06.12.2026 (Rückmeldung Prof. Petersen):** User Story US-01 und ihre Akzeptanzkriterien AK-01-01 bis AK-01-04 wurden in `REQ-01` zusammengeführt, damit „Turnier anlegen“ nur an einer Stelle beschrieben ist. Alle IDs bleiben erhalten.
@@ -35,7 +37,7 @@
 
 #### REQ-01 – Turnier anlegen (zusammengeführt mit US-01 und Akzeptanzkriterien)
 
-*Seit 06.12.2026 stehen User Story, Anforderung und Akzeptanzkriterien zu „Turnier anlegen“ nur noch hier (Rückmeldung Prof. Petersen: Dopplung zwischen `user-stories.md` und `anforderungen.md`). IDs bleiben unverändert.*
+*Seit 06.12.2026 stehen User Story, Anforderung und Akzeptanzkriterien zu „Turnier anlegen“ nur noch hier (Rückmeldung Prof. Petersen: Dopplung zwischen `04_user-stories.md` und `05_anforderungen.md`). IDs bleiben unverändert.*
 
 **User Story US-01 (Epic EP-01):** Als **Turnierleitung** möchte ich **ein Turnier mit einem Namen anlegen**, damit **ich die Turnierorganisation beginnen kann**.
 
@@ -190,7 +192,7 @@
 **Prüfbeispiel / spätere Testgrundlage:** Turnier mit 5 Teams und zwei Ergebnissen speichern und Seite neu laden: Rundenzuordnung, Spiele, Ergebnisse und daraus berechnete Tabelle bleiben erhalten. Es existiert nicht gleichzeitig ein zweites gespeichertes Turnier. Bei abgebrochenem Ersetzen bleibt das erste erhalten.
 
 **Verknüpfung:** US-09 / AK-09-01 bis AK-09-03  
-**Quelle:** Projektkonzept NFR-02 (Vorentwurf); vision.md  
+**Quelle:** Projektkonzept NFR-02 (Vorentwurf); 01_vision.md  
 **Status:** Bestätigter MVP-Umfang; `D-02` vom 01.12.2026 und ADR-02 berücksichtigt; Umsetzung und Tests stehen aus
 
 #### REQ-15 – Teamänderungen nach Spielplanerstellung begrenzen
@@ -210,7 +212,7 @@
 **Prüfbeispiel / spätere Testgrundlage:** Nach Aufruf der lokalen Webanwendung wird die Tabelle angezeigt, ohne dass ein Login erforderlich ist.
 
 **Verknüpfung:** US-08 / AK-08-01 bis AK-08-03  
-**Quelle:** Projektkonzept; stakeholder.md NR-02  
+**Quelle:** Projektkonzept; 02_stakeholder.md NR-02  
 **Status:** Bestätigter MVP-Umfang; kein Online-Portal
 
 #### REQ-17 – Kernfunktionen ohne Internet nutzen
@@ -246,9 +248,9 @@
 | OFF-02 | Einfache Liga oder Hin-/Rückrunde? | **Nur eine Einfachrunde mit organisatorischen Spielrunden**; pro Team höchstens ein Spiel je Runde und bei ungerader Mannschaftszahl eine Freirunde je Runde. Keine automatische Anstoßzeit-, Datum- oder Pausenoptimierung. | **MVP-Richtung bestätigt** |
 | OFF-03 | Was geschieht bei völlig identischen Punkten, TD und erzielten Toren? | **Gleichen Rang** ausweisen, innerhalb des Gleichstands alphabetisch sortieren (D-01, 01.12.2026) (ohne unterschiedliche sportliche Platzierung). Kein automatisch erzeugtes Entscheidungsspiel und kein künstlich bestimmter Sieger. | **Bestätigt am 18.11.2026** |
 | OFF-04 | Teamänderungen nach Spielplanerstellung? | **Sperren**: Teams nur vor der Spielplanerstellung hinzufügen, entfernen und umbenennen (REQ-15). | **Bestätigt am 18.11.2026** |
-| OFF-05 | Welche Browser/Geräte werden getestet? | Desktop-Browser als Mindestumfang; Smartphone-Ansicht nach verfügbarer Zeit prüfen. Konkrete messbare NFR in `nichtfunktional.md`. | **Später in NFR** |
+| OFF-05 | Welche Browser/Geräte werden getestet? | Desktop-Browser als Mindestumfang; Smartphone-Ansicht nach verfügbarer Zeit prüfen. Konkrete messbare NFR in `07_nichtfunktional.md`. | **Konkretisiert in NFR-01** (Chrome und Edge, 1366 × 768) |
 
-**Hinweis:** OFF-01, OFF-03 und OFF-04 sind vom Projektverfasser am 18.11.2026 bestätigt. Die Detaillierungen D-01 bis D-04 wurden am 01.12.2026 verbindlich festgelegt, D-05 am 03.12.2026. Die Browser-/Geräteanforderung OFF-05 wird später in `nichtfunktional.md` konkretisiert. Das Dokument bleibt bis zum Requirements-Review ein fachlicher Entwurf.
+**Hinweis:** OFF-01, OFF-03 und OFF-04 sind vom Projektverfasser am 18.11.2026 bestätigt. Die Detaillierungen D-01 bis D-04 wurden am 01.12.2026 verbindlich festgelegt, D-05 am 03.12.2026. Die Browser-/Geräteanforderung OFF-05 ist in `07_nichtfunktional.md` als NFR-01 konkretisiert. Alle Anforderungen sind umgesetzt und geprüft (siehe Traceability-Matrix und Testbericht).
 
 ## 6. Spätere Erweiterungen (keine MVP-Anforderungen)
 
@@ -264,12 +266,12 @@
 - **Beispieltest D (Datenerhalt):** Browser neu laden → Turnier, Teams, Spielplan, Ergebnisse und Tabelle erhalten.
 - **Beispieltest E (Eingabe):** 0:0 zulässig; negative Tore und Dezimalwerte unzulässig.
 - **Beispieltest F (vollständiger Gleichstand):** Zwei Mannschaften mit identischen Punkten, identischer TD und identischer Torzahl erhalten den gleichen Tabellenplatz; kein automatisch bestimmter Sieger oder Entscheidungsspiel.
-- Im **Testkonzept** erhalten Tests später `TC-xx`-IDs. In `docs/traceability.md` werden die Ketten `Interview/Ziel → US → REQ → Entwurf/Code → TC` ergänzt. Noch **keine** Tests oder Programmierung als erledigt kennzeichnen.
+- Im **Testkonzept** erhalten Tests später `TC-xx`-IDs. In `docs/03_traceability.md` werden die Ketten `Interview/Ziel → US → REQ → Entwurf/Code → TC` ergänzt. Noch **keine** Tests oder Programmierung als erledigt kennzeichnen.
 
 ## 8. Quellen, Abgrenzung und nächste Arbeitsschritte
 
 - **Pflichtquelle:** Prof. Kai Petersen, *Individuelles Softwareprojekt – vom Anforderungsdokument zum Release*, WS 2026/27, insbesondere S. 1–4 (LZ1, lauffähiger Code, Tests, eindeutige IDs und Traceability).
 - **Interviews:** INT-01, INT-02 und INT-03, besonders B/C/D/E/F; die genannten Funktionsprioritäten stammen aus drei Personen und sind nicht repräsentativ.
-- **Projektunterlagen:** `vision.md`, `ziele.md`, `stakeholder.md`, `user-stories.md`, `erhebung/systemvergleich.md`.
-- **Als Nächstes:** `use-cases.md` → `nichtfunktional.md` (einschließlich OFF-05) → `glossar.md` → `priorisierung.md` → Qualitätsreview/Traceability.
-- **KI-Transparenz:** Entwurf von ChatGPT aus den genannten Dokumenten; finale Freigabe, ggf. Änderungen und spätere Tests liegen beim Projektverfasser. Am Ende der heutigen Sitzung in `docs/ki-nutzung.md` dokumentieren.
+- **Projektunterlagen:** `01_vision.md`, `03_ziele.md`, `02_stakeholder.md`, `04_user-stories.md`, `erhebung/systemvergleich.md`.
+- **Als Nächstes:** `06_use-cases.md` → `07_nichtfunktional.md` (einschließlich OFF-05) → `08_glossar.md` → `09_priorisierung.md` → Qualitätsreview/Traceability.
+- **KI-Transparenz:** Entwurf von ChatGPT aus den genannten Dokumenten; finale Freigabe, ggf. Änderungen und spätere Tests liegen beim Projektverfasser. Am Ende der heutigen Sitzung in `docs/05_ki-nutzung.md` dokumentieren.

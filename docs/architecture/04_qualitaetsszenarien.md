@@ -2,7 +2,9 @@
 
 **Stand:** 30.11.2026  
 **Status:** Architekturentwurf – Prüfkriterien sind Ziele, keine gemessenen Testergebnisse  
-**Quellen:** [`../requirements/nichtfunktional.md`](../requirements/nichtfunktional.md), [`../requirements/anforderungen.md`](../requirements/anforderungen.md), Architekturfolien Prof. Petersen (ISO/IEC 25010, ADD und ATAM).
+**Quellen:** [`../requirements/07_nichtfunktional.md`](../requirements/07_nichtfunktional.md), [`../requirements/05_anforderungen.md`](../requirements/05_anforderungen.md), Architekturfolien Prof. Petersen (ISO/IEC 25010, ADD und ATAM).
+
+> **Endstand (09.12.2026):** So implementiert und getestet; die Zuordnung zum Code steht in [Komponenten](02_komponenten.md) §2 und der [Traceability-Matrix](../03_traceability.md) §3, die Messwerte zu QS-01 bis QS-03 im [Testbericht](../testing/04_testbericht.md). Der Status oben gibt den Stand zum angegebenen Datum wieder.
 
 ## 1. Zweck und Vorgehen
 

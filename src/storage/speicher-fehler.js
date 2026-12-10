@@ -12,7 +12,7 @@ export const SPEICHER_FEHLER_CODE = Object.freeze({
 });
 
 /**
- * Fehler beim Zugriff auf den Browser-Speicher (ADR-02, datenmodell.md §5).
+ * Fehler beim Zugriff auf den Browser-Speicher (ADR-02, 02_datenmodell.md §5).
  *
  * `message` ist eine verständliche deutsche Meldung für die Anzeige.
  * `detail` enthält – falls vorhanden – den technischen Grund, z. B. welches Feld fehlerhaft ist.

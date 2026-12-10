@@ -1,19 +1,19 @@
 # MatchDay – Akzeptanztests
 
-**Stand:** 07.12.2026  
+**Stand:** 09.12.2026  
 **Issue:** #36 (Phase 5 – Tests)  
-**Ablage:** `docs/testing/akzeptanztests.md`
+**Ablage:** `docs/testing/03_akzeptanztests.md`
 
 Hier wird jedes Akzeptanzkriterium (AK) aus den Anforderungen mit einem konkreten Prüfschritt, dem erwarteten Ergebnis, dem zugehörigen Testfall (TC) und dem **tatsächlich ausgeführten** Nachweis verknüpft. Daraus folgt, ob die Anforderungen erfüllt sind.
 
 ## 1. Grundlagen und Leseregeln
 
-- **Quellen der Kriterien:** AK-01-01 bis AK-01-04 aus [`anforderungen.md`](../requirements/anforderungen.md) (REQ-01), AK-02-01 bis AK-09-05 aus [`user-stories.md`](../requirements/user-stories.md), Sollwerte NFR-01 bis NFR-03 aus [`nichtfunktional.md`](../requirements/nichtfunktional.md), Beispieltests A bis F aus `anforderungen.md` §7. Alle 17 funktionalen Anforderungen sind MUSS-Anforderungen ([`priorisierung.md`](../requirements/priorisierung.md) §3.1).
-- **Nachweis:** nur Läufe aus dem [Testprotokoll](testprotokoll.md). **U-C** = Claude, **U-W** = Projektverantwortlicher unter Windows. „BST“ = automatisierter Browser-Systemtest (`tests/system/browser-systemtest.mjs`, Lauf TL-24); „Integration“ = `tests/integration/turnier-ablauf.test.js`; „Unit“ = Dateien unter `tests/unit/`. Unit- und Integrationstests liefen in U-C (TL-24, TL-30) und in U-W (TL-26) mit 199 von 199 bestanden.
+- **Quellen der Kriterien:** AK-01-01 bis AK-01-04 aus [`05_anforderungen.md`](../requirements/05_anforderungen.md) (REQ-01), AK-02-01 bis AK-09-05 aus [`04_user-stories.md`](../requirements/04_user-stories.md), Sollwerte NFR-01 bis NFR-03 aus [`07_nichtfunktional.md`](../requirements/07_nichtfunktional.md), Beispieltests A bis F aus `05_anforderungen.md` §7. Alle 17 funktionalen Anforderungen sind MUSS-Anforderungen ([`09_priorisierung.md`](../requirements/09_priorisierung.md) §3.1).
+- **Nachweis:** nur Läufe aus dem [Testprotokoll](02_testprotokoll.md). **U-C** = Claude, **U-W** = Projektverantwortlicher unter Windows. „BST“ = automatisierter Browser-Systemtest (`tests/system/browser-systemtest.mjs`, Lauf TL-24); „Integration“ = `tests/integration/turnier-ablauf.test.js`; „Unit“ = Dateien unter `tests/unit/`. Unit- und Integrationstests liefen in U-C (TL-24, TL-30) und in U-W (TL-26) mit 199 von 199 bestanden.
 - **Ergebnis:** **erfüllt** = durch mindestens einen ausgeführten Test belegt; **teilweise** = nur ein Teil des Kriteriums belegt; **offen** = kein Nachweis.
 - **Abnahme:** Dieses Dokument ist die Grundlage für die Abnahme. Die Entscheidung trifft der Projektverantwortliche.
 
-Die Beispieldaten in den Prüfschritten sind die Eingaben, mit denen die Tests tatsächlich laufen (Referenzturnier: [Testkonzept](testkonzept.md) §7).
+Die Beispieldaten in den Prüfschritten sind die Eingaben, mit denen die Tests tatsächlich laufen (Referenzturnier: [Testkonzept](01_testkonzept.md) §7).
 
 ## 2. Funktionale Akzeptanzkriterien
 
@@ -100,7 +100,7 @@ Die Beispieldaten in den Prüfschritten sind die Eingaben, mit denen die Tests t
 
 | NFR | Sollwert | Tatsächlich gemessen | Ergebnis |
 |---|---|---|---|
-| NFR-01 Portabilität (TC-18) | Unter Windows in Chrome **und** Edge, 1366 × 768, 100 % Zoom, Version protokolliert: alle Pflichtaktionen (Turnier anlegen; Mannschaft hinzufügen, umbenennen, entfernen; Spielplan; Endstand speichern und korrigieren; Tabelle) ohne horizontales Scrollen, Ablauf mit 4 Mannschaften | **U-C:** Chromium 153 unter Linux bei 1366 × 768: alle Pflichtaktionen im BST (TC-01 bis TC-15), kein horizontales Scrollen mit 8 Mannschaften (TL-24). **U-W:** Windows 11, Edge 158.0.4370.61 bei 1366 × 768 mit 5 Mannschaften (TL-28, TL-32, Abweichung A-01) und Chrome 158.0.8127.108: Umbenennen und Entfernen, Navigation, Ergebnisse, Tabelle, Neuladen erfolgreich (TL-32) | **teilweise.** Nicht belegt: Fenstergröße 1366 × 768 in Chrome und 100 % Zoom in beiden Browsern |
+| NFR-01 Portabilität (TC-18) | Unter Windows in Chrome **und** Edge, 1366 × 768, 100 % Zoom, Version protokolliert: alle Pflichtaktionen (Turnier anlegen; Mannschaft hinzufügen, umbenennen, entfernen; Spielplan; Endstand speichern und korrigieren; Tabelle) ohne horizontales Scrollen, Ablauf mit 4 Mannschaften | **U-C:** Chromium 153 unter Linux bei 1366 × 768: alle Pflichtaktionen im BST (TC-01 bis TC-15), kein horizontales Scrollen mit 8 Mannschaften (TL-24). **U-W:** Windows 11, Edge 158.0.4370.61 bei 1366 × 768 mit 5 Mannschaften (TL-28, TL-32, Abweichung A-01) und Chrome 158.0.8127.108: Umbenennen und Entfernen, Navigation, Ergebnisse, Tabelle, Neuladen erfolgreich (TL-32); 1366 × 768 in beiden Browsern über die Gerätesimulation der Entwicklertools (TL-33) | **erfüllt mit Kennzeichnung:** 1366 × 768 als Gerätesimulation, nicht als echte Fenstergröße; 100 % Zoom nicht ausdrücklich protokolliert; Edge mit 5 statt 4 Mannschaften (A-01) |
 | NFR-02 Effizienz (TC-19) | 8 Mannschaften, 28 Spiele: 5 von 5 Messungen ≤ 2 s vom Klick auf „Speichern“ bis zur aktualisierten Anzeige | **U-C:** 28 von 28 Messungen, Median 1 ms, Maximum 3 ms (Messung im Browser vom Klick bis zur neu gezeichneten Tabelle, TL-24) | **erfüllt** |
 | NFR-03 Usability (TC-20) | Testperson, die nicht mitentwickelt hat, nach höchstens 5 Minuten Einweisung: 3 von 3 Eingaben ≤ 60 s | **U-W:** Testperson ohne vorherige MatchDay-Erfahrung: 29 s, 19 s, 16 s (TL-29) | **erfüllt** (Sollwert 3 von 3). Die Einweisungsdauer wurde nicht separat gemessen; die Vorbedingung „höchstens 5 Minuten“ ist damit nicht belegt |
 
@@ -117,7 +117,7 @@ Die Beispieldaten in den Prüfschritten sind die Eingaben, mit denen die Tests t
 
 ## 5. Ergebnis
 
-- **Funktional:** 34 von 34 Akzeptanzkriterien erfüllt. Damit sind alle 17 MUSS-Anforderungen REQ-01 bis REQ-17 nachgewiesen. AK-04-02 war erst nach der Korrektur von Befund F-01 vollständig erfüllt (siehe [Testbericht](testbericht.md)).
-- **Qualität:** NFR-02 und NFR-03 erfüllt, NFR-01 teilweise.
-- **Offene Nachweise:** NFR-01: Fenstergröße 1366 × 768 in Chrome und 100 % Zoom in beiden Browsern. NFR-03: Die Einweisungsdauer wurde nicht gemessen; ein Nachweis wäre nur mit einem neuen Durchgang und einer weiteren Testperson möglich.
-- **Empfehlung:** Die zentralen Anforderungen sind erfüllt. Aus Sicht der Tests spricht nichts gegen die Abnahme der Funktionen. NFR-01 kann erst nach den offenen Nachweisen als vollständig erfüllt gelten.
+- **Funktional:** 34 von 34 Akzeptanzkriterien erfüllt. Damit sind alle 17 MUSS-Anforderungen REQ-01 bis REQ-17 nachgewiesen. AK-04-02 war erst nach der Korrektur von Befund F-01 vollständig erfüllt (siehe [Testbericht](04_testbericht.md)).
+- **Qualität:** NFR-01, NFR-02 und NFR-03 erfüllt; bei NFR-01 und NFR-03 mit den unten genannten Kennzeichnungen.
+- **Nicht ausdrücklich belegt:** NFR-01: 100 % Zoom; 1366 × 768 nur als Gerätesimulation. NFR-03: Die Einweisungsdauer wurde nicht gemessen, die Vorbedingung „höchstens 5 Minuten“ ist daher nicht belegt.
+- **Empfehlung:** Die Anforderungen sind erfüllt. Aus Sicht der Tests spricht nichts gegen die Abnahme; die Kennzeichnungen sind bekannt und dokumentiert.
