@@ -1,53 +1,148 @@
 # Projektreflexion – MatchDay
 
-**Stand:** 09.12.2026 · **Issue:** #43  
-**Status:** **ENTWURF von Claude (KI).** Er stützt sich nur auf belegte Fakten aus Repository, Issues und Protokollen. Die Reflexion muss vom Projektverantwortlichen **in eigenen Worten überarbeitet** werden; die mit „✎“ markierten Stellen kann nur er selbst ausfüllen. Diesen Hinweis vor `v1.0` entfernen.
+**Stand:** 10.12.2026  
+**Issue:** #43  
+**Projekt:** MatchDay – Software Engineering
 
 ## 1. Ausgangslage und Ergebnis
 
-MatchDay sollte eine kleine Web-App für lokale Hobby-Fußballturniere werden. Am Ende steht eine lauffähige Liga-App für 4 bis 8 Mannschaften: Turnier anlegen, Mannschaften verwalten, Spielplan nach dem Kreisverfahren, Ergebnisse eintragen und korrigieren, automatische Tabelle, Speicherung im Browser. Alle 17 MUSS-Anforderungen sind umgesetzt und mit ausgeführten Tests nachgewiesen. Dazu kommen 199 automatisierte Tests und ein Browser-Systemtest, und 71 von 71 absichtlich eingebauten Fehlern wurden erkannt. Die Meilensteine `v0.1` bis `v0.3` wurden über Pull Requests und Tags veröffentlicht.
+Ziel meines Projekts MatchDay war die Entwicklung einer Webanwendung zur Organisation kleiner Hobby-Fußballturniere. Die Anwendung ermöglicht es, eine Liga mit vier bis acht Mannschaften zu erstellen, einen Spielplan automatisch zu generieren, Ergebnisse einzutragen und zu korrigieren sowie eine automatisch berechnete Ligatabelle anzuzeigen. Außerdem werden die Turnierdaten lokal im Browser gespeichert.
 
-✎ *Eigene Gesamteinschätzung: Bin ich mit dem Ergebnis zufrieden? Was hat mich überrascht?*
+Ich bin mit dem bisherigen Ergebnis sehr zufrieden. Die Anwendung erfüllt meine festgelegten Anforderungen und funktioniert so, wie ich es mir vorgestellt habe. In einigen Bereichen ist sie sogar besser geworden als erwartet. Besonders positiv überrascht hat mich, wie gut die automatische Spielplanerstellung und die Berechnung der Tabelle funktionieren.
+
+Ursprünglich hätte ich gerne eine umfangreichere Anwendung mit mehreren Spielmodi entwickelt. Da es jedoch mein erstes größeres Softwareprojekt war und ich relativ spät mit der Umsetzung begonnen habe, habe ich mich bewusst auf einen überschaubaren Funktionsumfang konzentriert. Rückblickend war das eine sinnvolle Entscheidung.
+
+Meine Lieblingsfunktion ist die automatische Ligatabelle. Sobald ein Spielergebnis eingetragen oder korrigiert wird, werden Punkte, Siege, Unentschieden, Niederlagen, Tore, Gegentore, Tordifferenz und Tabellenplätze neu berechnet. Ohne diese Funktion müsste man alle Werte manuell verwalten. Gerade für Hobbyturniere sehe ich darin einen großen praktischen Nutzen.
+
+Bis zum aktuellen Projektstand wurden alle 17 MUSS-Anforderungen umgesetzt und nachgewiesen. Die Qualitätssicherung umfasst unter anderem 199 automatisierte Unit- und Integrationstests, 19 erfolgreiche Browser-Systemtests und 71 erkannte Gegenproben mit absichtlich eingebauten Fehlern. Die Zwischenversionen v0.1, v0.2 und v0.3 wurden veröffentlicht.
 
 ## 2. Was gut funktioniert hat
 
-- **Kleiner, bewusst begrenzter Umfang.** Die Entscheidung vom 18.11.2026 (4–8 Teams, eine einfache Liga, Teamsperre nach dem Spielplan; dokumentiert als CR-01) hat den Entwicklungs- und Testaufwand überschaubar gehalten. Der Trade-off „Zeit gegen Umfang“ ging auf: Lieber eine kleine, vollständig getestete App als viele halbfertige Funktionen (z. B. K.-o.-Modus, Spielerverwaltung).
-- **Interviews als Grundlage.** Die drei Interviews mit der 100-Dollar-Methode zeigten klar, dass Tabelle (Ø 21,0) und Spielplan (Ø 18,3) am wichtigsten sind. Das hat die Priorisierung begründet.
-- **Durchgehende IDs.** Ziele, Stories, REQ, Use Cases, ADRs, Entscheidungen D-01 bis D-05 und Testfälle hatten von Anfang an feste IDs. Dadurch ließ sich die Traceability-Matrix am Ende vollständig schließen.
-- **Getrennte Testumgebungen.** Ergebnisse von Claude (U-C) und eigene Windows-Läufe (U-W) wurden immer getrennt dokumentiert. So ist für jede Aussage klar, wer sie geprüft hat.
-- **Schichtenarchitektur.** Domäne und Speicher ließen sich ohne Browser testen, deshalb blieben die Tests schnell und genau.
+### Strukturierte Projektorganisation
 
-✎ *Welcher Teil hat mir persönlich am meisten gebracht?*
+Besonders gut funktioniert hat die strukturierte Arbeitsweise. Durch den Projektfahrplan, die GitHub-Issues, Branches, Pull Requests und Meilensteine konnte ich jederzeit nachvollziehen, welche Aufgaben bereits erledigt waren, woran gerade gearbeitet wurde und welche Schritte noch ausstanden.
 
-## 3. Was schwierig war
+Vor dem Projekt war mir nicht bewusst, wie hilfreich GitHub für die Organisation eines größeren Softwareprojekts sein kann. Ich habe gelernt, dass GitHub nicht nur zur Speicherung von Programmcode dient, sondern auch die Planung, Dokumentation und Nachverfolgung von Arbeitsschritten unterstützt.
 
-- **Unklarheit bei der Änderungsanforderung.** Lange war offen, ob neben CR-01 noch ein externer Änderungsauftrag vom 13.11.2026 umzusetzen ist. Erst die Mitteilung von Prof. Petersen vom 01.12.2026 klärte das.
-- **Zeitplan.** Am 30.11.2026 lag das Projekt etwa fünf Tage hinter dem Plan, und es gab noch keinen Code. Implementierung und Tests mussten deshalb in die erste Dezemberhälfte verdichtet werden.
-- **Werkzeuge und Zugriffe.** Zeitweise fehlte der GitHub-Zugriff für Claude. Außerdem durfte die Claude-Sitzung keine Tags und Releases anlegen, sodass ich `v0.3` selbst veröffentlichen musste.
-- **Ein Fehler blieb lange unentdeckt (F-01).** Bei der Toreingabe `-1` blockierte die Browser-Prüfung das Absenden, sodass die Fehlermeldung der App fehlte. Ein früherer manueller Lauf (TL-19) hatte das sogar als „gemeldet“ verbucht, weil noch die Meldung des vorherigen Versuchs sichtbar war. Erst ein automatisierter Systemtest mit Assertions fand den Fehler.
-- **Nachweise bei manuellen Tests.** Bei TC-18 und TC-20 fehlten anfangs Angaben wie Browser-Version, Zoomstufe oder Dauer der Einweisung. Sie mussten nachgetragen werden, teilweise ging das nicht mehr.
+Die detaillierte Dokumentation war zwar aufwendig, hat aber gleichzeitig dafür gesorgt, dass ich nicht den Überblick verloren habe. Besonders die Aufteilung in kleine Aufgaben hat mir geholfen, systematisch vorzugehen.
 
-✎ *Was war für mich als Programmieranfänger am schwersten?*
+### Interviews und Anforderungsanalyse
 
-## 4. Was ich beim nächsten Mal anders machen würde
+Die drei Interviews mit potenziellen Nutzern waren ebenfalls sehr hilfreich. Da ich selbst Fußball spiele, kannte ich bereits einige Probleme bei der Organisation von Hobbyturnieren.
 
-- Automatisierte Systemtests **früher** einführen, nicht erst nach der Implementierung.
-- Für manuelle Tests vorher ein **Protokollblatt** mit allen Pflichtangaben (Browser, Version, Fenstergröße, Zoom, Zeiten, Einweisung) anlegen.
-- Offene Fragen an den Lehrenden (z. B. zur Änderungsanforderung) **schriftlich und früh** klären.
-- Issues erst mit dem zugehörigen Merge schließen; einige wurden vorzeitig geschlossen.
-- Dokumente von Anfang an nummerieren, statt sie in Phase 7 umzubenennen.
+Deshalb haben mich die Ergebnisse der Interviews nicht grundsätzlich überrascht. Viele Wünsche der Befragten stimmten mit meinen eigenen Erfahrungen überein.
 
-✎ *Eigene Punkte ergänzen.*
+Trotzdem waren die Interviews wichtig, weil ich dadurch meine persönlichen Annahmen überprüfen und herausfinden konnte, welche Funktionen für andere Nutzer besonders relevant sind. Mithilfe der 100-Dollar-Methode wurde deutlich, dass die Ligatabelle und die Spielplanerstellung besonders wichtig sind. Diese Ergebnisse haben meine Priorisierung unterstützt.
 
-## 5. Hilfreiche Artefakte und Methoden
+### Rückmeldungen des Professors
 
-- **Projektfahrplan** mit Phasen, Issues und Meilensteinen.
-- **Traceability-Matrix** und **Testprotokoll** mit IDs für jeden Lauf (TL-xx), jede Gegenprobe (G-xx) und jeden Befund (F-xx).
-- **Gegenproben (Mutationstests):** Sie zeigen, dass die Tests Fehler wirklich bemerken.
-- **Pull Requests mit „Closes #…“** und ein CHANGELOG je Meilenstein.
+Die Gespräche mit Prof. Petersen haben mir sehr geholfen. Er hat sowohl positive Ergebnisse als auch Verbesserungsmöglichkeiten angesprochen.
 
-## 6. Einsatz von KI
+Besonders wichtig war für mich, dass ich dadurch erkennen konnte, welche Teile meiner Arbeit bereits den Erwartungen entsprachen und welche ich noch überarbeiten sollte. Unter anderem habe ich Anforderungen und Diagramme anhand seiner Hinweise sowie der Vorlesungsunterlagen erneut überprüft und verbessert.
 
-ChatGPT half vor allem bei Struktur und Formulierung der Anforderungs- und Entwurfsdokumente und bei der GitHub-Bedienung; Claude bei Projektplanung, Programmcode, Tests und Abschlussdokumentation. Die fachlichen Entscheidungen, die Interviews und alle Windows-Tests stammen von mir. Details stehen in der [KI-Nutzung](05_ki-nutzung.md).
+Die Rückmeldungen waren eine wichtige Ergänzung zu den Skripten. Sie haben mir mehr Sicherheit gegeben, dass ich die Aufgabenstellung richtig verstehe und keine wesentlichen Anforderungen übersehe.
 
-✎ *Wie bewerte ich die KI-Unterstützung? Wo musste ich Ergebnisse korrigieren? Was habe ich selbst gelernt? Kann ich jedes Artefakt erklären?*
+### Automatische Tests und Qualitätssicherung
+
+Ich habe außerdem erkannt, wie wichtig systematische Tests sind. Eine Anwendung kann im normalen Gebrauch funktionieren und trotzdem Fehler enthalten.
+
+Durch die Unit-, Integrations- und Browser-Systemtests konnten Funktionen gezielt überprüft werden. Die Gegenproben zeigten zusätzlich, dass die Tests nicht nur erfolgreich durchlaufen, sondern bestimmte Fehler tatsächlich erkennen können.
+
+Auch meine eigenen Tests unter Windows haben mir geholfen, das Verhalten der Anwendung besser zu verstehen.
+
+## 3. Schwierigkeiten und Herausforderungen
+
+### Dokumentation und Zeitplanung
+
+Die größte Herausforderung war für mich nicht die Programmierung selbst, sondern die umfangreiche Dokumentation und die Zeitplanung.
+
+Zu Beginn hatte ich Bedenken, dass ich das Projekt möglicherweise nicht rechtzeitig abschließen könnte. Ich hatte relativ spät angefangen und musste viele Anforderungen, Diagramme und Dokumente erstellen.
+
+Als ich mich intensiver mit dem Projekt beschäftigte und teilweise vier bis fünf Stunden täglich daran arbeitete, merkte ich jedoch, dass ich gute Fortschritte machte.
+
+Die einzelnen Aufgaben waren für mich meistens nicht übermäßig schwierig. Herausfordernd war vor allem ihre große Anzahl. Durch die strukturierte Bearbeitung der Issues konnte ich diese Herausforderung besser bewältigen.
+
+### Unklare Aufgabenstellungen
+
+Eine weitere Schwierigkeit war die zeitweise unklare Änderungsanforderung. Ich wusste zunächst nicht genau, welche zusätzliche Umsetzung erwartet wurde und ob ich mit den nächsten Projektphasen fortfahren sollte.
+
+Ich hatte die Sorge, später bereits abgeschlossene Arbeiten erneut bearbeiten zu müssen, falls eine Anforderung fehlte.
+
+Nachdem Prof. Petersen mitgeteilt hatte, dass die zusätzliche externe Änderungsanforderung nicht mehr verpflichtend ist, konnte ich den weiteren Projektverlauf besser planen.
+
+Auch die Erstellung der UML- und Architekturdiagramme war anspruchsvoll. Ich musste darauf achten, dass die Diagramme fachlich korrekt waren und gleichzeitig die Vorgaben aus den Vorlesungsunterlagen erfüllten. Einige Darstellungen wurden deshalb mehrfach überarbeitet.
+
+### Fehler und Testnachweise
+
+Ein konkretes Beispiel aus der Qualitätssicherung war der Fehler F-01 bei der Eingabe ungültiger Spielergebnisse. Die eingebaute Browservalidierung verhinderte zunächst, dass die Anwendung ihre eigene Fehlermeldung anzeigen konnte. Der Fehler wurde durch einen automatisierten Browser-Systemtest erkannt und anschließend behoben.
+
+Außerdem wurde deutlich, wie wichtig vollständige Testprotokolle sind. Bei manuellen Browserprüfungen fehlten zunächst einzelne Angaben, beispielsweise zu den Testumgebungen oder zur Einweisungsdauer einer Testperson.
+
+Diese Erfahrungen haben mir gezeigt, dass nicht nur die Durchführung eines Tests wichtig ist, sondern auch dessen nachvollziehbare Dokumentation.
+
+## 4. Was ich beim nächsten Projekt anders machen würde
+
+Bei einem neuen Softwareprojekt würde ich vor allem früher mit der Planung und Umsetzung beginnen.
+
+Obwohl ich mit MatchDay sehr zufrieden bin, habe ich das Gefühl, dass ich mit mehr Zeit einen noch größeren Funktionsumfang hätte entwickeln können. Ich hätte beispielsweise gerne verschiedene Turniermodi eingebaut.
+
+Außerdem würde ich folgende Verbesserungen berücksichtigen:
+
+- Die zeitliche Planung von Anfang an großzügiger gestalten und genügend Zeit für Dokumentation und Tests einplanen.
+- Bei unklaren Anforderungen früher Rückfragen an den Lehrenden stellen.
+- Automatisierte Systemtests möglichst früh vorbereiten, damit Fehler schneller erkannt werden.
+- Für manuelle Tests vorab vollständige Protokollvorlagen erstellen.
+- Dokumente von Anfang an einheitlich benennen und nummerieren.
+- GitHub-Issues erst schließen, wenn die zugehörigen Änderungen tatsächlich integriert und überprüft wurden.
+
+Ich möchte MatchDay möglicherweise auch nach dem Abschluss des Moduls weiterentwickeln. Besonders interessant wäre für mich ein zusätzlicher K.-o.-Modus.
+
+Langfristig könnte ich mir vorstellen, die Anwendung gemeinsam mit Freunden bei unseren eigenen Fußballturnieren einzusetzen. Es wäre für mich eine schöne Erfahrung, wenn aus dem Hochschulprojekt eine Anwendung wird, die wir tatsächlich im Alltag nutzen.
+
+## 5. Hilfreiche Methoden und persönlicher Lernfortschritt
+
+Durch MatchDay habe ich nicht nur technische Kenntnisse erworben, sondern auch besser verstanden, wie ein Softwareprojekt von der ersten Idee bis zu einer funktionsfähigen Anwendung aufgebaut wird.
+
+Besonders hilfreich waren für mich der Projektfahrplan, die GitHub-Issues, die Interviews, die Anforderungen mit festen Kennungen, die Architekturdiagramme, die Traceability-Matrix und die Testprotokolle.
+
+Die Traceability-Matrix hat mir gezeigt, wie Anforderungen, Entwurf, Implementierung und Tests miteinander verbunden sind.
+
+Außerdem habe ich gelernt, wie ich mit GitHub und PowerShell arbeite, die Anwendung lokal starte und Tests ausführe.
+
+Eine wichtige Erkenntnis war für mich, dass Software Engineering nicht nur aus Programmierung besteht. Anforderungen müssen verstanden, Entscheidungen begründet, Arbeitsschritte organisiert und Ergebnisse überprüft werden.
+
+Das Modul hat mir insgesamt viel Spaß gemacht. Während des Projekts habe ich gemerkt, dass mir die strukturierte Entwicklung einer Anwendung mehr Freude bereitet, als ich ursprünglich erwartet hatte.
+
+## 6. Einsatz von KI und Eigenleistung
+
+Bei MatchDay habe ich ChatGPT und Claude als unterstützende Werkzeuge verwendet.
+
+ChatGPT hat mich insbesondere bei der Organisation, den GitHub-Arbeitsschritten, der Anforderungsanalyse und der Erstellung sowie Überarbeitung von Dokumentationsentwürfen unterstützt. Auch bei der Planung und Formulierung einzelner GitHub-Issues war ChatGPT hilfreich.
+
+Claude hat einen wesentlichen Beitrag zur Projektplanung geleistet und ab der Implementierungsphase besonders bei der Programmierung, der Erstellung automatisierter Tests und der späteren Dokumentationsbearbeitung unterstützt.
+
+Meine persönlichen Aufgaben umfassten die fachlichen Entscheidungen, die Durchführung und Auswertung der Interviews, die Berücksichtigung der Professorenrückmeldungen, das Prüfen und Überarbeiten der Dokumente sowie die manuellen Tests unter Windows. Auch die GitHub-Arbeitsschritte und Veröffentlichungen habe ich teilweise selbst durchgeführt.
+
+Mir war wichtig, die KI-Ergebnisse nicht einfach ungeprüft zu übernehmen. Ich habe die erstellten Dokumente mit den Vorlesungsunterlagen und den Anforderungen verglichen und bei Unklarheiten nachgefragt.
+
+Dabei gab es auch Ergebnisse, die korrigiert werden mussten, beispielsweise Inhalte, die in unpassenden Dokumenten eingeordnet waren, oder Aussagen, die noch einmal genauer überprüft werden mussten.
+
+Besonders beim Ausführen von Befehlen und Tests habe ich versucht zu verstehen, warum ein bestimmter Schritt notwendig ist und welche Wirkung er hat. Dadurch konnte ich trotz der KI-Unterstützung neue Kenntnisse erwerben.
+
+Gleichzeitig ist mir bewusst geworden, dass ich nicht jeden Teil des automatisch erstellten Programmcodes selbst entwickelt habe. Deshalb war es für mich umso wichtiger, die Funktionen praktisch zu überprüfen und mir die wesentlichen Zusammenhänge erklären zu lassen.
+
+Die KI hat mir viel Arbeit erleichtert, war für mich aber kein Ersatz für eigene Entscheidungen, Qualitätskontrolle und das Verständnis der Projektergebnisse.
+
+Die ausführliche Dokumentation der eingesetzten KI-Werkzeuge befindet sich in der [KI-Nutzung](05_ki-nutzung.md).
+
+## 7. Persönliches Fazit
+
+Insgesamt bin ich stolz auf das Ergebnis von MatchDay. Trotz des späten Starts und der umfangreichen Dokumentationsarbeit konnte ich eine funktionierende und systematisch getestete Anwendung entwickeln lassen und den Entwicklungsprozess aktiv begleiten.
+
+Besonders wertvoll waren für mich die Erfahrungen mit GitHub, die strukturierte Projektplanung, die Rückmeldungen des Professors und das Verständnis dafür, wie Anforderungen, Architektur, Implementierung und Tests zusammenhängen.
+
+Eine meiner wichtigsten Erkenntnisse ist, dass es in der Softwareentwicklung unterschiedliche Wege geben kann, ein vergleichbares Ziel zu erreichen. Im Austausch mit Kommilitonen habe ich gesehen, dass verschiedene Technologien, Werkzeuge und Vorgehensweisen genutzt werden können.
+
+Entscheidend ist aus meiner Sicht nicht, dass alle denselben Weg wählen, sondern dass die Lösung nachvollziehbar entwickelt wird und die Anforderungen erfüllt.
+
+Das Projekt hat mein Interesse an Software Engineering verstärkt. Ich möchte die gewonnenen Erfahrungen in zukünftigen Projekten nutzen und kann mir gut vorstellen, MatchDay auch unabhängig vom Studium weiterzuentwickeln.
