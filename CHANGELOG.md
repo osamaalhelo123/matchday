@@ -1,11 +1,11 @@
 # Changelog – MatchDay
 
-## [Unreleased] – Phase 7: Abschluss (vorgesehen für v1.0)
+## [v1.0] – Phase 7: Abschluss und Abgabe (Tag auf dem Merge-Commit von PR #51)
 
 ### Hinzugefügt
 - Abschlusskontrolle `docs/06_abschlusskontrolle.md` mit der Checkliste der Aufgabe, durchgeführten Prüfungen und offenen Punkten (#45, #46).
-- Entwurf der Projektreflexion `docs/04_reflexion.md` (vom Projektverantwortlichen in eigenen Worten zu überarbeiten, #43).
-- Testprotokoll: TL-33 (Angabe zur Gerätesimulation bei 1366 × 768) und TL-34 (Abschlussprüfung).
+- Projektreflexion `docs/04_reflexion.md`: Entwurf von Claude (09.12.), persönliche Endfassung des Projektverantwortlichen auf Grundlage seiner Interviewantworten (10.12., #43).
+- Testprotokoll: TL-33 (Angabe zur Gerätesimulation bei 1366 × 768), TL-34 (Abschlussprüfung) und TL-35 (frischer Klon unter Windows mit Installation, Tests, Lint und Start).
 
 ### Geändert
 - Dokumente nach Empfehlung von Prof. Petersen in Lesereihenfolge nummeriert (`git mv`), alle Verweise angepasst; README mit Lesereihenfolge der sieben Artefakte (#45).

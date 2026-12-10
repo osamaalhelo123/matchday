@@ -4,7 +4,7 @@
 
 MatchDay ist eine lokal nutzbare Webanwendung zur Organisation kleiner Hobby-Fußballligen. Eine Turnierleitung soll Mannschaften verwalten, einen Spielplan erstellen, Ergebnisse eintragen oder korrigieren und eine automatisch berechnete Ligatabelle anzeigen können.
 
-> **Projektstand (09.12.2026):** Alle Anforderungen sind umgesetzt und getestet; `v0.3` (Implementierung und Tests) ist veröffentlicht. Die Änderungsanforderung CR-01 (Phase 6) und die Abschlussdokumentation (Phase 7) liegen auf dem Branch `phase-7-abschluss` zur Prüfung.
+> **Projektstand (10.12.2026):** Alle Anforderungen sind umgesetzt und getestet; `v0.3` (Implementierung und Tests) ist veröffentlicht. Die Änderungsanforderung CR-01 (Phase 6) und die Abschlussdokumentation (Phase 7) sind fertig und liegen im Pull Request #51 zur Übernahme in `main`.
 
 ## Funktionsumfang (MVP)
 
@@ -61,7 +61,7 @@ Der Server wird im Terminal mit `Strg + C` beendet. Ist Port 5173 bereits belegt
 
 **Geprüft am 03.12.2026** auf dem Branch `phase-4-implementierung` (Windows, Node.js v26.14.0, npm 11.21.3): Installation, Start, Tests und Lint erfolgreich (damals mit dem Projektgerüst). Details stehen im [lokalen Startweg](docs/design/07_startweg.md#6-umsetzungsstand-in-phase-4-nachtrag-03122026) und im [Testprotokoll](docs/testing/02_testprotokoll.md).
 
-**Zuletzt geprüft:** `npm test` (199 von 199) und `npm run lint` fehlerfrei unter Windows am 07.12.2026 (Testlauf TL-26) und in Claudes Linux-Umgebung am 09.12.2026. Der vollständige Startweg mit `npm install` in einer frischen Umgebung ist vor `v1.0` noch einmal nachzuvollziehen (siehe [Abschlusskontrolle](docs/06_abschlusskontrolle.md)).
+**Zuletzt geprüft:** `npm test` (199 von 199) und `npm run lint` fehlerfrei unter Windows am 07.12.2026 (Testlauf TL-26) und in Claudes Linux-Umgebung am 09.12.2026 (TL-34). Am 10.12.2026 wurde der komplette Startweg unter Windows in einem frischen Klon erfolgreich nachvollzogen: `npm.cmd install`, `npm.cmd test`, `npm.cmd run lint`, `npm.cmd run dev` und Prüfung im Browser (TL-35).
 
 ## Bedienung
 
@@ -95,8 +95,8 @@ Die Dokumente sind nach einer Empfehlung von Prof. Petersen nummeriert, damit di
 | Phase 2 – Architektur | Architekturstil, Komponenten, Verteilung und ADRs | Dokumentiert |
 | `v0.2` – Detailentwurf | Klassendiagramm, Abläufe, Datenmodell, UI und Entwurfsprinzipien | Dokumentiert, einschließlich Phase 2 |
 | `v0.3` – Implementierung und Tests | Lauffähige Anwendung mit testbarer Fachlogik; Unit-, Integrations-, System- und Akzeptanztests | Veröffentlicht am 09.12.2026 (PR #48, Commit `b121f4f`) |
-| `v0.9` – Änderungsanforderung | CR-01 durch alle Artefakte bis zum Test nachgewiesen | Auf `phase-7-abschluss` dokumentiert; Tag nach dem Merge |
-| `v1.0` – Abschluss | Traceability, Reflexion, KI-Nutzung, Abschlusskontrolle und Abgabe | Auf `phase-7-abschluss` vorbereitet; Tag und Moodle-Abgabe ausstehend |
+| `v0.9` – Änderungsanforderung | CR-01 durch alle Artefakte bis zum Test nachgewiesen | Fertig (Commit `b266247`); Tag nach dem Merge von PR #51 |
+| `v1.0` – Abschluss | Traceability, Reflexion, KI-Nutzung, Abschlusskontrolle und Abgabe | Fertig in PR #51; Tag auf dem Merge-Commit und Moodle-Abgabe ausstehend |
 
 Die tatsächlichen Releases und Commits sind unter **Releases** und **History** in GitHub nachvollziehbar.
 

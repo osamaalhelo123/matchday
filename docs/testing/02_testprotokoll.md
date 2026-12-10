@@ -1,6 +1,6 @@
 # MatchDay – Testprotokoll der ausgeführten Testläufe
 
-**Stand:** 09.12.2026  
+**Stand:** 10.12.2026  
 **Ablage:** `docs/testing/02_testprotokoll.md`  
 **Zweck:** Hier stehen **nur tatsächlich ausgeführte** Testläufe mit Datum, Person, Umgebung und Code-Stand. Geplante Testfälle (TC-01 bis TC-20) stehen in der [Traceability-Matrix](../03_traceability.md). Testebenen, Werkzeuge und erwartete Ergebnisse stehen im [Testkonzept](01_testkonzept.md) (#32); der Testbericht (#37) folgt.
 
@@ -49,10 +49,13 @@
 | TL-32 | 07.12.2026 | U-W, Windows 11; Google Chrome 158.0.8127.108 (64-Bit) und Microsoft Edge 158.0.4370.61 | `6eac41a`² | TC-18 (NFR-01) in Chrome und Edge; Edge bei 1366 × 768 mit 5 Mannschaften (Abweichung A-01) | Gemeldet: in Chrome und Edge erfolgreich getestet; Mannschaft umbenennen und entfernen, Navigation, Ergebnisse, Tabelle und Neuladen funktionieren (ohne Trennung nach Browser). Nicht angegeben: Fenstergröße und Mannschaftsanzahl in Chrome, Zoomstufe in beiden Browsern | #35 |
 | TL-33 | 09.12.2026 (Angabe) | U-W, Windows 11; Chrome 158.0.8127.108 und Edge 158.0.4370.61 | `6eac41a`² | Ergänzende Angabe des Projektverantwortlichen zu TL-28/TL-32: Die Browserprüfungen in Chrome und Edge liefen **mit Gerätesimulation der Entwicklertools bei 1366 × 768** und mit Funktionsprüfungen. Kein neuer Testlauf | Damit ist 1366 × 768 auch für Chrome belegt, und zwar als simulierte Ansicht, nicht als echte Fenstergröße. Nicht ausdrücklich angegeben: Zoomstufe 100 %, Datum der Gerätesimulation (vermutlich 07.12.) | #35 |
 | TL-34 | 09.12.2026 | U-C, Chromium 153 (Playwright) bei 1366 × 768 | `a2a5943` | Abschlussprüfung nach Nummerierung der Dokumente: `npm test`; Lint ersatzweise mit lokaler ESLint 10.1.0; Browser-Systemtest; Linkprüfung aller relativen Links in Markdown-Dateien | 199 von 199 bestanden; keine Lint-Befunde; Browser-Systemtest 19 von 19 (TC-19 Maximum 2 ms); 267 relative Links, 0 fehlerhaft (Stand nach den Dokumentänderungen vom 09.12.) | #45 |
+| TL-35 | 10.12.2026 | U-W, Windows (`npm.cmd`); Browser nicht angegeben | Branch `phase-7-abschluss`³ | Frischer Klon des Branches; `npm.cmd install`, `npm.cmd test`, `npm.cmd run lint`, `npm.cmd run dev`; App im Browser gestartet und geprüft | Laut Projektverantwortlichem alles erfolgreich und ohne Fehler. Nicht angegeben: Anzahl der Tests, genauer Commit, Browser und einzelne Prüfschritte | #45 |
 
 ¹ Code-Stand abgeleitet: Der Branch `phase-4-implementierung` stand vom 06.12. abends bis zu diesen Prüfungen unverändert auf `30061ff`; der Projektverantwortliche hat den Stand für TL-26 ausdrücklich genannt.
 
 ² Anwendungscode-Stand: `src/` ist seit `6eac41a` unverändert (danach nur Tests und Dokumente); welcher spätere Commit ausgecheckt war, ist nicht angegeben.
+
+³ Welcher Commit des Branches geklont wurde, ist nicht angegeben. Anwendungscode und Tests sind seit `a2a5943` unverändert; danach wurden nur Dokumente geändert.
 
 ## 3. Gegenproben (absichtlich eingebaute Fehler)
 
